@@ -34,6 +34,25 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1060}
 .tiles.two{grid-template-columns:repeat(2,1fr)}
 .tile{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-left:5px solid #d7b4ff;border-radius:14px;padding:12px 18px;font-size:22px;font-weight:650;line-height:1.25;display:flex;gap:14px;align-items:center;transition:all .35s ease}
 .tile .e{font-size:30px;flex-shrink:0}
+.tile{position:relative;overflow:hidden}
+.tile>span{position:relative;z-index:1}
+.tile .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.22);transition:width .9s cubic-bezier(.2,.8,.2,1);z-index:0}
+.tile.right .fill{background:rgba(0,0,0,.16)}
+.tile .pct{margin-left:auto;font-size:26px;font-weight:900}
+.tile.wrong .pct{opacity:1}
+.livepill{background:#d7b4ff !important;color:#2a1060}
+.votes{background:rgba(255,255,255,.22) !important}
+.livestat{position:absolute;left:56px;bottom:10px;font-size:12px;opacity:.7}
+.join{position:absolute;inset:0;background:rgba(8,4,12,.96);z-index:10;display:none;align-items:center;justify-content:center;gap:56px;padding:40px 70px}
+.join.on{display:flex;animation:pop .25s ease}
+.jqr{width:400px;height:400px;background:#fff;border-radius:22px;padding:14px;flex-shrink:0}
+.jqr svg{width:100%;height:100%}
+.jt{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#d7b4ff}
+.jh{font-size:52px;font-weight:900;margin:8px 0 18px;line-height:1.1}
+.jl{font-size:22px;opacity:.85}
+.jurl{font-size:26px;font-weight:700;margin:4px 0 18px}
+.jcode{font-size:96px;font-weight:900;letter-spacing:.16em;color:#d7b4ff;line-height:1}
+.jbtns{display:flex;gap:10px;margin-top:28px}
 .tiles.two .tile .e{font-size:24px;font-weight:900;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
 .tile.right .e{background:rgba(0,0,0,.15)}
 .tile.right{background:#d7b4ff;color:#2a1060;border-color:#d7b4ff;transform:scale(1.03);font-weight:850}
@@ -72,17 +91,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1060}
 .mi.cur{outline:3px solid #d7b4ff;opacity:1}
 </style></head><body>
 <div class="stage"><div class="glow"></div>
-<div class="top"><div class="kick">🎧 Crowd Work · On Repeat</div><div class="pills"><span class="pill sec"></span><span class="pill">Billboard Hot 100 · Dec 5</span><span class="pill count"></span></div></div>
+<div class="top"><div class="kick">🎧 Crowd Work · On Repeat</div><div class="pills"><span class="pill sec"></span><span class="pill">Billboard Hot 100 · Dec 5</span><span class="pill votes" style="display:none"></span><span class="pill livepill" style="display:none;cursor:pointer"></span><span class="pill count"></span></div></div>
 <div class="card"></div>
 <div class="nav">
-  <div class="grp"><button class="btn back">◀ Back</button><button class="btn mbtn">☰ Questions</button></div>
-  <div class="hint">Space / → reveal · ← back · M menu · A show all</div>
+  <div class="grp"><button class="btn back">◀ Back</button><button class="btn mbtn">☰ Questions</button><button class="btn pbtn">📱 Phones</button></div>
+  <div class="hint">Space/→ reveal · ← back · M menu · A all · P phones</div>
   <div class="grp"><button class="btn all">Show all</button><button class="btn go next">Reveal ▶</button></div>
 </div>
 <div class="foot">Billboard Hot 100 (chart dated Dec 5, 2026), Billboard, Silas Critiques</div>
+<div class="livestat"></div>
+<div class="join"><div class="jqr"></div><div><div class="jt">📱 Join on your phone</div><div class="jh">Scan the code,<br>or go to:</div><div class="jurl"></div><div class="jl">and enter</div><div class="jcode"></div>
+<div class="jbtns"><button class="btn go jclose">Let’s go ▶</button><button class="btn jnew">New room</button></div></div></div>
 <div class="menu"><div class="mh"><b>Pick a question to reveal</b><button class="btn mclose">✕ Close</button></div><div class="mgrid"></div></div>
 </div>
-<script>window.DECK={"slides": [{"t": "title", "e": "🎶", "h": "On Repeat", "s": "What’s stuck in everyone’s head", "sec": "Start", "m": "Intro"}, {"t": "prompt", "e": "🎄", "q": "…you’ve already heard “All I Want for Christmas Is You” more than 10 times.", "z": "Keep it up if that was during one shift.", "sec": "Hands up"}, {"t": "prompt", "e": "😈", "q": "…you started the Christmas music before Thanksgiving.", "z": "The room will now judge you. Silently. With love.", "sec": "Hands up"}, {"t": "prompt", "e": "🚗", "q": "…you’ve blasted music on the drive home after nights to stay awake.", "z": "Name the song. Bonus points if it’s embarrassing.", "sec": "Hands up"}, {"t": "prompt", "e": "📊", "q": "…your Spotify Wrapped this year is a cry for help.", "z": "Keep it up if it’s mostly one artist. Swifties, we see you.", "sec": "Hands up"}, {"t": "trivia", "e": "🤠", "q": "Which song just set the all-time record for most weeks at #1?", "o": [["A", "“All I Want for Christmas Is You”"], ["B", "“Old Town Road”"], ["C", "“Choosin’ Texas”"], ["D", "“Despacito”"]], "a": 2, "r": "“Choosin’ Texas” by Ella Langley — 30 weeks at #1, a Hot 100 record. Also Billboard’s #1 song of 2026.", "sec": "Guess"}, {"t": "list", "e": "🏆", "h": "The Hot 100 · Chart dated Dec 5", "rows": [["<b>“Choosin’ Texas”</b> · Ella Langley", "#1 · week 30", "top1"], ["<b>“All I Want for Christmas Is You”</b> · Mariah Carey", "#2 · she has thawed"], ["<b>“Jingle Bell Rock”</b> · Bobby Helms", "#4 · from 1957"], ["<b>“Boston”</b> · Stella Lefty", "#6"], ["<b>“Dracula”</b> · Tame Impala & JENNIE", "#8"], ["<b>“Stupid Song”</b> · Olivia Rodrigo", "#10"]], "z": "6 of the top 10 are Christmas songs. Two came out in the 1950s.", "sec": "Hits", "m": "The Hot 100 · Chart dated Dec 5"}, {"t": "list", "e": "😬", "h": "The Questionable", "rows": [["<b>“Choosin’ Texas,” still</b>", "30 weeks. It’s choosing all of us now.", "bad"], ["<b>“Housewife”</b> · Tate McRae", "Evicted from the top 10 by Santa", "bad"], ["<b>“Rockin’ Around the Christmas Tree”</b>", "#5. Released 1958. Still rockin’.", "bad"], ["<b>The Christmas brigade</b>", "Mariah, Wham!, Brenda Lee, Andy Williams, Ariana…", "bad"]], "z": "Hands up if you’d sing any of these at karaoke. Keep it up if you’re that person.", "sec": "Questionable", "m": "The Questionable"}, {"t": "prompt", "e": "🎤", "q": "…there’s a song that gets you through a hard shift.", "z": "Shout it out. We’re building a unit playlist.", "sec": "Wrap"}]};</script><script>
+<script>window.DECK={"id": "hottest-music-hit", "acc": "#d7b4ff", "kick": "🎧 Crowd Work · On Repeat", "slides": [{"t": "title", "e": "🎶", "h": "On Repeat", "s": "What’s stuck in everyone’s head", "sec": "Start", "m": "Intro"}, {"t": "prompt", "e": "🎄", "q": "…you’ve already heard “All I Want for Christmas Is You” more than 10 times.", "z": "Keep it up if that was during one shift.", "sec": "Hands up"}, {"t": "prompt", "e": "😈", "q": "…you started the Christmas music before Thanksgiving.", "z": "The room will now judge you. Silently. With love.", "sec": "Hands up"}, {"t": "prompt", "e": "🚗", "q": "…you’ve blasted music on the drive home after nights to stay awake.", "z": "Name the song. Bonus points if it’s embarrassing.", "sec": "Hands up"}, {"t": "prompt", "e": "📊", "q": "…your Spotify Wrapped this year is a cry for help.", "z": "Keep it up if it’s mostly one artist. Swifties, we see you.", "sec": "Hands up"}, {"t": "trivia", "e": "🤠", "q": "Which song just set the all-time record for most weeks at #1?", "o": [["A", "“All I Want for Christmas Is You”"], ["B", "“Old Town Road”"], ["C", "“Choosin’ Texas”"], ["D", "“Despacito”"]], "a": 2, "r": "“Choosin’ Texas” by Ella Langley — 30 weeks at #1, a Hot 100 record. Also Billboard’s #1 song of 2026.", "sec": "Guess"}, {"t": "list", "e": "🏆", "h": "The Hot 100 · Chart dated Dec 5", "rows": [["<b>“Choosin’ Texas”</b> · Ella Langley", "#1 · week 30", "top1"], ["<b>“All I Want for Christmas Is You”</b> · Mariah Carey", "#2 · she has thawed"], ["<b>“Jingle Bell Rock”</b> · Bobby Helms", "#4 · from 1957"], ["<b>“Boston”</b> · Stella Lefty", "#6"], ["<b>“Dracula”</b> · Tame Impala & JENNIE", "#8"], ["<b>“Stupid Song”</b> · Olivia Rodrigo", "#10"]], "z": "6 of the top 10 are Christmas songs. Two came out in the 1950s.", "sec": "Hits", "m": "The Hot 100 · Chart dated Dec 5"}, {"t": "list", "e": "😬", "h": "The Questionable", "rows": [["<b>“Choosin’ Texas,” still</b>", "30 weeks. It’s choosing all of us now.", "bad"], ["<b>“Housewife”</b> · Tate McRae", "Evicted from the top 10 by Santa", "bad"], ["<b>“Rockin’ Around the Christmas Tree”</b>", "#5. Released 1958. Still rockin’.", "bad"], ["<b>The Christmas brigade</b>", "Mariah, Wham!, Brenda Lee, Andy Williams, Ariana…", "bad"]], "z": "Hands up if you’d sing any of these at karaoke. Keep it up if you’re that person.", "sec": "Questionable", "m": "The Questionable"}, {"t": "prompt", "e": "🎤", "q": "…there’s a song that gets you through a hard shift.", "z": "Shout it out. We’re building a unit playlist.", "sec": "Wrap"}]};</script><script>
 (function(){
   var D=window.DECK,S=D.slides,i=0,st=0,seen={};
   var $=function(s){return document.querySelector(s)};
@@ -95,6 +117,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1060}
     if(s.t==='list')return s.rows.length+(s.z?1:0);
     return 0;
   }
+  window.DECKAPI={get:function(){return {i:i,st:st,s:S[i]}}};
   function label(s){return s.m||s.q||s.h||''}
   function build(s){
     var h='';
@@ -132,6 +155,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1060}
     $('.count').textContent=(i+1)+' / '+S.length;
     $('.sec').textContent=s.sec||'';
     $('.sec').style.display=s.sec?'':'none';
+    if(window.CWLIVE)CWLIVE.sync();
   }
   function go(k,toEnd){i=Math.max(0,Math.min(S.length-1,k));seen[i]=1;build(S[i]);st=toEnd?max(S[i]):0;apply();closeMenu()}
   function next(){var m=max(S[i]);if(st<m){st++;apply()}else if(i<S.length-1)go(i+1);else openMenu()}
@@ -159,7 +183,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1060}
     else if(k==='m'||k==='M'){menu.classList.contains('on')?closeMenu():openMenu()}
     else if(k==='Escape'){closeMenu()}
     else if(k==='a'||k==='A'){all()}
+    else if((k==='p'||k==='P')&&window.CWLIVE){CWLIVE.toggle()}
   });
   go(0);
 })();
-</script><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script></body></html>
+</script><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script><script src="vendor/qrcode.js"></script><script src="live.js"></script></body></html>
