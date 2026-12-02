@@ -26,7 +26,7 @@
     return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
   }
   function isVote(s) { return s.t === 'trivia' || !!s.v; }
-  var REVEAL = 2;
+  var REVEAL = 1;
 
   function stateFor() {
     var g = API.get(), s = g.s, base = { deck: D.id, kick: D.kick, acc: D.acc, i: g.i, e: s.e };
@@ -35,7 +35,7 @@
       return Object.assign(base, {
         kind: 'vote', qkey: D.id + ':' + g.i, q: s.q,
         opts: s.o.map(function (o) { return s.t === 'trivia' ? o[1] : o[0] + '  ' + o[1]; }), letters: s.t === 'trivia',
-        open: g.st >= 1 && !rv, reveal: rv, answer: s.t === 'trivia' ? s.a : null
+        open: !rv, reveal: rv, answer: s.t === 'trivia' ? s.a : null
       });
     }
     if (s.t === 'title') return Object.assign(base, { kind: 'title', q: s.h });

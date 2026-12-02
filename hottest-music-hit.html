@@ -13,7 +13,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1060}
 .card.anim{animation:pop .35s ease}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 [data-st]{transition:opacity .35s ease,transform .35s ease}
-.off{opacity:0;transform:translateY(12px);pointer-events:none}
+.off{opacity:0 !important;transform:translateY(12px);pointer-events:none}
 .hl{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#d7b4ff}
 .zing{margin-top:auto;font-size:22px;font-style:italic;opacity:.92;line-height:1.35}
 /* title */
@@ -112,8 +112,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1060}
   function max(s){
     if(s.t==='title')return 0;
     if(s.t==='prompt')return s.z?1:0;
-    if(s.t==='poll')return s.z?2:1;
-    if(s.t==='trivia')return 2;
+    if(s.t==='poll'||s.t==='trivia')return 1;
     if(s.t==='list')return s.rows.length+(s.z?1:0);
     return 0;
   }
@@ -128,11 +127,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1060}
     }else if(s.t==='poll'||s.t==='trivia'){
       var lab=s.t==='trivia'?'🧠 Guess!':(s.l||'📱 Vote on your phone');
       h='<div class="qrow"><div class="qe">'+s.e+'</div><div><div class="hl">'+lab+'</div><div class="q">'+s.q+'</div></div></div>';
-      h+='<div class="tiles'+(s.o.length===4?' two':'')+'" data-st="1">';
+      h+='<div class="tiles'+(s.o.length===4?' two':'')+'">';
       s.o.forEach(function(o){h+='<div class="tile"><span class="e">'+o[0]+'</span><span>'+o[1]+'</span></div>'});
       h+='</div>';
-      if(s.t==='trivia')h+='<div class="ans" data-st="2">✅ '+s.r+'</div>';
-      else if(s.z)h+='<div class="zing" data-st="2">🎤 '+s.z+'</div>';
+      if(s.t==='trivia')h+='<div class="ans" data-st="1">✅ '+s.r+'</div>';
+      else if(s.z)h+='<div class="zing" data-st="1">🎤 '+s.z+'</div>';
     }else if(s.t==='list'){
       h='<div class="lh"><span class="e">'+s.e+'</span><span>'+s.h+'</span></div><div class="rows'+(s.rows.length<=4?' big':'')+'">';
       s.rows.forEach(function(r,k){h+='<div class="row '+(r[2]||'')+'" data-st="'+(k+1)+'"><span>'+r[0]+'</span><span class="r">'+(r[1]||'')+'</span></div>'});
@@ -146,10 +145,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1060}
     var s=S[i];
     card.querySelectorAll('[data-st]').forEach(function(e){e.classList.toggle('off',st<+e.getAttribute('data-st'))});
     if(s.t==='trivia'){
-      card.querySelectorAll('.tile').forEach(function(t,k){t.classList.toggle('right',st>=2&&k===s.a);t.classList.toggle('wrong',st>=2&&k!==s.a)});
+      card.querySelectorAll('.tile').forEach(function(t,k){t.classList.toggle('right',st>=1&&k===s.a);t.classList.toggle('wrong',st>=1&&k!==s.a)});
     }
     var m=max(s);
-    $('.next').textContent=st<m?(s.t==='trivia'&&st===1?'Reveal answer ✅':'Reveal ▶'):(i<S.length-1?'Next ▶':'☰ Menu');
+    $('.next').textContent=st<m?(s.t==='trivia'?'Reveal answer ✅':(s.t==='poll'?'Reveal results 📊':'Reveal ▶')):(i<S.length-1?'Next ▶':'☰ Menu');
     $('.all').style.visibility=st<m?'visible':'hidden';
     $('.back').style.visibility=(i||st)?'visible':'hidden';
     $('.count').textContent=(i+1)+' / '+S.length;
