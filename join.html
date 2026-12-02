@@ -22,8 +22,8 @@ h1{font-size:28px;line-height:1.2;margin:14px 0 6px;text-align:center}
 p.sub{text-align:center;opacity:.85;font-size:17px;margin:4px 0}
 .q{font-size:22px;font-weight:800;line-height:1.25;margin:6px 0 16px}
 .qe{font-size:40px}
-.opts{display:grid;gap:10px}
-button.o{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff;border-radius:16px;padding:16px;font:inherit;font-size:18px;font-weight:700;min-height:62px;cursor:pointer;transition:transform .1s,background .2s}
+.opts{display:grid;gap:8px}
+button.o{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:12px 14px;font:inherit;font-size:17px;font-weight:700;min-height:54px;cursor:pointer;transition:transform .1s,background .2s}
 button.o:active{transform:scale(.98)}
 button.o .l{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-weight:900}
 button.o.sel{background:var(--acc);color:var(--ink);border-color:var(--acc)}
@@ -102,10 +102,10 @@ input{font:inherit;font-size:34px;font-weight:900;letter-spacing:.3em;text-align
     clear();
     if(k==='vote')return renderVote();
     if(k==='hands'){
-      app.appendChild(el('div','big','✋'));
-      app.appendChild(el('h1',null,'Hands up in the room!'));
+      app.appendChild(el('div','big','👀'));
+      app.appendChild(el('h1',null,'Eyes on the big screen!'));
       if(S.q)app.appendChild(el('p','sub',S.q));
-      app.appendChild(el('p','sub','Phones down for this one 😄'));
+      app.appendChild(el('p','sub','Next vote pops up here automatically.'));
       return;
     }
     app.appendChild(el('div','big',S.e||'👀'));

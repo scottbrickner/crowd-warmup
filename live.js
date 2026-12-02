@@ -34,7 +34,7 @@
       var rv = g.st >= REVEAL;
       return Object.assign(base, {
         kind: 'vote', qkey: D.id + ':' + g.i, q: s.q,
-        opts: s.o.map(function (o) { return o[1]; }), letters: s.t === 'trivia',
+        opts: s.o.map(function (o) { return s.t === 'trivia' ? o[1] : o[0] + '  ' + o[1]; }), letters: s.t === 'trivia',
         open: g.st >= 1 && !rv, reveal: rv, answer: s.t === 'trivia' ? s.a : null
       });
     }
