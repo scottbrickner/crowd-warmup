@@ -1,28 +1,165 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TV — Hits & Guilty Pleasures</title><style>
 html,body{margin:0;height:100%;overflow:hidden;background:#0b2c45}
 *{box-sizing:border-box}
-.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;
-  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#071a2b,#0b2c45 55%,#0d3b4a);padding:40px 56px 30px;overflow:hidden}
-.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(127,227,255,.20),transparent 70%);top:-220px;right:-160px;pointer-events:none}
-.top{position:relative;display:flex;justify-content:space-between;align-items:center}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#071a2b,#0b2c45 55%,#0d3b4a);overflow:hidden;user-select:none}
+.glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(127,227,255,.20),transparent 70%);top:-240px;right:-170px;pointer-events:none}
+.top{position:absolute;left:56px;right:56px;top:32px;height:40px;display:flex;justify-content:space-between;align-items:center}
 .kick{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#7fe3ff;font-weight:800}
+.pills{display:flex;gap:8px}
 .pill{font-size:15px;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;font-weight:700}
-.foot{position:absolute;right:56px;bottom:16px;font-size:12px;opacity:.5}
-
-.grid{position:relative;display:grid;grid-template-columns:500px 1fr;gap:36px;margin-top:22px;height:590px}
-.grid>div:last-child{display:flex;flex-direction:column;justify-content:center}
-.hands{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:26px 30px;display:flex;flex-direction:column;justify-content:space-evenly}
-.hands h2{margin:0;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:#7fe3ff}
-.hands div{font-size:28px;font-weight:650;line-height:1.3;padding-left:14px;border-left:3px solid #7fe3ff}
-.label{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;opacity:.8;margin:0 0 8px}
-.row{display:flex;justify-content:space-between;gap:14px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 16px;margin-bottom:7px;font-size:18px}
-.row .r{opacity:.8;white-space:nowrap;font-size:16px}
-.row.top1{background:rgba(127,227,255,.16);border-left:5px solid #7fe3ff}
+.pill.sec{background:#7fe3ff;color:#071a2b}
+.card{position:absolute;left:56px;right:56px;top:92px;bottom:104px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:30px 40px;display:flex;flex-direction:column}
+.card.anim{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+[data-st]{transition:opacity .35s ease,transform .35s ease}
+.off{opacity:0;transform:translateY(12px);pointer-events:none}
+.hl{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#7fe3ff}
+.zing{margin-top:auto;font-size:22px;font-style:italic;opacity:.92;line-height:1.35}
+/* title */
+.tt{margin:auto;text-align:center}
+.tem{font-size:110px;line-height:1}
+.th{font-size:68px;font-weight:900;margin-top:14px;letter-spacing:-.01em}
+.ts{font-size:26px;opacity:.85;margin-top:10px}
+/* prompt */
+.pr{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pe{font-size:92px;line-height:1;margin:26px 0 18px}
+.pq{font-size:50px;font-weight:850;line-height:1.2;max-width:1040px}
+.pr .zing{text-align:center}
+/* poll + trivia */
+.qrow{display:flex;gap:22px;align-items:center}
+.qe{font-size:66px;line-height:1}
+.q{font-size:40px;font-weight:850;line-height:1.18;margin-top:4px}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;margin:22px 0 18px}
+.tiles.two{grid-template-columns:repeat(2,1fr)}
+.tile{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-left:5px solid #7fe3ff;border-radius:14px;padding:12px 18px;font-size:22px;font-weight:650;line-height:1.25;display:flex;gap:14px;align-items:center;transition:all .35s ease}
+.tile .e{font-size:30px;flex-shrink:0}
+.tiles.two .tile .e{font-size:24px;font-weight:900;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+.tile.right .e{background:rgba(0,0,0,.15)}
+.tile.right{background:#7fe3ff;color:#071a2b;border-color:#7fe3ff;transform:scale(1.03);font-weight:850}
+.tile.wrong{opacity:.3}
+.ans{margin-top:auto;font-size:23px;font-weight:700;line-height:1.35;background:rgba(0,0,0,.22);border-left:5px solid #7fe3ff;border-radius:12px;padding:12px 18px}
+/* list */
+.lh{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:900}
+.lh .e{font-size:44px}
+.rows{display:flex;flex-direction:column;gap:9px;margin:18px 0 14px}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:11px 20px;font-size:23px}
+.row .r{opacity:.88;white-space:nowrap;font-size:20px}
+.rows.big .row{padding:18px 24px;font-size:27px}
+.rows.big .row .r{font-size:23px}
+.row.top1{background:rgba(127,227,255,.16);border-left:6px solid #7fe3ff}
 .row.bad{background:rgba(255,170,90,.16)}
-.note{font-size:15px;opacity:.85;font-style:italic;margin:4px 2px 16px}
-.feat{display:flex;gap:16px;align-items:center;background:linear-gradient(90deg,rgba(215,180,255,.25),rgba(255,120,200,.12));border:1px solid rgba(215,180,255,.4);border-radius:16px;padding:12px 16px;margin-bottom:14px}
-.feat .art{width:64px;height:64px;flex-shrink:0;border-radius:14px;background:conic-gradient(from 200deg,#ff6ec7,#a96bff,#5ad1ff,#ff6ec7);display:flex;align-items:center;justify-content:center;font-size:30px}
-.feat .t{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#7fe3ff}
-.feat .n{font-size:24px;font-weight:900}
-.feat .s{font-size:15px;opacity:.8}
-</style></head><body><div class="stage"><div class="glow"></div><div class="top"><div class="kick">📺 Crowd Work · Binge Watch</div><div class="pill">Late Oct 2026</div></div><div class="grid"><div class="hands"><h2>✋ Hands up if…</h2><div>…you’ve said “one more episode” and watched the sun come up.</div><div>…you’ve slept through a whole season after a stretch of nights.</div><div>…you’ve yelled “that’s NOT how a code works” at a medical show.</div><div>…you pay for streaming services you forgot you have.</div></div><div><div class="label">🏆 The Hits</div><div class="row top1"><span><b>Below</b> · Netflix sea-monster thriller</span><span class="r">#1 · 3 weeks</span></div><div class="row "><span><b>Lupin — Part 4</b> · Netflix heist drama</span><span class="r">Big debut</span></div><div class="row "><span><b>Nobody Wants This — S3</b> · Netflix rom-com</span><span class="r">#2 globally</span></div><div class="row "><span><b>Carrie</b> · Prime Video</span><span class="r">#2 on Nielsen US</span></div><div class="note">Pitch your favorite in one sentence. Spoilers = charting the rest of the shift.</div><div class="label">🙈 The Guilty Pleasures</div><div class="row bad"><span><b>Love Is Blind S11: Boston</b></span><span class="r">#5 worldwide. Somehow.</span></div><div class="row bad"><span><b>WWE Raw</b> · weekly wrestling</span><span class="r">in Netflix’s Top 10</span></div><div class="row bad"><span><b>Instadocs: AI Gone Wild</b></span><span class="r">Top 10. Of course.</span></div><div class="note">Hands up if you’ve watched one. Keep it up if you’d admit it to your manager.</div></div></div><div class="foot">Netflix Top 10 (Oct 19–25), Nielsen Streaming Top 10, Tom’s Guide · Nov 2026</div></div><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script></body></html>
+/* nav */
+.nav{position:absolute;left:56px;right:56px;bottom:34px;height:50px;display:flex;justify-content:space-between;align-items:center}
+.grp{display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit;background:rgba(255,255,255,.14);color:#fff}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.go{background:#7fe3ff;color:#071a2b;min-width:150px}
+.hint{font-size:12px;opacity:.5}
+.foot{position:absolute;right:56px;bottom:10px;font-size:11px;opacity:.45}
+/* menu */
+.menu{position:absolute;inset:0;background:rgba(8,4,12,.95);padding:32px 56px;display:none;z-index:9}
+.menu.on{display:block;animation:pop .25s ease}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mh b{font-size:28px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mi{text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;min-height:104px;display:flex;flex-direction:column;gap:6px}
+.mi:hover{background:rgba(255,255,255,.15)}
+.mi .n{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7fe3ff}
+.mi .l{font-size:17px;font-weight:700;line-height:1.25}
+.mi.seen{opacity:.5}
+.mi.seen .n:after{content:' ✓'}
+.mi.cur{outline:3px solid #7fe3ff;opacity:1}
+</style></head><body>
+<div class="stage"><div class="glow"></div>
+<div class="top"><div class="kick">📺 Crowd Work · Binge Watch</div><div class="pills"><span class="pill sec"></span><span class="pill">Netflix Top 10 · Nov 23–29</span><span class="pill count"></span></div></div>
+<div class="card"></div>
+<div class="nav">
+  <div class="grp"><button class="btn back">◀ Back</button><button class="btn mbtn">☰ Questions</button></div>
+  <div class="hint">Space / → reveal · ← back · M menu · A show all</div>
+  <div class="grp"><button class="btn all">Show all</button><button class="btn go next">Reveal ▶</button></div>
+</div>
+<div class="foot">Netflix Top 10 (Nov 23–29, 2026), Nielsen Streaming Top 10 (Nov 2–8, 2026)</div>
+<div class="menu"><div class="mh"><b>Pick a question to reveal</b><button class="btn mclose">✕ Close</button></div><div class="mgrid"></div></div>
+</div>
+<script>window.DECK={"slides": [{"t": "title", "e": "🛋️", "h": "Binge Watch", "s": "What the room is watching (and won’t admit to)", "sec": "Start", "m": "Intro"}, {"t": "prompt", "e": "🌅", "q": "…you’ve said “one more episode” and watched the sun come up.", "z": "Night shift: that’s just a Tuesday.", "sec": "Hands up"}, {"t": "prompt", "e": "🦃", "q": "…you watched something with family over Thanksgiving and instantly regretted it.", "z": "Keep it up if Grandma asked you to explain the plot. Twice.", "sec": "Hands up"}, {"t": "prompt", "e": "🩺", "q": "…you’ve yelled “that’s NOT how a code works” at a medical show.", "z": "TV codes: three compressions, one dramatic shock, everybody’s fine. Sure.", "sec": "Hands up"}, {"t": "prompt", "e": "💸", "q": "…you’re paying for a streaming service you forgot you have.", "z": "Keep it up if it’s more than one. No judgment. We’re doing it too.", "sec": "Hands up"}, {"t": "trivia", "e": "🏆", "q": "Guess: Netflix’s most-watched English show last week?", "o": [["A", "The Hunting Wives — S2"], ["B", "The Trials of Karen Read"], ["C", "Black Doves — S2"], ["D", "WWE Raw"]], "a": 1, "r": "The Trials of Karen Read — 13M views, more than double the #2 show.", "sec": "Guess"}, {"t": "list", "e": "🏆", "h": "The Hits · Netflix, Nov 23–29", "rows": [["<b>The Trials of Karen Read</b> · true crime", "13.0M views", "top1"], ["<b>The Body</b>", "5.7M"], ["<b>From</b> · S1", "4.4M"], ["<b>The Hunting Wives</b> · S2", "4.2M in 4 days"], ["<b>Nate Bargatze: Good For Nathan</b> · comedy", "3.9M"], ["<b>Black Doves</b> · S2", "2.4M"]], "z": "Netflix’s #1 title overall? An animated movie called Steps — 20.5M views.", "sec": "Hits", "m": "The Hits · Netflix, Nov 23–29"}, {"t": "list", "e": "🙈", "h": "The Guilty Pleasures", "rows": [["<b>Salish’s 12 Games of Christmas</b>", "#6 · 3.6M views. You know who you are.", "bad"], ["<b>Stranded with my Mother-in-Law</b> · S4", "Top 10. Too soon after Thanksgiving?", "bad"], ["<b>WWE Raw</b>", "Top 10. Every. Single. Week.", "bad"], ["<b>Love Is Blind</b>", "#1 on Nielsen US in early Nov · 691M minutes", "bad"]], "z": "Keep your hand up if you’d admit any of these to your manager.", "sec": "Guilty pleasures", "m": "The Guilty Pleasures"}, {"t": "prompt", "e": "🎤", "q": "…there’s a show the whole room needs to start tonight.", "z": "Pitch it in one sentence. Spoilers = charting the rest of the shift.", "sec": "Wrap"}]};</script><script>
+(function(){
+  var D=window.DECK,S=D.slides,i=0,st=0,seen={};
+  var $=function(s){return document.querySelector(s)};
+  var card=$('.card'),menu=$('.menu'),mgrid=$('.mgrid');
+  function max(s){
+    if(s.t==='title')return 0;
+    if(s.t==='prompt')return s.z?1:0;
+    if(s.t==='poll')return s.z?2:1;
+    if(s.t==='trivia')return 2;
+    if(s.t==='list')return s.rows.length+(s.z?1:0);
+    return 0;
+  }
+  function label(s){return s.m||s.q||s.h||''}
+  function build(s){
+    var h='';
+    if(s.t==='title'){
+      h='<div class="tt"><div class="tem">'+s.e+'</div><div class="th">'+s.h+'</div><div class="ts">'+(s.s||'')+'</div></div>';
+    }else if(s.t==='prompt'){
+      h='<div class="pr"><div class="hl">✋ Hands up if…</div><div class="pe">'+s.e+'</div><div class="pq">'+s.q+'</div>'+(s.z?'<div class="zing" data-st="1">🎤 '+s.z+'</div>':'')+'</div>';
+    }else if(s.t==='poll'||s.t==='trivia'){
+      var lab=s.t==='trivia'?'🧠 Guess!':(s.l||'✋ Hands up for…');
+      h='<div class="qrow"><div class="qe">'+s.e+'</div><div><div class="hl">'+lab+'</div><div class="q">'+s.q+'</div></div></div>';
+      h+='<div class="tiles'+(s.o.length===4?' two':'')+'" data-st="1">';
+      s.o.forEach(function(o){h+='<div class="tile"><span class="e">'+o[0]+'</span><span>'+o[1]+'</span></div>'});
+      h+='</div>';
+      if(s.t==='trivia')h+='<div class="ans" data-st="2">✅ '+s.r+'</div>';
+      else if(s.z)h+='<div class="zing" data-st="2">🎤 '+s.z+'</div>';
+    }else if(s.t==='list'){
+      h='<div class="lh"><span class="e">'+s.e+'</span><span>'+s.h+'</span></div><div class="rows'+(s.rows.length<=4?' big':'')+'">';
+      s.rows.forEach(function(r,k){h+='<div class="row '+(r[2]||'')+'" data-st="'+(k+1)+'"><span>'+r[0]+'</span><span class="r">'+(r[1]||'')+'</span></div>'});
+      h+='</div>';
+      if(s.z)h+='<div class="zing" data-st="'+(s.rows.length+1)+'">🎤 '+s.z+'</div>';
+    }
+    card.innerHTML=h;
+    card.classList.remove('anim');void card.offsetWidth;card.classList.add('anim');
+  }
+  function apply(){
+    var s=S[i];
+    card.querySelectorAll('[data-st]').forEach(function(e){e.classList.toggle('off',st<+e.getAttribute('data-st'))});
+    if(s.t==='trivia'){
+      card.querySelectorAll('.tile').forEach(function(t,k){t.classList.toggle('right',st>=2&&k===s.a);t.classList.toggle('wrong',st>=2&&k!==s.a)});
+    }
+    var m=max(s);
+    $('.next').textContent=st<m?(s.t==='trivia'&&st===1?'Reveal answer ✅':'Reveal ▶'):(i<S.length-1?'Next ▶':'☰ Menu');
+    $('.all').style.visibility=st<m?'visible':'hidden';
+    $('.back').style.visibility=(i||st)?'visible':'hidden';
+    $('.count').textContent=(i+1)+' / '+S.length;
+    $('.sec').textContent=s.sec||'';
+    $('.sec').style.display=s.sec?'':'none';
+  }
+  function go(k,toEnd){i=Math.max(0,Math.min(S.length-1,k));seen[i]=1;build(S[i]);st=toEnd?max(S[i]):0;apply();closeMenu()}
+  function next(){var m=max(S[i]);if(st<m){st++;apply()}else if(i<S.length-1)go(i+1);else openMenu()}
+  function back(){if(st>0){st--;apply()}else if(i>0)go(i-1,true)}
+  function all(){st=max(S[i]);apply()}
+  function openMenu(){
+    mgrid.innerHTML='';
+    S.forEach(function(s,k){
+      var b=document.createElement('button');
+      b.className='mi'+(seen[k]?' seen':'')+(k===i?' cur':'');
+      b.innerHTML='<span class="n">'+(k+1)+' · '+(s.sec||'')+'</span><span class="l">'+s.e+' '+label(s)+'</span>';
+      b.onclick=function(){go(k)};
+      mgrid.appendChild(b);
+    });
+    menu.classList.add('on');
+  }
+  function closeMenu(){menu.classList.remove('on')}
+  $('.next').onclick=next;$('.back').onclick=back;$('.all').onclick=all;
+  $('.mbtn').onclick=function(){menu.classList.contains('on')?closeMenu():openMenu()};
+  $('.mclose').onclick=closeMenu;
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();if(!menu.classList.contains('on'))next()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();if(!menu.classList.contains('on'))back()}
+    else if(k==='m'||k==='M'){menu.classList.contains('on')?closeMenu():openMenu()}
+    else if(k==='Escape'){closeMenu()}
+    else if(k==='a'||k==='A'){all()}
+  });
+  go(0);
+})();
+</script><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script></body></html>

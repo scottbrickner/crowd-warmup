@@ -1,65 +1,165 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crowd Warm-Up</title><style>
 html,body{margin:0;height:100%;overflow:hidden;background:#5c1420}
 *{box-sizing:border-box}
-.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;
-  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#2a0a12,#5c1420 55%,#8b2525);padding:40px 56px 30px;overflow:hidden}
-.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,204,77,.26),transparent 70%);top:-220px;right:-160px;pointer-events:none}
-.top{position:relative;display:flex;justify-content:space-between;align-items:center}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#2a0a12,#5c1420 55%,#8b2525);overflow:hidden;user-select:none}
+.glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,204,77,.26),transparent 70%);top:-240px;right:-170px;pointer-events:none}
+.top{position:absolute;left:56px;right:56px;top:32px;height:40px;display:flex;justify-content:space-between;align-items:center}
 .kick{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#ffcc4d;font-weight:800}
+.pills{display:flex;gap:8px}
 .pill{font-size:15px;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;font-weight:700}
-.foot{position:absolute;right:56px;bottom:16px;font-size:12px;opacity:.5}
-
-.card{position:relative;margin-top:22px;height:530px;display:flex;flex-direction:column;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:30px 36px;animation:pop .35s ease}
-.qrow{display:flex;gap:20px;align-items:center}
-.emoji{font-size:64px;line-height:1}
-.hl{font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#ffcc4d}
-.q{font-size:44px;font-weight:850;line-height:1.2;margin-top:4px}
-.tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:16px;margin:28px 0 22px}
-.tile{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-left:5px solid #ffcc4d;border-radius:14px;padding:16px 20px;font-size:25px;font-weight:650;display:flex;gap:14px;align-items:center}
-.tile .e{font-size:32px}
-.zing{font-size:21px;opacity:.9;font-style:italic}
-.nav{position:absolute;left:56px;right:56px;bottom:30px;display:flex;justify-content:space-between;align-items:center}
-button{border:0;border-radius:12px;padding:12px 24px;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit}
-.prev{background:rgba(255,255,255,.14);color:#fff}
-.next{background:#ffcc4d;color:#2a0a12}
-.dots{display:flex;gap:6px}
-.dots span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer}
-.dots span.on{background:#ffcc4d;width:24px;border-radius:5px}
-.foot{bottom:6px}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-</style></head><body><div class="stage"><div class="glow"></div><div class="top"><div class="kick">🩺 Crowd Work · Getting to Know You</div><div class="pill"></div></div><div class="slot"></div><div class="nav"><button class="prev">◀ Back</button><div class="dots"></div><button class="next">Next ▶</button></div><div class="foot">Keck Medicine of USC · Together we are limitless</div></div><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script><script>
+.pill.sec{background:#ffcc4d;color:#2a0a12}
+.card{position:absolute;left:56px;right:56px;top:92px;bottom:104px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:30px 40px;display:flex;flex-direction:column}
+.card.anim{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+[data-st]{transition:opacity .35s ease,transform .35s ease}
+.off{opacity:0;transform:translateY(12px);pointer-events:none}
+.hl{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#ffcc4d}
+.zing{margin-top:auto;font-size:22px;font-style:italic;opacity:.92;line-height:1.35}
+/* title */
+.tt{margin:auto;text-align:center}
+.tem{font-size:110px;line-height:1}
+.th{font-size:68px;font-weight:900;margin-top:14px;letter-spacing:-.01em}
+.ts{font-size:26px;opacity:.85;margin-top:10px}
+/* prompt */
+.pr{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pe{font-size:92px;line-height:1;margin:26px 0 18px}
+.pq{font-size:50px;font-weight:850;line-height:1.2;max-width:1040px}
+.pr .zing{text-align:center}
+/* poll + trivia */
+.qrow{display:flex;gap:22px;align-items:center}
+.qe{font-size:66px;line-height:1}
+.q{font-size:40px;font-weight:850;line-height:1.18;margin-top:4px}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;margin:22px 0 18px}
+.tiles.two{grid-template-columns:repeat(2,1fr)}
+.tile{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-left:5px solid #ffcc4d;border-radius:14px;padding:12px 18px;font-size:22px;font-weight:650;line-height:1.25;display:flex;gap:14px;align-items:center;transition:all .35s ease}
+.tile .e{font-size:30px;flex-shrink:0}
+.tiles.two .tile .e{font-size:24px;font-weight:900;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+.tile.right .e{background:rgba(0,0,0,.15)}
+.tile.right{background:#ffcc4d;color:#2a0a12;border-color:#ffcc4d;transform:scale(1.03);font-weight:850}
+.tile.wrong{opacity:.3}
+.ans{margin-top:auto;font-size:23px;font-weight:700;line-height:1.35;background:rgba(0,0,0,.22);border-left:5px solid #ffcc4d;border-radius:12px;padding:12px 18px}
+/* list */
+.lh{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:900}
+.lh .e{font-size:44px}
+.rows{display:flex;flex-direction:column;gap:9px;margin:18px 0 14px}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:11px 20px;font-size:23px}
+.row .r{opacity:.88;white-space:nowrap;font-size:20px}
+.rows.big .row{padding:18px 24px;font-size:27px}
+.rows.big .row .r{font-size:23px}
+.row.top1{background:rgba(255,204,77,.18);border-left:6px solid #ffcc4d}
+.row.bad{background:rgba(0,0,0,.25)}
+/* nav */
+.nav{position:absolute;left:56px;right:56px;bottom:34px;height:50px;display:flex;justify-content:space-between;align-items:center}
+.grp{display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit;background:rgba(255,255,255,.14);color:#fff}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.go{background:#ffcc4d;color:#2a0a12;min-width:150px}
+.hint{font-size:12px;opacity:.5}
+.foot{position:absolute;right:56px;bottom:10px;font-size:11px;opacity:.45}
+/* menu */
+.menu{position:absolute;inset:0;background:rgba(8,4,12,.95);padding:32px 56px;display:none;z-index:9}
+.menu.on{display:block;animation:pop .25s ease}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mh b{font-size:28px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mi{text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;min-height:104px;display:flex;flex-direction:column;gap:6px}
+.mi:hover{background:rgba(255,255,255,.15)}
+.mi .n{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffcc4d}
+.mi .l{font-size:17px;font-weight:700;line-height:1.25}
+.mi.seen{opacity:.5}
+.mi.seen .n:after{content:' ✓'}
+.mi.cur{outline:3px solid #ffcc4d;opacity:1}
+</style></head><body>
+<div class="stage"><div class="glow"></div>
+<div class="top"><div class="kick">🩺 Crowd Work · Welcome to Keck</div><div class="pills"><span class="pill sec"></span><span class="pill">New Hire Warm-Up</span><span class="pill count"></span></div></div>
+<div class="card"></div>
+<div class="nav">
+  <div class="grp"><button class="btn back">◀ Back</button><button class="btn mbtn">☰ Questions</button></div>
+  <div class="hint">Space / → reveal · ← back · M menu · A show all</div>
+  <div class="grp"><button class="btn all">Show all</button><button class="btn go next">Reveal ▶</button></div>
+</div>
+<div class="foot">Code facts: HASC Plain Language Emergency Alerts (2026), AHA BLS. Check Keck policy for local activation steps.</div>
+<div class="menu"><div class="mh"><b>Pick a question to reveal</b><button class="btn mclose">✕ Close</button></div><div class="mgrid"></div></div>
+</div>
+<script>window.DECK={"slides": [{"t": "title", "e": "👋", "h": "While we wait…", "s": "Hands up, phones down. Let’s see who’s in the room.", "sec": "Start", "m": "Welcome"}, {"t": "poll", "e": "🅿️", "q": "How did parking go this morning?", "o": [["😎", "First try. Nailed it."], ["🔁", "Second lap around"], ["🕵️", "Followed someone who looked confident"], ["🚶", "Parked so far away I hit my step goal"], ["🚆", "Took the train. Smug about it."], ["📱", "Still looking. Answering from the car."]], "z": "If you followed someone who looked confident: they were also lost.", "sec": "Warm-up"}, {"t": "poll", "e": "👵", "q": "How would you explain your job to your grandma?", "o": [["🩺", "Nurse: I keep people alive and chart about it"], ["🤝", "PCT: I’m why the nurse survives the shift"], ["🧑‍⚕️", "APP: Doctor-ish. Please don’t make it weird."], ["💊", "Pharmacy: I say “no” to doses for a living"], ["🦿", "Therapy: I get people walking, eating, and talking"], ["🏠", "Case Mgmt: I’m how you get to go home"]], "z": "Grandma still thinks everyone here is a doctor. Let her have this.", "sec": "Warm-up"}, {"t": "poll", "e": "🖥️", "q": "Which charting system are you coming from?", "o": [["🟦", "Cerner / Oracle Health"], ["🟩", "Epic"], ["⬛", "Meditech"], ["📝", "Paper charts (respect)"], ["🗒️", "Sticky notes and vibes"]], "z": "Epic people: welcome to Cerner. Your feelings are valid. The support group meets at lunch.", "sec": "Warm-up"}, {"t": "poll", "e": "😵", "q": "Hardest part of week one so far?", "o": [["📸", "The badge photo"], ["🔑", "14 new passwords"], ["🚻", "Finding the bathroom"], ["🛗", "The elevator that skips my floor"], ["📛", "Learning 80 new names"], ["😎", "Nothing. I’m thriving."]], "z": "If you said “nothing,” you haven’t met the elevators yet.", "sec": "Warm-up"}, {"t": "poll", "e": "🍩", "q": "What’s your shift snack strategy?", "o": [["🎂", "Birthday cake for someone I’ve never met"], ["🍕", "Whatever the vendor left in the break room"], ["☕", "Coffee counts as a food group"], ["🥗", "Actual meal prep (who ARE you?)"], ["🥨", "Pretzels in my pocket. Since 2019."]], "z": "Pro tip: the break room fridge has a memory. Label your food.", "sec": "Warm-up"}, {"t": "poll", "e": "🏆", "q": "What will you be famous for here in six months?", "o": [["🍪", "Bringing snacks"], ["📛", "Knowing everyone’s name"], ["🗺️", "Still getting lost"], ["⏰", "Being suspiciously early"], ["📧", "Accidentally hitting Reply All"], ["🧘", "Staying calm in chaos"]], "z": "Reply All people: we will find you.", "sec": "Warm-up"}, {"t": "poll", "e": "🤫", "q": "Have you ever said the “Q word” on shift?", "o": [["😇", "Never. I’m not a monster."], ["💀", "Once — and I paid for it"], ["🔥", "Every time. I like chaos."], ["🙃", "What’s the Q word?"]], "z": "If you don’t know: never, EVER say “quiet.” …Oh no. I just said it.", "sec": "Warm-up"}, {"t": "poll", "e": "🌕", "q": "Full moon = busier shift?", "o": [["💯", "Absolutely, 100%"], ["🦉", "Only on nights"], ["📊", "The data says no…"], ["😤", "…but the data never worked a night shift"]], "z": "Evidence-based practice, meet vibes-based practice.", "sec": "Warm-up"}, {"t": "title", "e": "🚨", "h": "Code Primer", "s": "Emergencies 101. Not a pop quiz. (It’s a little bit a pop quiz.)", "sec": "Code Primer", "m": "Code Primer intro"}, {"t": "poll", "e": "🫀", "q": "Have you ever been part of a real code?", "o": [["💪", "Yes — more than I can count"], ["☝️", "Once or twice"], ["🎭", "Only in sim or BLS class"], ["📺", "Only on Grey’s Anatomy"], ["🙈", "No, and I’d like to keep it that way"]], "z": "Wherever you landed, today gets you one step closer to ready.", "sec": "Code Primer"}, {"t": "trivia", "e": "🎵", "q": "Which song do BLS classes use to teach the compression beat?", "o": [["A", "“Stayin’ Alive” — Bee Gees"], ["B", "“Hallelujah” — Leonard Cohen"], ["C", "“All I Want for Christmas Is You” — Mariah Carey"], ["D", "“Choosin’ Texas” — Ella Langley"]], "a": 0, "r": "“Stayin’ Alive.” Push hard, push fast (100–120/min), let the chest recoil. Bonus: “Another One Bites the Dust” is also on tempo. Please hum anything else.", "sec": "Code Primer"}, {"t": "trivia", "e": "🎨", "q": "SoCal hospitals are retiring color codes for plain-language alerts. Which color code survives?", "o": [["A", "Code Red"], ["B", "Code Blue"], ["C", "Code Pink"], ["D", "Code Gray"]], "a": 1, "r": "Code Blue stays — everybody knows it. Most others become “Hospital,” “Medical,” or “Security” Alerts.", "sec": "Code Primer"}, {"t": "trivia", "e": "📢", "q": "Overhead page: “Hospital Alert – Fire Alarm – 2nd Floor East.” What was it called before?", "o": [["A", "Code Red"], ["B", "Code Orange"], ["C", "Code Yellow"], ["D", "Code Triage"]], "a": 0, "r": "Code Red. With plain language you hear it and get it — no decoder ring required.", "sec": "Code Primer"}, {"t": "trivia", "e": "🆘", "q": "Your patient just looks… off. Who’s allowed to call for help?", "o": [["A", "Only the charge nurse"], ["B", "Only the provider"], ["C", "Only once vitals are abnormal"], ["D", "Anyone who’s worried"]], "a": 3, "r": "Anyone who’s worried. “Something’s not right” is reason enough. Never wait for permission.", "sec": "Code Primer"}, {"t": "title", "e": "🙌", "h": "You’re ready.", "s": "Questions so far? Hands up — you’ve had plenty of practice.", "sec": "Wrap", "m": "Wrap-up"}]};</script><script>
 (function(){
-  var S=[
-    {e:'🧭',q:'Where are you coming to Keck from?',o:[['🎓','Brand-new grad'],['🌴','Another LA hospital'],['✈️','Out of state'],['🧳','Travel / agency life'],['🔄','Career changer'],['👋','Back after a break']],z:'New grads: keep your hands up. Everyone else, look at them. That was you once.'},
-    {e:'🌙',q:'What shift are you working?',o:[['☀️','Days'],['🦉','Nights'],['🎲','Rotating'],['🤷','Whatever they give me'],['❓','I’ll find out at orientation']],z:'Night shift, you’re among friends. Day shift, they’re judging your sleep schedule.'},
-    {e:'🚗',q:'How bad is your commute?',o:[['🚶','Under 15 minutes'],['🚙','15 – 30 minutes'],['🛣️','30 – 60 minutes'],['🎧','Over an hour (podcast era)'],['😩','Don’t ask. It’s the 10.']],z:'Over an hour? Raise your coffee instead of your hand.'},
-    {e:'🖥️',q:'Which charting system are you coming from?',o:[['🟦','Cerner / Oracle Health'],['🟩','Epic'],['⬛','Meditech'],['📝','Paper charts (respect)'],['🫣','What’s charting?']],z:'Epic people: welcome to Cerner. Your trauma is valid.'},
-    {e:'💡',q:'What brought you into healthcare?',o:[['👪','A family member'],['🦸','A clinician who inspired me'],['❤️','Wanted to help people'],['🔒','Job security'],['📺','Grey’s Anatomy (be honest)'],['🤔','Still figuring it out']],z:'Grey’s Anatomy hands — we see you. Keep them up. Proudly.'},
-    {e:'☕',q:'How much coffee gets you through a shift?',o:[['😇','None — I’m naturally like this'],['☕','1 cup'],['🫖','2 – 3 cups'],['💉','Basically an IV drip'],['⚡','Energy drinks. Don’t judge.']],z:'If you said “none,” please see me after. We need to study you.'},
-    {e:'🦸',q:'What’s your healthcare superpower?',o:[['💉','First-stick IVs'],['🤝','Calming anxious families'],['🔍','Finding supplies nobody else can'],['⚡','Charting at lightning speed'],['🥪','Surviving on zero lunch break']],z:'Supply finders: you will be the most popular person on your unit by Friday.'},
-    {e:'😵',q:'Hardest part of week one so far?',o:[['🅿️','Parking'],['🚻','Finding the bathroom'],['📛','Learning everyone’s names'],['🪪','Badge access'],['🗺️','Getting lost in the building'],['😎','So far so good!']],z:'Lost in the building? Same. I’ve worked here a while. Still happens.'},
-    {e:'🤫',q:'Have you ever said the “Q word” on shift?',o:[['😇','Never. I’m not a monster.'],['💀','Once — and I paid for it'],['🔥','Every time. I like chaos.'],['🙃','What’s the Q word?']],z:'If you don’t know the Q word: never, EVER say “quiet.” Oh no. I just said it.'},
-    {e:'🌕',q:'Full moon = busier shift?',o:[['💯','Absolutely, 100%'],['🦉','Only on nights'],['📊','The data says no…'],['😤','…but the data never worked a night shift']],z:'Evidence-based practice, meet vibes-based practice.'}
-  ];
-  var R=document.querySelector('.stage'),i=0;
-  function q(s){return R.querySelector(s)}
-  var dots=q('.dots');
-  S.forEach(function(_,k){var d=document.createElement('span');d.onclick=function(){go(k)};dots.appendChild(d)});
-  function render(){
-    var s=S[i];
-    var h='<div class="card"><div class="qrow"><div class="emoji">'+s.e+'</div><div><div class="hl">✋ Hands up if…</div><div class="q">'+s.q+'</div></div></div><div class="tiles">';
-    s.o.forEach(function(o){h+='<div class="tile"><span class="e">'+o[0]+'</span><span>'+o[1]+'</span></div>'});
-    h+='</div><div class="zing">🎤 '+s.z+'</div></div>';
-    q('.slot').innerHTML=h;
-    q('.pill').textContent=(i+1)+' / '+S.length;
-    q('.prev').style.visibility=i?'visible':'hidden';
-    q('.next').textContent=i<S.length-1?'Next ▶':'Again ↺';
-    dots.querySelectorAll('span').forEach(function(d,k){d.className=k===i?'on':''});
+  var D=window.DECK,S=D.slides,i=0,st=0,seen={};
+  var $=function(s){return document.querySelector(s)};
+  var card=$('.card'),menu=$('.menu'),mgrid=$('.mgrid');
+  function max(s){
+    if(s.t==='title')return 0;
+    if(s.t==='prompt')return s.z?1:0;
+    if(s.t==='poll')return s.z?2:1;
+    if(s.t==='trivia')return 2;
+    if(s.t==='list')return s.rows.length+(s.z?1:0);
+    return 0;
   }
-  function go(k){i=(k+S.length)%S.length;render()}
-  q('.next').onclick=function(){go(i+1)};
-  q('.prev').onclick=function(){go(i-1)};
-  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
-  render();
+  function label(s){return s.m||s.q||s.h||''}
+  function build(s){
+    var h='';
+    if(s.t==='title'){
+      h='<div class="tt"><div class="tem">'+s.e+'</div><div class="th">'+s.h+'</div><div class="ts">'+(s.s||'')+'</div></div>';
+    }else if(s.t==='prompt'){
+      h='<div class="pr"><div class="hl">✋ Hands up if…</div><div class="pe">'+s.e+'</div><div class="pq">'+s.q+'</div>'+(s.z?'<div class="zing" data-st="1">🎤 '+s.z+'</div>':'')+'</div>';
+    }else if(s.t==='poll'||s.t==='trivia'){
+      var lab=s.t==='trivia'?'🧠 Guess!':(s.l||'✋ Hands up for…');
+      h='<div class="qrow"><div class="qe">'+s.e+'</div><div><div class="hl">'+lab+'</div><div class="q">'+s.q+'</div></div></div>';
+      h+='<div class="tiles'+(s.o.length===4?' two':'')+'" data-st="1">';
+      s.o.forEach(function(o){h+='<div class="tile"><span class="e">'+o[0]+'</span><span>'+o[1]+'</span></div>'});
+      h+='</div>';
+      if(s.t==='trivia')h+='<div class="ans" data-st="2">✅ '+s.r+'</div>';
+      else if(s.z)h+='<div class="zing" data-st="2">🎤 '+s.z+'</div>';
+    }else if(s.t==='list'){
+      h='<div class="lh"><span class="e">'+s.e+'</span><span>'+s.h+'</span></div><div class="rows'+(s.rows.length<=4?' big':'')+'">';
+      s.rows.forEach(function(r,k){h+='<div class="row '+(r[2]||'')+'" data-st="'+(k+1)+'"><span>'+r[0]+'</span><span class="r">'+(r[1]||'')+'</span></div>'});
+      h+='</div>';
+      if(s.z)h+='<div class="zing" data-st="'+(s.rows.length+1)+'">🎤 '+s.z+'</div>';
+    }
+    card.innerHTML=h;
+    card.classList.remove('anim');void card.offsetWidth;card.classList.add('anim');
+  }
+  function apply(){
+    var s=S[i];
+    card.querySelectorAll('[data-st]').forEach(function(e){e.classList.toggle('off',st<+e.getAttribute('data-st'))});
+    if(s.t==='trivia'){
+      card.querySelectorAll('.tile').forEach(function(t,k){t.classList.toggle('right',st>=2&&k===s.a);t.classList.toggle('wrong',st>=2&&k!==s.a)});
+    }
+    var m=max(s);
+    $('.next').textContent=st<m?(s.t==='trivia'&&st===1?'Reveal answer ✅':'Reveal ▶'):(i<S.length-1?'Next ▶':'☰ Menu');
+    $('.all').style.visibility=st<m?'visible':'hidden';
+    $('.back').style.visibility=(i||st)?'visible':'hidden';
+    $('.count').textContent=(i+1)+' / '+S.length;
+    $('.sec').textContent=s.sec||'';
+    $('.sec').style.display=s.sec?'':'none';
+  }
+  function go(k,toEnd){i=Math.max(0,Math.min(S.length-1,k));seen[i]=1;build(S[i]);st=toEnd?max(S[i]):0;apply();closeMenu()}
+  function next(){var m=max(S[i]);if(st<m){st++;apply()}else if(i<S.length-1)go(i+1);else openMenu()}
+  function back(){if(st>0){st--;apply()}else if(i>0)go(i-1,true)}
+  function all(){st=max(S[i]);apply()}
+  function openMenu(){
+    mgrid.innerHTML='';
+    S.forEach(function(s,k){
+      var b=document.createElement('button');
+      b.className='mi'+(seen[k]?' seen':'')+(k===i?' cur':'');
+      b.innerHTML='<span class="n">'+(k+1)+' · '+(s.sec||'')+'</span><span class="l">'+s.e+' '+label(s)+'</span>';
+      b.onclick=function(){go(k)};
+      mgrid.appendChild(b);
+    });
+    menu.classList.add('on');
+  }
+  function closeMenu(){menu.classList.remove('on')}
+  $('.next').onclick=next;$('.back').onclick=back;$('.all').onclick=all;
+  $('.mbtn').onclick=function(){menu.classList.contains('on')?closeMenu():openMenu()};
+  $('.mclose').onclick=closeMenu;
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();if(!menu.classList.contains('on'))next()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();if(!menu.classList.contains('on'))back()}
+    else if(k==='m'||k==='M'){menu.classList.contains('on')?closeMenu():openMenu()}
+    else if(k==='Escape'){closeMenu()}
+    else if(k==='a'||k==='A'){all()}
+  });
+  go(0);
 })();
-</script></body></html>
+</script><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script></body></html>

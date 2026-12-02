@@ -1,28 +1,165 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Music — Hits & the Questionable</title><style>
 html,body{margin:0;height:100%;overflow:hidden;background:#2a1060}
 *{box-sizing:border-box}
-.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;
-  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#120a2e,#2a1060 55%,#4a0f5c);padding:40px 56px 30px;overflow:hidden}
-.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(215,180,255,.22),transparent 70%);top:-220px;right:-160px;pointer-events:none}
-.top{position:relative;display:flex;justify-content:space-between;align-items:center}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#120a2e,#2a1060 55%,#4a0f5c);overflow:hidden;user-select:none}
+.glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(215,180,255,.22),transparent 70%);top:-240px;right:-170px;pointer-events:none}
+.top{position:absolute;left:56px;right:56px;top:32px;height:40px;display:flex;justify-content:space-between;align-items:center}
 .kick{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#d7b4ff;font-weight:800}
+.pills{display:flex;gap:8px}
 .pill{font-size:15px;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;font-weight:700}
-.foot{position:absolute;right:56px;bottom:16px;font-size:12px;opacity:.5}
-
-.grid{position:relative;display:grid;grid-template-columns:500px 1fr;gap:36px;margin-top:22px;height:590px}
-.grid>div:last-child{display:flex;flex-direction:column;justify-content:center}
-.hands{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:26px 30px;display:flex;flex-direction:column;justify-content:space-evenly}
-.hands h2{margin:0;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:#d7b4ff}
-.hands div{font-size:28px;font-weight:650;line-height:1.3;padding-left:14px;border-left:3px solid #d7b4ff}
-.label{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;opacity:.8;margin:0 0 8px}
-.row{display:flex;justify-content:space-between;gap:14px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 16px;margin-bottom:7px;font-size:18px}
-.row .r{opacity:.8;white-space:nowrap;font-size:16px}
-.row.top1{background:rgba(215,180,255,.18);border-left:5px solid #d7b4ff}
-.row.bad{background:rgba(255,80,80,.15)}
-.note{font-size:15px;opacity:.85;font-style:italic;margin:4px 2px 16px}
-.feat{display:flex;gap:16px;align-items:center;background:linear-gradient(90deg,rgba(215,180,255,.25),rgba(255,120,200,.12));border:1px solid rgba(215,180,255,.4);border-radius:16px;padding:12px 16px;margin-bottom:14px}
-.feat .art{width:64px;height:64px;flex-shrink:0;border-radius:14px;background:conic-gradient(from 200deg,#ff6ec7,#a96bff,#5ad1ff,#ff6ec7);display:flex;align-items:center;justify-content:center;font-size:30px}
-.feat .t{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#d7b4ff}
-.feat .n{font-size:24px;font-weight:900}
-.feat .s{font-size:15px;opacity:.8}
-</style></head><body><div class="stage"><div class="glow"></div><div class="top"><div class="kick">🎧 Crowd Work · On Repeat</div><div class="pill">Billboard Hot 100 · Nov 7</div></div><div class="grid"><div class="hands"><h2>✋ Hands up if…</h2><div>…you have a song stuck in your head right now. (Hum it, cowards.)</div><div>…you’ve blasted music on the drive home after nights to stay awake.</div><div>…your Spotify Wrapped is going to be embarrassing this year.</div><div>…you know every word to a song you claim to hate.</div></div><div><div class="feat"><div class="art">🔥</div><div><div class="t">Hottest new hit</div><div class="n">“Housewife” — Tate McRae</div><div class="s">#1 worldwide · #2 Hot 100 · in 350K+ TikToks</div></div></div><div class="label">🏆 Also on the charts</div><div class="row plain"><span><b>“Choosin’ Texas”</b> · Ella Langley</span><span class="r">#1 · 26 weeks</span></div><div class="row plain"><span><b>“Dracula”</b> · Tame Impala</span><span class="r">#5 · Halloween bump</span></div><div class="row plain"><span><b>“Nicole Kidman”</b> · Adéla</span><span class="r">#6</span></div><div class="label" style="margin-top:14px">😬 The Questionable</div><div class="row bad"><span><b>“Choosin’ Texas,” again</b></span><span class="r">Half a year at #1. Make it stop?</span></div><div class="row bad"><span><b>AI-generated songs</b> · 3 in iTunes US top 10</span><span class="r">including #1 🤖</span></div><div class="row bad"><span><b>“Patient Zero”</b> · Taylor Swift</span><span class="r">Bad name for a nurse playlist</span></div><div class="note">Hands up if you’d play any of these at karaoke. Keep it up if you’re that person.</div></div></div><div class="foot">Billboard Hot 100 (Nov 7, 2026), Variety, Talk of the Charts, TokChart</div></div><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script></body></html>
+.pill.sec{background:#d7b4ff;color:#2a1060}
+.card{position:absolute;left:56px;right:56px;top:92px;bottom:104px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:30px 40px;display:flex;flex-direction:column}
+.card.anim{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+[data-st]{transition:opacity .35s ease,transform .35s ease}
+.off{opacity:0;transform:translateY(12px);pointer-events:none}
+.hl{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#d7b4ff}
+.zing{margin-top:auto;font-size:22px;font-style:italic;opacity:.92;line-height:1.35}
+/* title */
+.tt{margin:auto;text-align:center}
+.tem{font-size:110px;line-height:1}
+.th{font-size:68px;font-weight:900;margin-top:14px;letter-spacing:-.01em}
+.ts{font-size:26px;opacity:.85;margin-top:10px}
+/* prompt */
+.pr{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pe{font-size:92px;line-height:1;margin:26px 0 18px}
+.pq{font-size:50px;font-weight:850;line-height:1.2;max-width:1040px}
+.pr .zing{text-align:center}
+/* poll + trivia */
+.qrow{display:flex;gap:22px;align-items:center}
+.qe{font-size:66px;line-height:1}
+.q{font-size:40px;font-weight:850;line-height:1.18;margin-top:4px}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;margin:22px 0 18px}
+.tiles.two{grid-template-columns:repeat(2,1fr)}
+.tile{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-left:5px solid #d7b4ff;border-radius:14px;padding:12px 18px;font-size:22px;font-weight:650;line-height:1.25;display:flex;gap:14px;align-items:center;transition:all .35s ease}
+.tile .e{font-size:30px;flex-shrink:0}
+.tiles.two .tile .e{font-size:24px;font-weight:900;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+.tile.right .e{background:rgba(0,0,0,.15)}
+.tile.right{background:#d7b4ff;color:#2a1060;border-color:#d7b4ff;transform:scale(1.03);font-weight:850}
+.tile.wrong{opacity:.3}
+.ans{margin-top:auto;font-size:23px;font-weight:700;line-height:1.35;background:rgba(0,0,0,.22);border-left:5px solid #d7b4ff;border-radius:12px;padding:12px 18px}
+/* list */
+.lh{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:900}
+.lh .e{font-size:44px}
+.rows{display:flex;flex-direction:column;gap:9px;margin:18px 0 14px}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:11px 20px;font-size:23px}
+.row .r{opacity:.88;white-space:nowrap;font-size:20px}
+.rows.big .row{padding:18px 24px;font-size:27px}
+.rows.big .row .r{font-size:23px}
+.row.top1{background:rgba(215,180,255,.18);border-left:6px solid #d7b4ff}
+.row.bad{background:rgba(255,80,80,.16)}
+/* nav */
+.nav{position:absolute;left:56px;right:56px;bottom:34px;height:50px;display:flex;justify-content:space-between;align-items:center}
+.grp{display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit;background:rgba(255,255,255,.14);color:#fff}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.go{background:#d7b4ff;color:#2a1060;min-width:150px}
+.hint{font-size:12px;opacity:.5}
+.foot{position:absolute;right:56px;bottom:10px;font-size:11px;opacity:.45}
+/* menu */
+.menu{position:absolute;inset:0;background:rgba(8,4,12,.95);padding:32px 56px;display:none;z-index:9}
+.menu.on{display:block;animation:pop .25s ease}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mh b{font-size:28px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mi{text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;min-height:104px;display:flex;flex-direction:column;gap:6px}
+.mi:hover{background:rgba(255,255,255,.15)}
+.mi .n{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#d7b4ff}
+.mi .l{font-size:17px;font-weight:700;line-height:1.25}
+.mi.seen{opacity:.5}
+.mi.seen .n:after{content:' ✓'}
+.mi.cur{outline:3px solid #d7b4ff;opacity:1}
+</style></head><body>
+<div class="stage"><div class="glow"></div>
+<div class="top"><div class="kick">🎧 Crowd Work · On Repeat</div><div class="pills"><span class="pill sec"></span><span class="pill">Billboard Hot 100 · Dec 5</span><span class="pill count"></span></div></div>
+<div class="card"></div>
+<div class="nav">
+  <div class="grp"><button class="btn back">◀ Back</button><button class="btn mbtn">☰ Questions</button></div>
+  <div class="hint">Space / → reveal · ← back · M menu · A show all</div>
+  <div class="grp"><button class="btn all">Show all</button><button class="btn go next">Reveal ▶</button></div>
+</div>
+<div class="foot">Billboard Hot 100 (chart dated Dec 5, 2026), Billboard, Silas Critiques</div>
+<div class="menu"><div class="mh"><b>Pick a question to reveal</b><button class="btn mclose">✕ Close</button></div><div class="mgrid"></div></div>
+</div>
+<script>window.DECK={"slides": [{"t": "title", "e": "🎶", "h": "On Repeat", "s": "What’s stuck in everyone’s head", "sec": "Start", "m": "Intro"}, {"t": "prompt", "e": "🎄", "q": "…you’ve already heard “All I Want for Christmas Is You” more than 10 times.", "z": "Keep it up if that was during one shift.", "sec": "Hands up"}, {"t": "prompt", "e": "😈", "q": "…you started the Christmas music before Thanksgiving.", "z": "The room will now judge you. Silently. With love.", "sec": "Hands up"}, {"t": "prompt", "e": "🚗", "q": "…you’ve blasted music on the drive home after nights to stay awake.", "z": "Name the song. Bonus points if it’s embarrassing.", "sec": "Hands up"}, {"t": "prompt", "e": "📊", "q": "…your Spotify Wrapped this year is a cry for help.", "z": "Keep it up if it’s mostly one artist. Swifties, we see you.", "sec": "Hands up"}, {"t": "trivia", "e": "🤠", "q": "Which song just set the all-time record for most weeks at #1?", "o": [["A", "“All I Want for Christmas Is You”"], ["B", "“Old Town Road”"], ["C", "“Choosin’ Texas”"], ["D", "“Despacito”"]], "a": 2, "r": "“Choosin’ Texas” by Ella Langley — 30 weeks at #1, a Hot 100 record. Also Billboard’s #1 song of 2026.", "sec": "Guess"}, {"t": "list", "e": "🏆", "h": "The Hot 100 · Chart dated Dec 5", "rows": [["<b>“Choosin’ Texas”</b> · Ella Langley", "#1 · week 30", "top1"], ["<b>“All I Want for Christmas Is You”</b> · Mariah Carey", "#2 · she has thawed"], ["<b>“Jingle Bell Rock”</b> · Bobby Helms", "#4 · from 1957"], ["<b>“Boston”</b> · Stella Lefty", "#6"], ["<b>“Dracula”</b> · Tame Impala & JENNIE", "#8"], ["<b>“Stupid Song”</b> · Olivia Rodrigo", "#10"]], "z": "6 of the top 10 are Christmas songs. Two came out in the 1950s.", "sec": "Hits", "m": "The Hot 100 · Chart dated Dec 5"}, {"t": "list", "e": "😬", "h": "The Questionable", "rows": [["<b>“Choosin’ Texas,” still</b>", "30 weeks. It’s choosing all of us now.", "bad"], ["<b>“Housewife”</b> · Tate McRae", "Evicted from the top 10 by Santa", "bad"], ["<b>“Rockin’ Around the Christmas Tree”</b>", "#5. Released 1958. Still rockin’.", "bad"], ["<b>The Christmas brigade</b>", "Mariah, Wham!, Brenda Lee, Andy Williams, Ariana…", "bad"]], "z": "Hands up if you’d sing any of these at karaoke. Keep it up if you’re that person.", "sec": "Questionable", "m": "The Questionable"}, {"t": "prompt", "e": "🎤", "q": "…there’s a song that gets you through a hard shift.", "z": "Shout it out. We’re building a unit playlist.", "sec": "Wrap"}]};</script><script>
+(function(){
+  var D=window.DECK,S=D.slides,i=0,st=0,seen={};
+  var $=function(s){return document.querySelector(s)};
+  var card=$('.card'),menu=$('.menu'),mgrid=$('.mgrid');
+  function max(s){
+    if(s.t==='title')return 0;
+    if(s.t==='prompt')return s.z?1:0;
+    if(s.t==='poll')return s.z?2:1;
+    if(s.t==='trivia')return 2;
+    if(s.t==='list')return s.rows.length+(s.z?1:0);
+    return 0;
+  }
+  function label(s){return s.m||s.q||s.h||''}
+  function build(s){
+    var h='';
+    if(s.t==='title'){
+      h='<div class="tt"><div class="tem">'+s.e+'</div><div class="th">'+s.h+'</div><div class="ts">'+(s.s||'')+'</div></div>';
+    }else if(s.t==='prompt'){
+      h='<div class="pr"><div class="hl">✋ Hands up if…</div><div class="pe">'+s.e+'</div><div class="pq">'+s.q+'</div>'+(s.z?'<div class="zing" data-st="1">🎤 '+s.z+'</div>':'')+'</div>';
+    }else if(s.t==='poll'||s.t==='trivia'){
+      var lab=s.t==='trivia'?'🧠 Guess!':(s.l||'✋ Hands up for…');
+      h='<div class="qrow"><div class="qe">'+s.e+'</div><div><div class="hl">'+lab+'</div><div class="q">'+s.q+'</div></div></div>';
+      h+='<div class="tiles'+(s.o.length===4?' two':'')+'" data-st="1">';
+      s.o.forEach(function(o){h+='<div class="tile"><span class="e">'+o[0]+'</span><span>'+o[1]+'</span></div>'});
+      h+='</div>';
+      if(s.t==='trivia')h+='<div class="ans" data-st="2">✅ '+s.r+'</div>';
+      else if(s.z)h+='<div class="zing" data-st="2">🎤 '+s.z+'</div>';
+    }else if(s.t==='list'){
+      h='<div class="lh"><span class="e">'+s.e+'</span><span>'+s.h+'</span></div><div class="rows'+(s.rows.length<=4?' big':'')+'">';
+      s.rows.forEach(function(r,k){h+='<div class="row '+(r[2]||'')+'" data-st="'+(k+1)+'"><span>'+r[0]+'</span><span class="r">'+(r[1]||'')+'</span></div>'});
+      h+='</div>';
+      if(s.z)h+='<div class="zing" data-st="'+(s.rows.length+1)+'">🎤 '+s.z+'</div>';
+    }
+    card.innerHTML=h;
+    card.classList.remove('anim');void card.offsetWidth;card.classList.add('anim');
+  }
+  function apply(){
+    var s=S[i];
+    card.querySelectorAll('[data-st]').forEach(function(e){e.classList.toggle('off',st<+e.getAttribute('data-st'))});
+    if(s.t==='trivia'){
+      card.querySelectorAll('.tile').forEach(function(t,k){t.classList.toggle('right',st>=2&&k===s.a);t.classList.toggle('wrong',st>=2&&k!==s.a)});
+    }
+    var m=max(s);
+    $('.next').textContent=st<m?(s.t==='trivia'&&st===1?'Reveal answer ✅':'Reveal ▶'):(i<S.length-1?'Next ▶':'☰ Menu');
+    $('.all').style.visibility=st<m?'visible':'hidden';
+    $('.back').style.visibility=(i||st)?'visible':'hidden';
+    $('.count').textContent=(i+1)+' / '+S.length;
+    $('.sec').textContent=s.sec||'';
+    $('.sec').style.display=s.sec?'':'none';
+  }
+  function go(k,toEnd){i=Math.max(0,Math.min(S.length-1,k));seen[i]=1;build(S[i]);st=toEnd?max(S[i]):0;apply();closeMenu()}
+  function next(){var m=max(S[i]);if(st<m){st++;apply()}else if(i<S.length-1)go(i+1);else openMenu()}
+  function back(){if(st>0){st--;apply()}else if(i>0)go(i-1,true)}
+  function all(){st=max(S[i]);apply()}
+  function openMenu(){
+    mgrid.innerHTML='';
+    S.forEach(function(s,k){
+      var b=document.createElement('button');
+      b.className='mi'+(seen[k]?' seen':'')+(k===i?' cur':'');
+      b.innerHTML='<span class="n">'+(k+1)+' · '+(s.sec||'')+'</span><span class="l">'+s.e+' '+label(s)+'</span>';
+      b.onclick=function(){go(k)};
+      mgrid.appendChild(b);
+    });
+    menu.classList.add('on');
+  }
+  function closeMenu(){menu.classList.remove('on')}
+  $('.next').onclick=next;$('.back').onclick=back;$('.all').onclick=all;
+  $('.mbtn').onclick=function(){menu.classList.contains('on')?closeMenu():openMenu()};
+  $('.mclose').onclick=closeMenu;
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();if(!menu.classList.contains('on'))next()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();if(!menu.classList.contains('on'))back()}
+    else if(k==='m'||k==='M'){menu.classList.contains('on')?closeMenu():openMenu()}
+    else if(k==='Escape'){closeMenu()}
+    else if(k==='a'||k==='A'){all()}
+  });
+  go(0);
+})();
+</script><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script></body></html>
