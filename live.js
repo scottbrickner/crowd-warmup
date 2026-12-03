@@ -6,7 +6,7 @@
   var JOIN = location.href.replace(/[^/]*$/, '') + 'join.html';
   var D = window.DECK, API = window.DECKAPI;
   var $ = function (s) { return document.querySelector(s); };
-  var room = null, curQ = '', lastSent = '', counts = null, pollT = null, busy = false;
+  var room = null, curQ = '', lastSent = '', visible = true, cmpCounts = null, cmpKey = '', counts = null, pollT = null, busy = false;
 
   function rpc(fn, body) {
     return fetch(SB + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -17,7 +17,7 @@
   }
   function save() { try { room ? localStorage.setItem('cw_host', JSON.stringify(room)) : localStorage.removeItem('cw_host'); } catch (e) {} }
   function load() {
-    try { var r = JSON.parse(localStorage.getItem('cw_host') || 'null'); if (r && Date.now() - r.at < 12 * 3600e3) return r; } catch (e) {}
+    try { var r = JSON.parse(localStorage.getItem('cw_host') || 'null'); if (r && Date.now() - r.at < 4 * 3600e3) return r; } catch (e) {}
     return null;
   }
   function hostKey() {
@@ -33,7 +33,7 @@
     if (isVote(s)) {
       var rv = g.st >= REVEAL;
       return Object.assign(base, {
-        kind: 'vote', qkey: D.id + ':' + g.i, q: s.q,
+        kind: 'vote', qkey: D.id + ':' + s.k, q: s.q,
         opts: s.o.map(function (o) { return s.t === 'trivia' ? o[1] : o[0] + '  ' + o[1]; }), letters: s.t === 'trivia',
         open: !rv, reveal: rv, answer: s.t === 'trivia' ? s.a : null
       });
@@ -43,14 +43,14 @@
   }
 
   function sync() {
-    if (!room) { return; }
+    if (!room || !visible) { return; }
     var st = stateFor(), js = JSON.stringify(st);
     if (js !== lastSent) {
       lastSent = js;
       rpc('cw_set_state', { p_code: room.code, p_host_key: room.key, p_state: st }).then(function () { setStatus(''); })
         .catch(function (e) { lastSent = ''; setStatus(/not host/.test(e.message) ? 'Room expired — start a new one' : 'Offline — retrying…'); });
     }
-    var qk = D.id + ':' + API.get().i;
+    var qk = D.id + ':' + API.get().s.k;
     if (qk !== curQ) { curQ = qk; counts = null; setVotes(isVote(API.get().s) ? 0 : null); }
     paintBars();
   }
@@ -58,15 +58,17 @@
   function pollCounts() {
     clearTimeout(pollT);
     pollT = setTimeout(pollCounts, 1500);
-    if (!room || busy) return;
+    if (!room || busy || !visible) return;
     var s = API.get().s;
     if (!isVote(s)) { setVotes(null); return; }
     if (!lastSent) sync();
     busy = true;
-    var qk = D.id + ':' + API.get().i;
+    var qk = D.id + ':' + s.k;
+    if (s.cmp && cmpKey !== s.cmp) { cmpKey = s.cmp; cmpCounts = null;
+      rpc('cw_counts', { p_code: room.code, p_qkey: D.id + ':' + s.cmp }).then(function (r) { cmpCounts = r; paintBars(); }).catch(function () { cmpKey = ''; }); }
     rpc('cw_counts', { p_code: room.code, p_qkey: qk }).then(function (r) {
       busy = false;
-      if (API.get().i + '' !== qk.split(':').pop()) return;
+      if (API.get().s.k + '' !== qk.split(':').pop()) return;
       counts = r || { total: 0, counts: {} };
       setVotes(counts.total);
       paintBars();
@@ -92,7 +94,9 @@
       if (!f) { f = document.createElement('div'); f.className = 'fill'; t.insertBefore(f, t.firstChild); }
       if (!p) { p = document.createElement('span'); p.className = 'pct'; t.appendChild(p); }
       requestAnimationFrame(function () { f.style.width = pct + '%'; });
-      p.textContent = pct + '%';
+      var was = '';
+      if (g.s.cmp && cmpCounts && cmpCounts.total > 0) { was = '<small>was ' + Math.round(((cmpCounts.counts && cmpCounts.counts[k]) || 0) / cmpCounts.total * 100) + '%</small>'; }
+      p.innerHTML = pct + '%' + was;
     });
   }
 
@@ -129,6 +133,13 @@
   $('.jclose').onclick = function () { showJoin(false); };
   $('.jnew').onclick = function () { start(true); };
 
+  if ('IntersectionObserver' in window) {
+    visible = false;
+    new IntersectionObserver(function (es) {
+      var v = es[es.length - 1].intersectionRatio >= 0.5;
+      if (v && !visible) { visible = true; lastSent = ''; sync(); pollCounts(); } else if (!v) visible = false;
+    }, { threshold: [0, 0.5, 1] }).observe(document.querySelector('.stage'));
+  }
   room = load();
   if (room) { $('.livepill').style.display = ''; $('.livepill').textContent = '📱 ' + room.code; sync(); pollCounts(); }
 })();

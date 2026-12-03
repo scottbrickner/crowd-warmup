@@ -38,7 +38,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2b0f2e}
 .tile>span{position:relative;z-index:1}
 .tile .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.22);transition:width .9s cubic-bezier(.2,.8,.2,1);z-index:0}
 .tile.right .fill{background:rgba(0,0,0,.16)}
-.tile .pct{margin-left:auto;font-size:26px;font-weight:900}
+.tile .pct{margin-left:auto;font-size:26px;font-weight:900;text-align:right;line-height:1.05}
+.tile .pct small{display:block;font-size:13px;font-weight:700;opacity:.75}
 .tile.wrong .pct{opacity:1}
 .livepill{background:#ffcc4d !important;color:#2b0f2e}
 .votes{background:rgba(255,255,255,.22) !important}
@@ -104,9 +105,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2b0f2e}
 <div class="jbtns"><button class="btn go jclose">Let’s go ▶</button><button class="btn jnew">New room</button></div></div></div>
 <div class="menu"><div class="mh"><b>Pick a question to reveal</b><button class="btn mclose">✕ Close</button></div><div class="mgrid"></div></div>
 </div>
-<script>window.DECK={"id": "movies-in-theaters", "acc": "#ffcc4d", "kick": "🎬 Crowd Work · At the Movies", "slides": [{"t": "title", "e": "🍿", "h": "At the Movies", "s": "Thanksgiving weekend box office · hands up, popcorn down", "sec": "Start", "m": "Intro"}, {"t": "poll", "e": "🎟️", "q": "When did you last go to the movies?", "o": [["🦃", "Over Thanksgiving"], ["🍂", "This fall"], ["📅", "Sometime this year"], ["🦠", "Before the pandemic"], ["🛋️", "Does my couch count?"]], "z": "Couch people: your popcorn is cheaper and your seat reclines. We see the appeal.", "sec": "Warm-up", "v": true}, {"t": "poll", "e": "😴", "q": "Have you ever fallen asleep in a movie you paid for?", "o": [["😇", "Never"], ["☝️", "Once"], ["💤", "It’s my favorite nap spot"], ["🦉", "Night shift — every single time"]], "z": "That’s not sleeping. That’s a $22 nap with a soundtrack.", "sec": "Warm-up", "v": true}, {"t": "poll", "e": "🍿", "q": "What’s your popcorn strategy?", "o": [["🥡", "Small, like a responsible adult"], ["🪣", "Large, gone before the trailers end"], ["🎒", "Smuggled snacks in my bag"], ["🚫", "No snacks. I’m here for the art."]], "z": "Smugglers: we’re not telling. Theaters, if you’re listening — we didn’t see anything.", "sec": "Warm-up", "v": true}, {"t": "poll", "e": "🚪", "q": "Have you ever walked out of a movie?", "o": [["🧱", "Never — I finish what I start"], ["☝️", "Once"], ["🏃", "Multiple times"], ["💔", "Yes… it was a date"]], "z": "Date walk-outs: was it the movie or the date?", "sec": "Warm-up", "v": true}, {"t": "trivia", "e": "🏆", "q": "Guess: What was #1 at the box office over Thanksgiving?", "o": [["A", "Hexed (Disney animation)"], ["B", "Focker-in-Law"], ["C", "The Hunger Games: Sunrise on the Reaping"], ["D", "The Cat in the Hat"]], "a": 2, "r": "Hunger Games: Sunrise on the Reaping — $83.5M over 5 days, its 2nd weekend on top.", "sec": "Guess"}, {"t": "list", "e": "🏆", "h": "The Hits · Thanksgiving 5-day", "rows": [["<b>Hunger Games: Sunrise on the Reaping</b> · week 2", "$83.5M", "top1"], ["<b>Focker-in-Law</b> · new", "$39.5M"], ["<b>Hexed</b> · Disney animation, new", "$32M"], ["<b>Ebenezer</b>", "$12M"], ["<b>I Play Rocky</b>", "$9M"]], "z": "The whole holiday weekend made about $223M — roughly 23% below last year.", "sec": "Hits", "m": "The Hits · Thanksgiving 5-day"}, {"t": "list", "e": "💀", "h": "The Flops", "rows": [["<b>Hexed</b> · Disney", "Cost $200M+. Opened to $32M.", "bad"], ["<b>The Cat in the Hat</b> · Warner Bros.", "$90M budget, $20M opening", "bad"], ["<b>Desert Warrior</b> · 2026’s biggest bomb", "$150M budget. $742K worldwide. 💀", "bad"]], "z": "Hands up if you saw Desert Warrior. …All three of you.", "sec": "Flops", "m": "The Flops"}, {"t": "poll", "e": "🎤", "q": "Which one would you actually pay full price to see?", "o": [["🏹", "Hunger Games: Sunrise on the Reaping"], ["👴", "Focker-in-Law"], ["🪄", "Hexed"], ["📺", "None — I’ll wait for streaming"]], "z": "Pitch your pick to the room in 10 words or less. Go.", "sec": "Wrap", "v": true}]};</script><script>
+<script>window.DECK={"id": "movies-in-theaters", "acc": "#ffcc4d", "kick": "🎬 Crowd Work · At the Movies", "slides": [{"t": "title", "e": "🍿", "h": "At the Movies", "s": "Thanksgiving weekend box office · hands up, popcorn down", "sec": "Start", "m": "Intro", "k": "0"}, {"t": "poll", "e": "🎟️", "q": "When did you last go to the movies?", "o": [["🦃", "Over Thanksgiving"], ["🍂", "This fall"], ["📅", "Sometime this year"], ["🦠", "Before the pandemic"], ["🛋️", "Does my couch count?"]], "z": "Couch people: your popcorn is cheaper and your seat reclines. We see the appeal.", "sec": "Warm-up", "v": true, "k": "1"}, {"t": "poll", "e": "😴", "q": "Have you ever fallen asleep in a movie you paid for?", "o": [["😇", "Never"], ["☝️", "Once"], ["💤", "It’s my favorite nap spot"], ["🦉", "Night shift — every single time"]], "z": "That’s not sleeping. That’s a $22 nap with a soundtrack.", "sec": "Warm-up", "v": true, "k": "2"}, {"t": "poll", "e": "🍿", "q": "What’s your popcorn strategy?", "o": [["🥡", "Small, like a responsible adult"], ["🪣", "Large, gone before the trailers end"], ["🎒", "Smuggled snacks in my bag"], ["🚫", "No snacks. I’m here for the art."]], "z": "Smugglers: we’re not telling. Theaters, if you’re listening — we didn’t see anything.", "sec": "Warm-up", "v": true, "k": "3"}, {"t": "poll", "e": "🚪", "q": "Have you ever walked out of a movie?", "o": [["🧱", "Never — I finish what I start"], ["☝️", "Once"], ["🏃", "Multiple times"], ["💔", "Yes… it was a date"]], "z": "Date walk-outs: was it the movie or the date?", "sec": "Warm-up", "v": true, "k": "4"}, {"t": "trivia", "e": "🏆", "q": "Guess: What was #1 at the box office over Thanksgiving?", "o": [["A", "Hexed (Disney animation)"], ["B", "Focker-in-Law"], ["C", "The Hunger Games: Sunrise on the Reaping"], ["D", "The Cat in the Hat"]], "a": 2, "r": "Hunger Games: Sunrise on the Reaping — $83.5M over 5 days, its 2nd weekend on top.", "sec": "Guess", "k": "5"}, {"t": "list", "e": "🏆", "h": "The Hits · Thanksgiving 5-day", "rows": [["<b>Hunger Games: Sunrise on the Reaping</b> · week 2", "$83.5M", "top1"], ["<b>Focker-in-Law</b> · new", "$39.5M"], ["<b>Hexed</b> · Disney animation, new", "$32M"], ["<b>Ebenezer</b>", "$12M"], ["<b>I Play Rocky</b>", "$9M"]], "z": "The whole holiday weekend made about $223M — roughly 23% below last year.", "sec": "Hits", "m": "The Hits · Thanksgiving 5-day", "k": "6"}, {"t": "list", "e": "💀", "h": "The Flops", "rows": [["<b>Hexed</b> · Disney", "Cost $200M+. Opened to $32M.", "bad"], ["<b>The Cat in the Hat</b> · Warner Bros.", "$90M budget, $20M opening", "bad"], ["<b>Desert Warrior</b> · 2026’s biggest bomb", "$150M budget. $742K worldwide. 💀", "bad"]], "z": "Hands up if you saw Desert Warrior. …All three of you.", "sec": "Flops", "m": "The Flops", "k": "7"}, {"t": "poll", "e": "🎤", "q": "Which one would you actually pay full price to see?", "o": [["🏹", "Hunger Games: Sunrise on the Reaping"], ["👴", "Focker-in-Law"], ["🪄", "Hexed"], ["📺", "None — I’ll wait for streaming"]], "z": "Pitch your pick to the room in 10 words or less. Go.", "sec": "Wrap", "v": true, "k": "8"}]};</script><script>
 (function(){
-  var D=window.DECK,S=D.slides,i=0,st=0,seen={};
+  var D=window.DECK,ALL=D.slides,i=0,st=0,seen={};
+  var PART=(location.hash||'').replace('#','').toLowerCase();
+  var HASPARTS=ALL.some(function(s){return s.part});
+  if(HASPARTS&&!PART)PART=ALL[0].part;
+  var S=(!HASPARTS||PART==='all')?ALL:ALL.filter(function(s){return s.part===PART});
+  if(!S.length){S=ALL;PART='all'}
+  D.part=PART;
   var $=function(s){return document.querySelector(s)};
   var card=$('.card'),menu=$('.menu'),mgrid=$('.mgrid');
   function max(s){
@@ -127,7 +134,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2b0f2e}
     }else if(s.t==='poll'||s.t==='trivia'){
       var lab=s.t==='trivia'?'🧠 Guess!':(s.l||'📱 Vote on your phone');
       h='<div class="qrow"><div class="qe">'+s.e+'</div><div><div class="hl">'+lab+'</div><div class="q">'+s.q+'</div></div></div>';
-      h+='<div class="tiles'+(s.o.length===4?' two':'')+'">';
+      h+='<div class="tiles'+(s.o.length<=4?' two':'')+'">';
       s.o.forEach(function(o){h+='<div class="tile"><span class="e">'+o[0]+'</span><span>'+o[1]+'</span></div>'});
       h+='</div>';
       if(s.t==='trivia')h+='<div class="ans" data-st="1">✅ '+s.r+'</div>';
@@ -148,7 +155,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2b0f2e}
       card.querySelectorAll('.tile').forEach(function(t,k){t.classList.toggle('right',st>=1&&k===s.a);t.classList.toggle('wrong',st>=1&&k!==s.a)});
     }
     var m=max(s);
-    $('.next').textContent=st<m?(s.t==='trivia'?'Reveal answer ✅':(s.t==='poll'?'Reveal results 📊':'Reveal ▶')):(i<S.length-1?'Next ▶':'☰ Menu');
+    $('.next').textContent=st<m?(s.t==='trivia'?'Reveal answer ✅':(s.t==='poll'?'Reveal results 📊':'Reveal ▶')):(i<S.length-1?'Next ▶':((HASPARTS&&PART!=='all')?'✅ Section done':'☰ Menu'));
     $('.all').style.visibility=st<m?'visible':'hidden';
     $('.back').style.visibility=(i||st)?'visible':'hidden';
     $('.count').textContent=(i+1)+' / '+S.length;
@@ -157,7 +164,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2b0f2e}
     if(window.CWLIVE)CWLIVE.sync();
   }
   function go(k,toEnd){i=Math.max(0,Math.min(S.length-1,k));seen[i]=1;build(S[i]);st=toEnd?max(S[i]):0;apply();closeMenu()}
-  function next(){var m=max(S[i]);if(st<m){st++;apply()}else if(i<S.length-1)go(i+1);else openMenu()}
+  function next(){var m=max(S[i]);if(st<m){st++;apply()}else if(i<S.length-1)go(i+1);else if(!HASPARTS||PART==='all')openMenu()}
   function back(){if(st>0){st--;apply()}else if(i>0)go(i-1,true)}
   function all(){st=max(S[i]);apply()}
   function openMenu(){
