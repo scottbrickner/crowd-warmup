@@ -6,6 +6,8 @@
   var JOIN = location.href.replace(/[^/]*$/, '') + 'join.html';
   var D = window.DECK, API = window.DECKAPI;
   var $ = function (s) { return document.querySelector(s); };
+  var TEAMS = [{ e: '💙', n: 'Team “Not Today”', c: '#5aa9ff' }, { e: '⚡', n: 'Zoll Patrol', c: '#ffcc4d' }, { e: '🧠', n: 'CVA Commandos', c: '#c58cff' }, { e: '🏥', n: 'Not-the-ER Team', c: '#4ade80' }];
+  var scores = null, scoreBusy = false;
   var room = null, curQ = '', lastSent = '', visible = true, cmpCounts = null, cmpKey = '', counts = null, pollT = null, busy = false;
 
   function rpc(fn, body) {
@@ -35,14 +37,16 @@
       return Object.assign(base, {
         kind: 'vote', qkey: D.id + ':' + s.k, q: s.q,
         opts: s.o.map(function (o) { return s.t === 'trivia' ? o[1] : o[0] + '  ' + o[1]; }), letters: s.t === 'trivia',
-        open: !rv, reveal: rv, answer: s.t === 'trivia' ? s.a : null
+        open: !rv, reveal: rv, answer: s.t === 'trivia' ? s.a : null, big: !!s.big
       });
     }
+    if (s.t === 'score') return Object.assign(base, { kind: 'score', q: s.h });
     if (s.t === 'title') return Object.assign(base, { kind: 'title', q: s.h });
     return Object.assign(base, { kind: 'hands', q: (s.q || s.h || '').replace(/<[^>]+>/g, '') });
   }
 
   function sync() {
+    if (API.get().s.t === 'score') renderBoards();
     if (!room || !visible) { return; }
     var st = stateFor(), js = JSON.stringify(st);
     if (js !== lastSent) {
@@ -60,6 +64,7 @@
     pollT = setTimeout(pollCounts, 1500);
     if (!room || busy || !visible) return;
     var s = API.get().s;
+    if (s.t === 'score' || $('.board').classList.contains('on')) fetchScores();
     if (!isVote(s)) { setVotes(null); return; }
     if (!lastSent) sync();
     busy = true;
@@ -100,6 +105,28 @@
     });
   }
 
+  function fetchScores() {
+    if (!room) { renderBoards(); return; }
+    if (scoreBusy) return; scoreBusy = true;
+    rpc('cw_scores', { p_code: room.code }).then(function (r) { scoreBusy = false; scores = r; renderBoards(); }).catch(function () { scoreBusy = false; });
+  }
+  function renderBoards() {
+    document.querySelectorAll('.bars').forEach(function (box) {
+      if (!room) { box.innerHTML = '<div class="bnote">Press <b>P</b> to open a room — phones pick a team when they join.</div>'; return; }
+      if (!scores || !scores.teams) { if (!box.children.length) box.innerHTML = '<div class="bnote">Loading standings…</div>'; return; }
+      var ts = scores.teams.slice().sort(function (a, b) { return b.points - a.points || b.players - a.players; });
+      var maxp = Math.max(1, ts[0].points), top = ts[0].points;
+      var html = ts.map(function (x, k) {
+        var T = TEAMS[x.team], w = Math.round(x.points / maxp * 100);
+        return '<div class="brow' + (x.points === top && top > 0 ? ' lead' : '') + '" style="--tc:' + T.c + '"><div class="bf" style="width:' + w + '%"></div>' +
+          '<span class="be">' + (x.points === top && top > 0 ? '👑' : T.e) + '</span><span class="bn">' + (x.points === top && top > 0 ? T.e + ' ' : '') + T.n + '<small>' + x.players + (x.players === 1 ? ' player' : ' players') + '</small></span>' +
+          '<span class="bp">' + x.points + '</span></div>';
+      }).join('');
+      if (!scores.rounds) html += '<div class="bnote">No points yet — scoring starts at the first trivia reveal.</div>';
+      box.innerHTML = html;
+    });
+  }
+
   function showJoin(on) {
     var j = $('.join');
     if (!on) { j.classList.remove('on'); return; }
@@ -127,11 +154,14 @@
     });
   }
 
-  window.CWLIVE = { sync: sync, toggle: function () { $('.join').classList.contains('on') ? showJoin(false) : start(false); } };
+  function board() { var b = $('.board'); if (b.classList.toggle('on')) fetchScores(); }
+  window.CWLIVE = { board: board, sync: sync, toggle: function () { $('.join').classList.contains('on') ? showJoin(false) : start(false); } };
   $('.pbtn').onclick = window.CWLIVE.toggle;
   $('.livepill').onclick = window.CWLIVE.toggle;
   $('.jclose').onclick = function () { showJoin(false); };
   $('.jnew').onclick = function () { start(true); };
+  $('.bbtn').onclick = board;
+  $('.bclose').onclick = function () { $('.board').classList.remove('on'); };
 
   if ('IntersectionObserver' in window) {
     visible = false;

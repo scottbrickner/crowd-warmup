@@ -40,17 +40,26 @@ input{font:inherit;font-size:34px;font-weight:900;letter-spacing:.3em;text-align
 .go{border:0;border-radius:16px;padding:16px;font:inherit;font-size:19px;font-weight:900;background:var(--acc);color:var(--ink);cursor:pointer}
 .err{color:#fecaca;text-align:center;min-height:20px;font-size:15px}
 .foot{text-align:center;font-size:11px;opacity:.5;margin-top:12px}
+.tchip{margin-top:10px;align-self:flex-start;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:2px solid var(--tc,#fff)}
+.q.big{font-size:52px;letter-spacing:.05em;line-height:1.15}
+.teams{display:grid;gap:10px;margin-top:16px}
+button.t{display:flex;align-items:center;gap:14px;width:100%;border:3px solid var(--tc);background:rgba(255,255,255,.08);color:#fff;border-radius:18px;padding:16px;font:inherit;font-size:20px;font-weight:850;cursor:pointer;text-align:left}
+button.t span{font-size:34px}
+.rank{margin-top:14px;text-align:center;font-size:22px;font-weight:900}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><span class="kick">🩺 Crowd Work</span><span class="code" hidden><span class="dot"></span><span class="ctext"></span></span></div>
+  <div class="tchip" hidden></div>
   <div id="app" class="screen"></div>
   <div class="foot">Anonymous · no names or info collected</div>
 </div>
 <script>
 (function(){
   var SB='https://ixzjhchfgicxgaqhmkku.supabase.co/rest/v1/rpc/', KEY='sb_publishable_5MEQDil_WX4DGO0SHK099w_mSYoOMYA';
+  var TEAMS=[{e:'💙',n:'Team “Not Today”',c:'#5aa9ff'},{e:'⚡',n:'Zoll Patrol',c:'#ffcc4d'},{e:'🧠',n:'CVA Commandos',c:'#c58cff'},{e:'🏥',n:'Not-the-ER Team',c:'#4ade80'}];
+  var team=null;
   var app=document.getElementById('app'), code=null, S=null, lastT=null, timer=null, fails=0, renderedKey='';
   function rpc(fn,body){return fetch(SB+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
     if(!r.ok)return r.text().then(function(t){var m=t;try{m=JSON.parse(t).message||t}catch(e){}throw new Error(m)});
@@ -80,7 +89,23 @@ input{font:inherit;font-size:34px;font-weight:900;letter-spacing:.3em;text-align
 
   function start(){
     document.querySelector('.code').hidden=false;document.querySelector('.ctext').textContent=code;
-    poll();
+    var tv=getv('cw_team_'+code);
+    if(tv==null||tv===''){pickTeam();return}
+    team=+tv;showChip();poll();
+  }
+  function showChip(){var c=document.querySelector('.tchip'),T=TEAMS[team];c.hidden=false;c.style.setProperty('--tc',T.c);c.textContent=T.e+' '+T.n}
+  function pickTeam(){
+    clear();
+    app.appendChild(el('div','big','👥'));
+    app.appendChild(el('h1',null,'Pick your team'));
+    app.appendChild(el('p','sub','Points = your team’s % correct on every trivia question.'));
+    var box=el('div','teams'),e=el('div','err');
+    TEAMS.forEach(function(T,k){var b=el('button','t');b.type='button';b.style.setProperty('--tc',T.c);b.appendChild(el('span',null,T.e));b.appendChild(document.createTextNode(T.n));
+      b.onclick=function(){box.querySelectorAll('button').forEach(function(x){x.disabled=true});
+        rpc('cw_join',{p_code:code,p_voter:voter,p_team:k}).then(function(t){team=(t==null?k:+t);setv('cw_team_'+code,team);showChip();renderedKey='';poll()})
+          .catch(function(){box.querySelectorAll('button').forEach(function(x){x.disabled=false});e.textContent='Couldn’t join — tap again.'})};
+      box.appendChild(b)});
+    app.appendChild(box);app.appendChild(e);
   }
   function poll(){
     clearTimeout(timer);
@@ -101,6 +126,14 @@ input{font:inherit;font-size:34px;font-weight:900;letter-spacing:.3em;text-align
     if(key===renderedKey)return;renderedKey=key;
     clear();
     if(k==='vote')return renderVote();
+    if(k==='score'){
+      app.appendChild(el('div','big','🏆'));
+      app.appendChild(el('h1',null,'Scoreboard’s up!'));
+      var rk=el('div','rank','');app.appendChild(rk);
+      if(team!=null)rpc('cw_scores',{p_code:code}).then(function(r){if(!r||!r.teams)return;var ts=r.teams.slice().sort(function(a,b){return b.points-a.points});
+        var pos=ts.findIndex(function(x){return x.team===team});var me=ts[pos];rk.textContent=TEAMS[team].e+' '+TEAMS[team].n+': '+me.points+' pts · '+['1st 👑','2nd','3rd','4th'][pos]}).catch(function(){});
+      return;
+    }
     if(k==='hands'){
       app.appendChild(el('div','big','👀'));
       app.appendChild(el('h1',null,'Eyes on the big screen!'));
@@ -115,8 +148,8 @@ input{font:inherit;font-size:34px;font-weight:900;letter-spacing:.3em;text-align
 
   function renderVote(){
     var mine=getv('cw_v_'+code+'_'+S.qkey);mine=mine==null?null:+mine;
-    var head=el('div');head.appendChild(el('span','qe',S.e||'🧠'));app.appendChild(head);
-    app.appendChild(el('div','q',S.q));
+    if(!S.big){var head=el('div');head.appendChild(el('span','qe',S.e||'🧠'));app.appendChild(head);}
+    app.appendChild(el('div','q'+(S.big?' big':''),S.q));
     if(!S.open&&!S.reveal){app.appendChild(el('p','sub','Get ready… answers coming up 👀'));return}
     var box=el('div','opts'),note=el('div','note');
     S.opts.forEach(function(o,idx){
@@ -137,7 +170,7 @@ input{font:inherit;font-size:34px;font-weight:900;letter-spacing:.3em;text-align
     app.appendChild(box);
     if(S.reveal){
       if(S.answer!=null){
-        var r=el('div','result '+(mine===S.answer?'good':'bad'),mine==null?'👀 Answer’s on the big screen!':mine===S.answer?'🎉 You got it!':'😅 Not this time — check the big screen');
+        var r=el('div','result '+(mine===S.answer?'good':'bad'),mine==null?'👀 Answer’s on the big screen!':mine===S.answer?('🎉 You got it!'+(team!=null?' Points for '+TEAMS[team].e+' '+TEAMS[team].n+'.':'')):'😅 Not this time — check the big screen');
         app.appendChild(r);
       }else app.appendChild(el('div','result bad','📊 Results are up on the big screen!'));
     }else{note.textContent=mine!=null?'✅ Locked in. You can change it until the reveal.':'Tap your answer';app.appendChild(note)}
