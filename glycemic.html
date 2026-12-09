@@ -1,0 +1,286 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glycemic Management · PCO</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#5c1420}
+*{box-sizing:border-box}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#2a0a12,#5c1420 55%,#8b2525);overflow:hidden;user-select:none}
+.glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,204,77,.26),transparent 70%);top:-240px;right:-170px;pointer-events:none}
+.top{position:absolute;left:56px;right:56px;top:32px;height:40px;display:flex;justify-content:space-between;align-items:center}
+.kick{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#ffcc4d;font-weight:800}
+.pills{display:flex;gap:8px}
+.pill{font-size:15px;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;font-weight:700}
+.pill.sec{background:#ffcc4d;color:#2a0a12}
+.card{position:absolute;left:56px;right:56px;top:92px;bottom:104px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:30px 40px;display:flex;flex-direction:column}
+.card.anim{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+[data-st]{transition:opacity .35s ease,transform .35s ease}
+.off{opacity:0 !important;transform:translateY(12px);pointer-events:none}
+.hl{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#ffcc4d}
+.zing{margin-top:auto;font-size:22px;font-style:italic;opacity:.92;line-height:1.35}
+/* title */
+.tt{margin:auto;text-align:center}
+.tem{font-size:110px;line-height:1}
+.th{font-size:68px;font-weight:900;margin-top:14px;letter-spacing:-.01em}
+.ts{font-size:26px;opacity:.85;margin-top:10px}
+/* prompt */
+.pr{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pe{font-size:92px;line-height:1;margin:26px 0 18px}
+.pq{font-size:50px;font-weight:850;line-height:1.2;max-width:1040px}
+.pr .zing{text-align:center}
+/* poll + trivia */
+.qrow{display:flex;gap:22px;align-items:center}
+.qe{font-size:66px;line-height:1}
+.q{font-size:40px;font-weight:850;line-height:1.18;margin-top:4px}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;margin:22px 0 18px}
+.tiles.two{grid-template-columns:repeat(2,1fr)}
+.tile{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-left:5px solid #ffcc4d;border-radius:14px;padding:12px 18px;font-size:22px;font-weight:650;line-height:1.25;display:flex;gap:14px;align-items:center;transition:all .35s ease}
+.tile .e{font-size:30px;flex-shrink:0}
+.tile{position:relative;overflow:hidden}
+.tile>span{position:relative;z-index:1}
+.tile .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.22);transition:width .9s cubic-bezier(.2,.8,.2,1);z-index:0}
+.tile.right .fill{background:rgba(0,0,0,.16)}
+.tile .pct{margin-left:auto;font-size:26px;font-weight:900;text-align:right;line-height:1.05}
+.tile .pct small{display:block;font-size:13px;font-weight:700;opacity:.75}
+.tile.wrong .pct{opacity:1}
+.livepill{background:#ffcc4d !important;color:#2a0a12}
+.votes{background:rgba(255,255,255,.22) !important}
+.livestat{position:absolute;left:56px;bottom:10px;font-size:12px;opacity:.7}
+.join{position:absolute;inset:0;background:rgba(8,4,12,.96);z-index:10;display:none;align-items:center;justify-content:center;gap:56px;padding:40px 70px}
+.join.on{display:flex;animation:pop .25s ease}
+.jqr{width:400px;height:400px;background:#fff;border-radius:22px;padding:14px;flex-shrink:0}
+.jqr svg{width:100%;height:100%}
+.jt{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffcc4d}
+.jh{font-size:52px;font-weight:900;margin:8px 0 18px;line-height:1.1}
+.jl{font-size:22px;opacity:.85}
+.jurl{font-size:26px;font-weight:700;margin:4px 0 18px}
+.jcode{font-size:96px;font-weight:900;letter-spacing:.16em;color:#ffcc4d;line-height:1}
+.jbtns{display:flex;gap:10px;margin-top:28px}
+.qbig{font-size:76px !important;letter-spacing:.06em;line-height:1.1 !important}
+.sb{flex:1;display:flex;flex-direction:column}
+.ssub{font-size:19px;opacity:.8;margin:6px 0 18px}
+.bars{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.brow{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.08);border-radius:16px;padding:12px 18px;position:relative;overflow:hidden;transition:all .5s}
+.brow .bf{position:absolute;left:0;top:0;bottom:0;background:var(--tc);opacity:.28;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.brow>*:not(.bf){position:relative}
+.brow .be{font-size:40px}
+.brow .bn{font-size:28px;font-weight:850;flex:1}
+.brow .bn small{display:block;font-size:15px;font-weight:600;opacity:.75}
+.brow .bp{font-size:40px;font-weight:900}
+.brow.lead{outline:3px solid #ffcc4d}
+.bnote{font-size:18px;opacity:.75;text-align:center}
+.board{position:absolute;inset:0;background:rgba(8,4,12,.96);z-index:10;display:none;padding:40px 70px}
+.board.on{display:block;animation:pop .25s ease}
+.bwrap{height:100%;display:flex;flex-direction:column}
+.bwrap .lh{font-size:40px}
+.tiles.two .tile .e{font-size:24px;font-weight:900;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+.tile.right .e{background:rgba(0,0,0,.15)}
+.tile.right{background:#ffcc4d;color:#2a0a12;border-color:#ffcc4d;transform:scale(1.03);font-weight:850}
+.tile.wrong{opacity:.3}
+.ans{margin-top:auto;font-size:23px;font-weight:700;line-height:1.35;background:rgba(0,0,0,.22);border-left:5px solid #ffcc4d;border-radius:12px;padding:12px 18px}
+/* list */
+.lh{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:900}
+.lh .e{font-size:44px}
+.rows{display:flex;flex-direction:column;gap:9px;margin:18px 0 14px}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:11px 20px;font-size:23px}
+.row .r{opacity:.88;white-space:nowrap;font-size:20px}
+.rows.big .row{padding:18px 24px;font-size:27px}
+.rows.big .row .r{font-size:23px}
+.row.top1{background:rgba(255,204,77,.18);border-left:6px solid #ffcc4d}
+.row.bad{background:rgba(0,0,0,.25)}
+/* nav */
+.nav{position:absolute;left:56px;right:56px;bottom:34px;height:50px;display:flex;justify-content:space-between;align-items:center}
+.grp{display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit;background:rgba(255,255,255,.14);color:#fff}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.go{background:#ffcc4d;color:#2a0a12;min-width:150px}
+.hint{font-size:12px;opacity:.5}
+.foot{position:absolute;right:56px;bottom:10px;font-size:11px;opacity:.45}
+/* menu */
+.menu{position:absolute;inset:0;background:rgba(8,4,12,.95);padding:32px 56px;display:none;z-index:9}
+.menu.on{display:block;animation:pop .25s ease}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mh b{font-size:28px}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.mi{text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;font-family:inherit;min-height:96px;display:flex;flex-direction:column;gap:6px}
+.mi:hover{background:rgba(255,255,255,.15)}
+.mi .n{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffcc4d}
+.mi .l{font-size:15px;font-weight:700;line-height:1.25}
+.mi.seen{opacity:.5}
+.mi.seen .n:after{content:' ✓'}
+.mi.cur{outline:3px solid #ffcc4d;opacity:1}
+
+/* glycemic additions */
+.prail{position:absolute;left:56px;top:92px;bottom:104px;width:284px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 18px;display:none;flex-direction:column;gap:6px;overflow:hidden}
+.hasrail .prail{display:flex}
+.hasrail .card{left:356px;padding:24px 30px}
+.hasrail .q{font-size:30px}
+.hasrail .qe{font-size:50px}
+.hasrail .tile{font-size:20px;padding:10px 14px}
+.hasrail .th{font-size:54px}
+.hasrail .ans{font-size:19px;padding:10px 14px}
+.hasrail .tiles{flex:1 1 0;min-height:0;grid-auto-rows:minmax(0,1fr);margin:14px 0 10px;gap:10px}
+.hasrail .tile{min-height:0}
+.hasrail .fn{font-size:14px;margin-top:6px}
+.hasrail .qrow{flex-shrink:0}
+.prail .ph{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffcc4d}
+.prail .pn{font-size:22px;font-weight:900;line-height:1.15}
+.prail .pd{font-size:14px;opacity:.8}
+.prail .ptime{margin-top:6px;align-self:flex-start;background:#ffcc4d;color:#2a0a12;font-weight:900;font-size:17px;padding:5px 12px;border-radius:999px;transition:all .4s}
+.prail .psec{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.prail .bgs{display:flex;flex-wrap:wrap;gap:5px}
+.prail .bg{display:flex;flex-direction:column;align-items:center;min-width:46px;padding:5px 6px;border-radius:10px;background:rgba(255,255,255,.1);font-weight:900;font-size:18px;line-height:1}
+.prail .bg small{font-size:10px;font-weight:700;opacity:.75;margin-top:3px}
+.prail .bg.hi{background:rgba(251,191,36,.28);box-shadow:inset 0 0 0 2px #fbbf24}
+.prail .bg.lo{background:rgba(248,113,113,.32);box-shadow:inset 0 0 0 2px #f87171}
+.prail .bg.last{outline:2px solid #fff}
+.prail ul{margin:2px 0 0;padding:0 0 0 18px;font-size:14px;line-height:1.35}
+.prail .pnow{font-size:14px;line-height:1.35;background:rgba(255,255,255,.08);border-radius:10px;padding:8px 10px}
+.fn{font-size:15px;line-height:1.35;opacity:.85;margin-top:8px}
+.cwrong{margin-top:8px;font-size:19px;font-weight:700;background:rgba(248,113,113,.18);border-left:5px solid #f87171;border-radius:12px;padding:8px 14px}
+.tile .pct small.csplit{font-size:12px;opacity:.85;white-space:nowrap}
+.pill.clock{background:#fff;color:#2a0a12;cursor:pointer}
+.pill.clock.due{background:#f87171;color:#fff;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.cbstat{font-size:17px;font-weight:700;opacity:.9;margin-top:6px}
+.hl .ch{opacity:.7;text-transform:none;letter-spacing:0;font-weight:700}
+</style></head><body>
+<div class="stage"><div class="glow"></div>
+<div class="top"><div class="kick">🩸 Glycemic Management</div><div class="pills"><span class="pill sec"></span><span class="pill clock" style="display:none"></span><span class="pill">Keck · PCO</span><span class="pill votes" style="display:none"></span><span class="pill livepill" style="display:none;cursor:pointer"></span><span class="pill count"></span></div></div>
+<div class="prail"></div><div class="card"></div>
+<div class="nav">
+  <div class="grp"><button class="btn back">◀ Back</button><button class="btn mbtn">☰ Questions</button><button class="btn pbtn">📱 Phones</button><button class="btn bbtn" title="Scoreboard (S)">🏆</button></div>
+  <div class="hint">Space/→ reveal · ← back · M menu · A all · P phones · C restart clock</div>
+  <div class="grp"><button class="btn all">Show all</button><button class="btn go next">Reveal ▶</button></div>
+</div>
+<div class="foot">Content: ADA Standards of Care 2026 §16 · Keck NASP-19, CP3-402 · fictional patient</div>
+<div class="livestat"></div>
+<div class="board"><div class="bwrap"><div class="lh"><span class="e">🏆</span><span>Team Standings</span></div><div class="ssub">Points = each team’s % correct on every revealed question</div><div class="bars"></div><div class="jbtns"><button class="btn go bclose">Back ▶</button></div></div></div>
+<div class="join"><div class="jqr"></div><div><div class="jt">📱 Join on your phone</div><div class="jh">Scan the code,<br>or go to:</div><div class="jurl"></div><div class="jl">and enter</div><div class="jcode"></div>
+<div class="jbtns"><button class="btn go jclose">Let’s go ▶</button><button class="btn jnew">New room</button></div></div></div>
+<div class="menu"><div class="mh"><b>Pick a question to reveal</b><button class="btn mclose">✕ Close</button></div><div class="mgrid"></div></div>
+</div>
+<script>window.DECK={"id": "glycemic", "room": "glycemic", "teams": false, "acc": "#ffcc4d", "kick": "🩸 Glycemic Management", "clock": {"start": "0200", "simMin": 15, "realMin": 8}, "pts": {"p1": {"t": "Day 1 · 1130", "bg": [[188, "y 1630"], [210, "y 2100"], [192, "0730"], [208, "1130"]], "ord": ["Aspart correction scale AC & HS — her only insulin"], "now": "Carb-controlled diet · eating most meals"}, "p2": {"t": "Day 1 · 1400", "bg": [[188, "y 1630"], [210, "y 2100"], [192, "0730"], [208, "1130"]], "ord": ["Glargine 20 units every AM (starts Day 2)", "Aspart 3 units with meals", "Aspart correction AC & HS (2 units for 150–199)"], "now": "New orders after your call"}, "p3": {"t": "Night 1 · 0200", "bg": [[208, "1130"], [196, "1630"], [160, "2100"], [62, "0200"]], "ord": ["Glargine 20 units every AM (starts Day 2)", "Aspart 3 units with meals", "Aspart correction AC & HS (2 units for 150–199)"], "now": "Dinner: aspart 3 units, ate half · 2100: 2 units correction · now awake, sweaty, can swallow"}, "p4": {"t": "Night 1 · 0215", "bg": [[160, "2100"], [62, "0200"], [74, "0215"]], "ord": ["Glargine 20 units every AM (starts Day 2)", "Aspart 3 units with meals", "Aspart correction AC & HS (2 units for 150–199)"], "now": "0200: 4 glucose tabs given · recheck due"}, "p5": {"t": "Day 2 · 0800", "bg": [[62, "0200"], [74, "0215"], [118, "0600"], [153, "0800"]], "ord": ["Glargine 20 units every AM — due now", "Aspart 3 units with meals", "Aspart correction AC & HS (2 units for 150–199)"], "now": "NPO since midnight · surgery at 1400"}}, "slides": [{"t": "title", "e": "🩸", "h": "Meet your patient", "s": "Phones out — scan the code. One patient, start to finish.", "sec": "Pretest", "m": "Meet your patient", "part": "pretest", "pt": "p1", "k": "0"}, {"t": "trivia", "e": "🍽️", "hold": true, "conf": true, "l": "📱 Pretest — no answers shown yet", "q": "Pre-lunch POC BG: 208. She’s run 185–210 for a day on correction-only insulin. Her correction dose is due. What do you do?", "o": [["A", "Give the correction dose. Done."], ["B", "Give the correction dose AND call the provider about her regimen"], ["C", "Hold insulin, recheck at dinner"], ["D", "Make her NPO until it comes down"]], "a": 1, "sec": "Pretest", "m": "Pretest: BG 208", "part": "pretest", "pt": "p1", "k": "pre"}, {"t": "title", "e": "✋", "h": "Hold that thought.", "s": "We’ll come back to her after the numbers.", "sec": "Pretest", "m": "Back to the presentation", "part": "pretest", "pt": "p1", "k": "1"}, {"t": "trivia", "e": "🏥", "q": "Glycemic goal for most ICU patients?", "o": [["A", "100–180 mg/dL"], ["B", "140–180 mg/dL"], ["C", "80–110 mg/dL"], ["D", "Under 200 mg/dL"]], "a": 1, "r": "140–180 for most ICU patients. Heading to CTICU? Your target is tighter: 110–140 (cardiac surgery), if it can be done without hypoglycemia.", "sec": "Targets", "part": "targets", "pt": "p1", "k": "t1"}, {"t": "trivia", "e": "🛏️", "q": "Glycemic goal outside the ICU?", "o": [["A", "100–180 mg/dL"], ["B", "140–180 mg/dL"], ["C", "70–140 mg/dL"], ["D", "Under 250 mg/dL"]], "a": 0, "r": "100–180, if it can be done without significant lows. Lower isn’t better: in NICE-SUGAR, tight control (81–108) brought far more severe lows and higher 90-day mortality (27.5% vs 24.9%).", "sec": "Targets", "part": "targets", "pt": "p1", "k": "t2"}, {"t": "trivia", "e": "⬇️", "q": "Patient got insulin in the last 24 h. At Keck, you treat hypoglycemia when POC BG is…", "o": [["A", "Under 71"], ["B", "Under 60"], ["C", "Under 51"], ["D", "Under 80"]], "a": 0, "r": "Under 71 — NASP-19. No order needed. (No antihyperglycemic in 24 h? Under 51, or 51–70 with symptoms.)", "fn": "ADA defines hypoglycemia as &lt;70 mg/dL. NASP-19 treats &lt;71 — so a 70 gets treated.", "sec": "Targets", "part": "targets", "pt": "p1", "k": "t3"}, {"t": "trivia", "e": "⬆️", "q": "In the hospital, hyperglycemia starts above…", "o": [["A", "140 mg/dL"], ["B", "180 mg/dL"], ["C", "200 mg/dL"], ["D", "250 mg/dL"]], "a": 0, "r": "Above 140 (ADA). Persistent ≥180 is the point to intensify therapy.", "sec": "Targets", "part": "targets", "pt": "p1", "k": "t4"}, {"t": "title", "e": "💉", "h": "Next: the insulin.", "s": "Back to the presentation", "sec": "Targets", "m": "Back to the presentation", "part": "targets", "pt": "p1", "k": "t5"}, {"t": "trivia", "e": "🚫", "q": "Your patient just became NPO. Which insulin do you HOLD?", "o": [["A", "Basal (glargine)"], ["B", "Prandial — the with-meals aspart"], ["C", "Correction (sliding scale)"], ["D", "All of it — she’s not eating"]], "a": 1, "r": "Prandial covers food: no food, no prandial. Basal keeps running (ask about the dose). Correction still covers highs. Holding everything is how DKA happens.", "sec": "Insulin", "part": "insulin", "pt": "p1", "k": "i1"}, {"t": "trivia", "e": "🍽️", "conf": true, "cmp": "pre", "l": "📱 Same patient — vote again", "q": "Pre-lunch POC BG: 208. She’s run 185–210 for a day on correction-only insulin. Her correction dose is due. What do you do?", "o": [["A", "Give the correction dose. Done."], ["B", "Give the correction dose AND call the provider about her regimen"], ["C", "Hold insulin, recheck at dinner"], ["D", "Make her NPO until it comes down"]], "a": 1, "r": "Give the ordered correction AND call. Correction-only isn’t a plan — persistent ≥180 means intensify. (Small % = the pretest.)", "fn": "<b>Policy (CP3-402):</b> report BG &gt;250 ×2 in 24 h. <b>Best practice (ADA 2026):</b> ≥180 ×2 in 24 h → intensify therapy. Policy is the floor.", "sec": "Escalate", "m": "Revote: BG 208", "part": "escalate", "pt": "p1", "k": "post"}, {"t": "list", "e": "📞", "h": "One call later: new orders", "rows": [["Glargine 20 units", "every AM · starts Day 2"], ["Aspart 3 units", "with meals"], ["Aspart correction", "AC & HS · 2 units for 150–199"]], "z": "Basal + prandial + correction. The plan sliding scale alone never was.", "sec": "Escalate", "m": "New orders", "part": "escalate", "pt": "p2", "k": "e2"}, {"t": "trivia", "e": "🌙", "conf": true, "clock": "start", "q": "0200. She’s awake, sweaty, and says she feels “off.” POC BG: 62. What do you do?", "o": [["A", "Treat now — 4 glucose tabs (or 120 mL juice) — recheck in 15 min"], ["B", "Treat now, recheck at breakfast"], ["C", "Call the provider for orders, then treat"], ["D", "Recheck in an hour — it’s just the bedtime dose"]], "a": 0, "r": "Treat now, recheck in 15. NASP-19: insulin in the last 24 h + BG under 71 = the RN treats immediately, no call first. ⏱️ The clock is running — we’ll check back at 0215.", "fn": "Why 0200? Dinner aspart (she ate half) + a bedtime correction = a classic overnight low.", "sec": "0200", "m": "0200: BG 62", "part": "hypo", "pt": "p3", "k": "h1"}, {"t": "title", "e": "⏱️", "h": "Clock’s running.", "s": "Back to the presentation — we’ll check on her at 0215.", "sec": "0200", "m": "Back to the presentation", "part": "hypo", "pt": "p3", "k": "h2"}, {"t": "trivia", "e": "🍬", "q": "She’s alert and can swallow. Treatment?", "o": [["A", "4 glucose tabs (or 120 mL juice)"], ["B", "D50 25 mL IV"], ["C", "Glucagon 1 mg IM"], ["D", "Order her a full tray"]], "a": 0, "r": "PO first when it’s safe: 4 glucose tabs, or 120 mL cranberry or apple juice if there are no tabs.", "sec": "Route", "part": "route", "pt": "p3", "k": "r1"}, {"t": "trivia", "e": "💧", "q": "Different patient: NPO, IV access, POC BG 48. Treatment?", "o": [["A", "D50 25 mL IV"], ["B", "D50 50 mL IV, slowly over 5 min"], ["C", "4 glucose tabs"], ["D", "Glucagon 1 mg IM"]], "a": 1, "r": "Under 51 → D50 50 mL slowly over 5 min (51–70 → 25 mL). NPO with no IV → glucagon 1 mg IM. Every route: recheck in 15.", "sec": "Route", "part": "route", "pt": "p3", "k": "r2"}, {"t": "trivia", "e": "⏱️", "callback": true, "q": "It’s 0215. Recheck: 74. What now?", "o": [["A", "Treat again — 4 more tabs"], ["B", "She’s ≥71: protein + carb snack within 2 h, then document"], ["C", "Nothing until breakfast"], ["D", "Call for D50"]], "a": 1, "r": "71 or above ends the treat-and-recheck loop. Then a protein + carb snack (crackers and cheese, bread and PB) within 2 hours, and document the treatment and the recheck. Still under 71? Treat and recheck again.", "fn": "This recheck is the step that gets missed. At the bedside, it’s a real 15 minutes.", "sec": "0215", "m": "0215 callback", "part": "callback", "pt": "p4", "k": "c1"}, {"t": "trivia", "e": "🔪", "conf": true, "q": "Day 2, 0800. NPO for surgery at 1400. POC BG 153. Her orders are on the left. What do you do?", "o": [["A", "Give all three as ordered"], ["B", "Hold everything — she’s NPO"], ["C", "Give the correction (2 units), hold the prandial, call about the glargine — clarify every order on that one call"], ["D", "Give glargine and prandial, skip the correction"]], "a": 2, "r": "Give the correction, hold the prandial (no meal coming), question the basal dose. One call, every insulin order clarified.", "fn": "NPO checklist: clarify basal · hold prandial · flag NPO early · watch for lows. ADA: basal ± correction when NPO.", "sec": "Pre-op", "m": "Day 2: NPO pre-op", "part": "preop", "pt": "p5", "k": "p1"}, {"t": "trivia", "e": "🔁", "q": "You treated a low. Recheck in…", "o": [["A", "5 minutes"], ["B", "15 minutes"], ["C", "30 minutes"], ["D", "At the next meal"]], "a": 1, "r": "15. Every time. Until it’s 71 or above.", "sec": "Wrap", "part": "wrap", "k": "w1"}, {"t": "title", "e": "🙏", "h": "Treat · Recheck in 15 · Document", "s": "Thank you! Questions? Phones still work — or just yell.", "sec": "Wrap", "m": "Thank you", "part": "wrap", "k": "w2"}]};</script><script>
+(function(){
+  var D=window.DECK,ALL=D.slides,i=0,st=0,seen={};
+  var PART=(location.hash||'').replace('#','').toLowerCase();
+  var HASPARTS=ALL.some(function(s){return s.part});
+  if(HASPARTS&&!PART)PART=ALL[0].part;
+  var S=(!HASPARTS||PART==='all')?ALL:ALL.filter(function(s){return s.part===PART});
+  if(!S.length){S=ALL;PART='all'}
+  D.part=PART;
+  var $=function(s){return document.querySelector(s)};
+  var card=$('.card'),menu=$('.menu'),mgrid=$('.mgrid'),stage=$('.stage'),prail=$('.prail');
+  function max(s){
+    if(s.t==='title'||s.t==='score')return 0;
+    if(s.t==='prompt')return s.z?1:0;
+    if(s.hold)return 0;
+    if(s.t==='poll'||s.t==='trivia')return 1;
+    if(s.t==='list')return s.rows.length+(s.z?1:0);
+    return 0;
+  }
+
+  /* Patient rail: the through-line stays on screen. */
+  function rail(s){
+    var p=s.pt&&D.pts&&D.pts[s.pt];
+    stage.classList.toggle('hasrail',!!p);
+    if(!p){prail.innerHTML='';return}
+    var bg=p.bg.map(function(b,k){var v=b[0],c=v<71?'lo':(v>=180?'hi':'');return '<div class="bg '+c+(k===p.bg.length-1?' last':'')+'">'+v+'<small>'+b[1]+'</small></div>'}).join('');
+    prail.innerHTML='<div class="ph">Your patient</div><div class="pn">Ms. R. Vega, 64</div><div class="pd">Type 2 DM · med-surg (non-ICU) · fictional</div>'+
+      '<div class="ptime">🕑 '+p.t+'</div><div class="psec">POC BG (mg/dL)</div><div class="bgs">'+bg+'</div>'+
+      '<div class="psec">Insulin orders</div><ul>'+p.ord.map(function(o){return '<li>'+o+'</li>'}).join('')+'</ul>'+
+      '<div class="psec">Right now</div><div class="pnow">'+p.now+'</div>';
+  }
+  /* Sim clock: shared across every embed on this laptop via localStorage (same origin). */
+  var CK='glyc_clock',ckMem=null,CFG=D.clock||{start:'0200',simMin:15,realMin:8};
+  function ckGet(){var c=null;try{c=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){c=ckMem}if(c&&Date.now()-c.t0<2*3600e3)return c;return null}
+  function ckStart(force){var o=ckGet();if(!force&&o&&Date.now()-o.t0<3*60000)return;var c={t0:Date.now()};ckMem=c;try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}}
+  function simTime(min){var h=+CFG.start.slice(0,2),m=+CFG.start.slice(2)+Math.floor(min);h=(h+Math.floor(m/60))%24;m=m%60;return ('0'+h).slice(-2)+('0'+m).slice(-2)}
+  function tick(){
+    var c=ckGet(),chip=$('.clock'),cb=card.querySelector('.cbstat');
+    if(!c){chip.style.display='none';if(cb)cb.textContent='⏱️ Sim clock hasn’t started (run the 0200 question, or press C).';return}
+    var sim=(Date.now()-c.t0)/(CFG.realMin*60000)*CFG.simMin,due=sim>=CFG.simMin;
+    chip.style.display='';chip.classList.toggle('due',due);
+    chip.textContent=due?'⏱️ '+simTime(CFG.simMin)+' · recheck due':'⏱️ '+simTime(sim)+' (sped up)';
+    if(cb)cb.textContent=due?'⏱️ 15 minutes are up. At the bedside, this is a real 15.':'⏱️ Not 15 yet — '+Math.ceil(CFG.simMin-sim)+' sim min to go. At the bedside, you wait the full 15.';
+  }
+  setInterval(tick,1000);
+  addEventListener('storage',function(e){if(e.key===CK)tick()});
+  $('.clock').onclick=function(){ckStart(true);tick()};
+  window.DECKAPI={get:function(){return {i:i,st:st,s:S[i]}}};
+  function label(s){return s.m||s.q||s.h||''}
+  function build(s){
+    var h='';
+    if(s.t==='score'){
+      h='<div class="sb"><div class="lh"><span class="e">'+s.e+'</span><span>'+s.h+'</span></div><div class="ssub">'+(s.s||'')+'</div><div class="bars"></div></div>';
+    }else if(s.t==='title'){
+      h='<div class="tt"><div class="tem">'+s.e+'</div><div class="th">'+s.h+'</div><div class="ts">'+(s.s||'')+'</div></div>';
+    }else if(s.t==='prompt'){
+      h='<div class="pr"><div class="hl">✋ Hands up if…</div><div class="pe">'+s.e+'</div><div class="pq">'+s.q+'</div>'+(s.z?'<div class="zing" data-st="1">🎤 '+s.z+'</div>':'')+'</div>';
+    }else if(s.t==='poll'||s.t==='trivia'){
+      var lab=s.l||(s.t==='trivia'?'📱 Your call':'📱 Vote on your phone');if(s.conf)lab+=' <span class="ch">· then: sure or guessing?</span>';
+      h='<div class="qrow">'+(s.big?'':'<div class="qe">'+s.e+'</div>')+'<div><div class="hl">'+lab+'</div><div class="q'+(s.big?' qbig':'')+'">'+s.q+'</div></div></div>';
+      h+='<div class="tiles'+(s.o.length<=4?' two':'')+'">';
+      s.o.forEach(function(o){h+='<div class="tile"><span class="e">'+o[0]+'</span><span>'+o[1]+'</span></div>'});
+      h+='</div>';
+      if(s.callback)h+='<div class="cbstat"></div>';
+      if(s.t==='trivia'&&!s.hold){if(s.conf)h+='<div class="cwrong" style="display:none"></div>';h+='<div class="ans" data-st="1">✅ '+s.r+'</div>'}
+      if(s.fn)h+='<div class="fn" data-st="1">'+s.fn+'</div>';
+      else if(s.z)h+='<div class="zing" data-st="1">🎤 '+s.z+'</div>';
+    }else if(s.t==='list'){
+      h='<div class="lh"><span class="e">'+s.e+'</span><span>'+s.h+'</span></div><div class="rows'+(s.rows.length<=4?' big':'')+'">';
+      s.rows.forEach(function(r,k){h+='<div class="row '+(r[2]||'')+'" data-st="'+(k+1)+'"><span>'+r[0]+'</span><span class="r">'+(r[1]||'')+'</span></div>'});
+      h+='</div>';
+      if(s.z)h+='<div class="zing" data-st="'+(s.rows.length+1)+'">🎤 '+s.z+'</div>';
+    }
+    card.innerHTML=h;rail(s);
+    card.classList.remove('anim');void card.offsetWidth;card.classList.add('anim');
+  }
+  function apply(){
+    var s=S[i];
+    card.querySelectorAll('[data-st]').forEach(function(e){e.classList.toggle('off',st<+e.getAttribute('data-st'))});
+    if(s.clock==='start'&&st>=1)ckStart(false);
+    tick();
+    if(s.t==='trivia'&&!s.hold){
+      card.querySelectorAll('.tile').forEach(function(t,k){t.classList.toggle('right',st>=1&&k===s.a);t.classList.toggle('wrong',st>=1&&k!==s.a)});
+    }
+    var m=max(s);
+    $('.next').textContent=s.hold?(i<S.length-1?'Lock & move on ▶':'✅ Section done'):st<m?(s.t==='trivia'?'Reveal answer ✅':(s.t==='poll'?'Reveal results 📊':'Reveal ▶')):(i<S.length-1?'Next ▶':((HASPARTS&&PART!=='all')?'✅ Section done':'☰ Menu'));
+    $('.all').style.visibility=st<m?'visible':'hidden';
+    $('.back').style.visibility=(i||st)?'visible':'hidden';
+    $('.count').textContent=(i+1)+' / '+S.length;
+    $('.sec').textContent=s.sec||'';
+    $('.sec').style.display=s.sec?'':'none';
+    if(window.CWLIVE)CWLIVE.sync();
+  }
+  function go(k,toEnd){i=Math.max(0,Math.min(S.length-1,k));seen[i]=1;build(S[i]);st=toEnd?max(S[i]):0;apply();closeMenu()}
+  function next(){var m=max(S[i]);if(st<m){st++;apply()}else if(i<S.length-1)go(i+1);else if(!HASPARTS||PART==='all')openMenu()}
+  function back(){if(st>0){st--;apply()}else if(i>0)go(i-1,true)}
+  function all(){st=max(S[i]);apply()}
+  function openMenu(){
+    mgrid.innerHTML='';
+    S.forEach(function(s,k){
+      var b=document.createElement('button');
+      b.className='mi'+(seen[k]?' seen':'')+(k===i?' cur':'');
+      b.innerHTML='<span class="n">'+(k+1)+' · '+(s.sec||'')+'</span><span class="l">'+s.e+' '+label(s)+'</span>';
+      b.onclick=function(){go(k)};
+      mgrid.appendChild(b);
+    });
+    menu.classList.add('on');
+  }
+  function closeMenu(){menu.classList.remove('on')}
+  $('.next').onclick=next;$('.back').onclick=back;$('.all').onclick=all;
+  $('.mbtn').onclick=function(){menu.classList.contains('on')?closeMenu():openMenu()};
+  $('.mclose').onclick=closeMenu;
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();if(!menu.classList.contains('on'))next()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();if(!menu.classList.contains('on'))back()}
+    else if(k==='m'||k==='M'){menu.classList.contains('on')?closeMenu():openMenu()}
+    else if(k==='Escape'){closeMenu()}
+    else if(k==='a'||k==='A'){all()}
+    else if((k==='s'||k==='S')&&window.CWLIVE){CWLIVE.board()}
+    else if((k==='p'||k==='P')&&window.CWLIVE){CWLIVE.toggle()}
+    else if(k==='c'||k==='C'){ckStart(true);tick()}
+  });
+  go(0);
+})();
+</script><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script><script src="vendor/qrcode.js"></script><script src="live.js"></script></body></html>

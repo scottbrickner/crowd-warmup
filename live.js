@@ -6,7 +6,12 @@
   var JOIN = location.href.replace(/[^/]*$/, '') + 'join.html';
   var D = window.DECK, API = window.DECKAPI;
   var $ = function (s) { return document.querySelector(s); };
-  var TEAMS = [{ e: '💙', n: 'Team “Not Today”', c: '#5aa9ff' }, { e: '⚡', n: 'Zoll Patrol', c: '#ffcc4d' }, { e: '🧠', n: 'CVA Commandos', c: '#c58cff' }, { e: '🏥', n: 'Not-the-ER Team', c: '#4ade80' }];
+  /* Teams are per deck: DECK.teams = [{e,n,c}] (max 4), or false for no teams. Omitted = the original emergency-response teams. */
+  var DEF_TEAMS = [{ e: '💙', n: 'Team “Not Today”', c: '#5aa9ff' }, { e: '⚡', n: 'Zoll Patrol', c: '#ffcc4d' }, { e: '🧠', n: 'CVA Commandos', c: '#c58cff' }, { e: '🏥', n: 'Not-the-ER Team', c: '#4ade80' }];
+  var NOTEAMS = D.teams === false;
+  var TEAMS = NOTEAMS ? [] : (Array.isArray(D.teams) && D.teams.length ? D.teams.slice(0, 4) : DEF_TEAMS);
+  /* Host room memory is per room group: DECK.room. Omitted = 'cw_host' (shared by the original four decks, so one room carries across them). */
+  var ROOMKEY = D.room ? 'cw_host_' + D.room : 'cw_host';
   var scores = null, scoreBusy = false;
   var room = null, curQ = '', lastSent = '', visible = true, cmpCounts = null, cmpKey = '', counts = null, pollT = null, busy = false;
 
@@ -17,9 +22,9 @@
         return r.status === 204 ? null : r.text().then(function (t) { return t ? JSON.parse(t) : null; });
       });
   }
-  function save() { try { room ? localStorage.setItem('cw_host', JSON.stringify(room)) : localStorage.removeItem('cw_host'); } catch (e) {} }
+  function save() { try { room ? localStorage.setItem(ROOMKEY, JSON.stringify(room)) : localStorage.removeItem(ROOMKEY); } catch (e) {} }
   function load() {
-    try { var r = JSON.parse(localStorage.getItem('cw_host') || 'null'); if (r && Date.now() - r.at < 4 * 3600e3) return r; } catch (e) {}
+    try { var r = JSON.parse(localStorage.getItem(ROOMKEY) || 'null'); if (r && Date.now() - r.at < 4 * 3600e3) return r; } catch (e) {}
     return null;
   }
   function hostKey() {
@@ -31,13 +36,16 @@
   var REVEAL = 1;
 
   function stateFor() {
-    var g = API.get(), s = g.s, base = { deck: D.id, kick: D.kick, acc: D.acc, i: g.i, e: s.e };
+    var g = API.get(), s = g.s, base = { deck: D.id, kick: D.kick, acc: D.acc, i: g.i, e: s.e, teams: NOTEAMS ? 0 : (D.teams ? TEAMS : null) };
     if (isVote(s)) {
-      var rv = g.st >= REVEAL;
+      var rv = !s.hold && g.st >= REVEAL;
+      var opts = s.o.map(function (o) { return s.t === 'trivia' ? o[1] : o[0] + '  ' + o[1]; }), n = opts.length;
+      /* Confidence tap: choice = answer + n * c, c: 0 sure, 1 guessing, 2 not rated. opts is sent 3x so cw_vote's range check passes. */
+      if (s.conf) opts = opts.concat(opts, opts);
       return Object.assign(base, {
         kind: 'vote', qkey: D.id + ':' + s.k, q: s.q,
-        opts: s.o.map(function (o) { return s.t === 'trivia' ? o[1] : o[0] + '  ' + o[1]; }), letters: s.t === 'trivia',
-        open: !rv, reveal: rv, answer: s.t === 'trivia' ? s.a : null, big: !!s.big
+        opts: opts, nopt: n, conf: !!s.conf, hold: !!s.hold, letters: s.t === 'trivia',
+        open: !rv, reveal: rv, answer: s.t === 'trivia' && !s.hold ? s.a : null, big: !!s.big
       });
     }
     if (s.t === 'score') return Object.assign(base, { kind: 'score', q: s.h });
@@ -70,16 +78,28 @@
     busy = true;
     var qk = D.id + ':' + s.k;
     if (s.cmp && cmpKey !== s.cmp) { cmpKey = s.cmp; cmpCounts = null;
-      rpc('cw_counts', { p_code: room.code, p_qkey: D.id + ':' + s.cmp }).then(function (r) { cmpCounts = r; paintBars(); }).catch(function () { cmpKey = ''; }); }
+      rpc('cw_counts', { p_code: room.code, p_qkey: D.id + ':' + s.cmp }).then(function (r) { cmpCounts = norm(r, s.o.length); paintBars(); }).catch(function () { cmpKey = ''; }); }
     rpc('cw_counts', { p_code: room.code, p_qkey: qk }).then(function (r) {
       busy = false;
       if (API.get().s.k + '' !== qk.split(':').pop()) return;
-      counts = r || { total: 0, counts: {} };
+      counts = norm(r || { total: 0, counts: {} }, s.o.length);
       setVotes(counts.total);
       paintBars();
     }).catch(function () { busy = false; });
   }
 
+  /* Fold raw choice counts (answer + n * confidence) back to per-answer totals + confidence split. */
+  function norm(r, n) {
+    var out = { total: (r && r.total) || 0, counts: {}, conf: {} };
+    if (!r || !r.counts) return out;
+    Object.keys(r.counts).forEach(function (c) {
+      var v = r.counts[c], k = (+c) % n, cf = Math.floor(+c / n);
+      out.counts[k] = (out.counts[k] || 0) + v;
+      out.conf[k] = out.conf[k] || [0, 0, 0];
+      if (cf >= 0 && cf <= 2) out.conf[k][cf] += v;
+    });
+    return out;
+  }
   function setVotes(n) {
     var el = $('.votes');
     if (!el) return;
@@ -101,16 +121,30 @@
       requestAnimationFrame(function () { f.style.width = pct + '%'; });
       var was = '';
       if (g.s.cmp && cmpCounts && cmpCounts.total > 0) { was = '<small>was ' + Math.round(((cmpCounts.counts && cmpCounts.counts[k]) || 0) / cmpCounts.total * 100) + '%</small>'; }
-      p.innerHTML = pct + '%' + was;
+      var cs = '';
+      if (g.s.conf && counts.conf[k]) { var c3 = counts.conf[k]; cs = '<small class="csplit">' + c3[0] + ' sure · ' + c3[1] + ' guess</small>'; }
+      p.innerHTML = pct + '%' + was + cs;
     });
+    var cw = document.querySelector('.card .cwrong');
+    if (cw) {
+      if (show && g.s.conf && g.s.t === 'trivia' && !g.s.hold) {
+        var bad = 0;
+        Object.keys(counts.conf).forEach(function (k) { if (+k !== g.s.a) bad += counts.conf[k][0]; });
+        var bp = Math.round(bad / counts.total * 100);
+        cw.innerHTML = '🎯 Confidently wrong: <b>' + bp + '%</b> of the room' + (bp ? ' — that’s the one to talk about.' : ' — nice.');
+        cw.style.display = '';
+      } else cw.style.display = 'none';
+    }
   }
 
   function fetchScores() {
+    if (NOTEAMS) return;
     if (!room) { renderBoards(); return; }
     if (scoreBusy) return; scoreBusy = true;
     rpc('cw_scores', { p_code: room.code }).then(function (r) { scoreBusy = false; scores = r; renderBoards(); }).catch(function () { scoreBusy = false; });
   }
   function renderBoards() {
+    if (NOTEAMS) return;
     document.querySelectorAll('.bars').forEach(function (box) {
       if (!room) { box.innerHTML = '<div class="bnote">Press <b>P</b> to open a room — phones pick a team when they join.</div>'; return; }
       if (!scores || !scores.teams) { if (!box.children.length) box.innerHTML = '<div class="bnote">Loading standings…</div>'; return; }
@@ -154,13 +188,14 @@
     });
   }
 
-  function board() { var b = $('.board'); if (b.classList.toggle('on')) fetchScores(); }
+  function board() { if (NOTEAMS) return; var b = $('.board'); if (b.classList.toggle('on')) fetchScores(); }
   window.CWLIVE = { board: board, sync: sync, toggle: function () { $('.join').classList.contains('on') ? showJoin(false) : start(false); } };
   $('.pbtn').onclick = window.CWLIVE.toggle;
   $('.livepill').onclick = window.CWLIVE.toggle;
   $('.jclose').onclick = function () { showJoin(false); };
   $('.jnew').onclick = function () { start(true); };
   $('.bbtn').onclick = board;
+  if (NOTEAMS) $('.bbtn').style.display = 'none';
   $('.bclose').onclick = function () { $('.board').classList.remove('on'); };
 
   if ('IntersectionObserver' in window) {

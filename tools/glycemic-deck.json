@@ -1,0 +1,619 @@
+{
+"id": "glycemic",
+"room": "glycemic",
+"teams": false,
+"acc": "#ffcc4d",
+"kick": "🩸 Glycemic Management",
+"clock": {
+"start": "0200",
+"simMin": 15,
+"realMin": 8
+},
+"pts": {
+"p1": {
+"t": "Day 1 · 1130",
+"bg": [
+[
+188,
+"y 1630"
+],
+[
+210,
+"y 2100"
+],
+[
+192,
+"0730"
+],
+[
+208,
+"1130"
+]
+],
+"ord": [
+"Aspart correction scale AC & HS — her only insulin"
+],
+"now": "Carb-controlled diet · eating most meals"
+},
+"p2": {
+"t": "Day 1 · 1400",
+"bg": [
+[
+188,
+"y 1630"
+],
+[
+210,
+"y 2100"
+],
+[
+192,
+"0730"
+],
+[
+208,
+"1130"
+]
+],
+"ord": [
+"Glargine 20 units every AM (starts Day 2)",
+"Aspart 3 units with meals",
+"Aspart correction AC & HS (2 units for 150–199)"
+],
+"now": "New orders after your call"
+},
+"p3": {
+"t": "Night 1 · 0200",
+"bg": [
+[
+208,
+"1130"
+],
+[
+196,
+"1630"
+],
+[
+160,
+"2100"
+],
+[
+62,
+"0200"
+]
+],
+"ord": [
+"Glargine 20 units every AM (starts Day 2)",
+"Aspart 3 units with meals",
+"Aspart correction AC & HS (2 units for 150–199)"
+],
+"now": "Dinner: aspart 3 units, ate half · 2100: 2 units correction · now awake, sweaty, can swallow"
+},
+"p4": {
+"t": "Night 1 · 0215",
+"bg": [
+[
+160,
+"2100"
+],
+[
+62,
+"0200"
+],
+[
+74,
+"0215"
+]
+],
+"ord": [
+"Glargine 20 units every AM (starts Day 2)",
+"Aspart 3 units with meals",
+"Aspart correction AC & HS (2 units for 150–199)"
+],
+"now": "0200: 4 glucose tabs given · recheck due"
+},
+"p5": {
+"t": "Day 2 · 0800",
+"bg": [
+[
+62,
+"0200"
+],
+[
+74,
+"0215"
+],
+[
+118,
+"0600"
+],
+[
+153,
+"0800"
+]
+],
+"ord": [
+"Glargine 20 units every AM — due now",
+"Aspart 3 units with meals",
+"Aspart correction AC & HS (2 units for 150–199)"
+],
+"now": "NPO since midnight · surgery at 1400"
+}
+},
+"slides": [
+{
+"t": "title",
+"e": "🩸",
+"h": "Meet your patient",
+"s": "Phones out — scan the code. One patient, start to finish.",
+"sec": "Pretest",
+"m": "Meet your patient",
+"part": "pretest",
+"pt": "p1",
+"k": "0"
+},
+{
+"t": "trivia",
+"e": "🍽️",
+"hold": true,
+"conf": true,
+"l": "📱 Pretest — no answers shown yet",
+"q": "Pre-lunch POC BG: 208. She’s run 185–210 for a day on correction-only insulin. Her correction dose is due. What do you do?",
+"o": [
+[
+"A",
+"Give the correction dose. Done."
+],
+[
+"B",
+"Give the correction dose AND call the provider about her regimen"
+],
+[
+"C",
+"Hold insulin, recheck at dinner"
+],
+[
+"D",
+"Make her NPO until it comes down"
+]
+],
+"a": 1,
+"sec": "Pretest",
+"m": "Pretest: BG 208",
+"part": "pretest",
+"pt": "p1",
+"k": "pre"
+},
+{
+"t": "title",
+"e": "✋",
+"h": "Hold that thought.",
+"s": "We’ll come back to her after the numbers.",
+"sec": "Pretest",
+"m": "Back to the presentation",
+"part": "pretest",
+"pt": "p1",
+"k": "1"
+},
+{
+"t": "trivia",
+"e": "🏥",
+"q": "Glycemic goal for most ICU patients?",
+"o": [
+[
+"A",
+"100–180 mg/dL"
+],
+[
+"B",
+"140–180 mg/dL"
+],
+[
+"C",
+"80–110 mg/dL"
+],
+[
+"D",
+"Under 200 mg/dL"
+]
+],
+"a": 1,
+"r": "140–180 for most ICU patients. Heading to CTICU? Your target is tighter: 110–140 (cardiac surgery), if it can be done without hypoglycemia.",
+"sec": "Targets",
+"part": "targets",
+"pt": "p1",
+"k": "t1"
+},
+{
+"t": "trivia",
+"e": "🛏️",
+"q": "Glycemic goal outside the ICU?",
+"o": [
+[
+"A",
+"100–180 mg/dL"
+],
+[
+"B",
+"140–180 mg/dL"
+],
+[
+"C",
+"70–140 mg/dL"
+],
+[
+"D",
+"Under 250 mg/dL"
+]
+],
+"a": 0,
+"r": "100–180, if it can be done without significant lows. Lower isn’t better: in NICE-SUGAR, tight control (81–108) brought far more severe lows and higher 90-day mortality (27.5% vs 24.9%).",
+"sec": "Targets",
+"part": "targets",
+"pt": "p1",
+"k": "t2"
+},
+{
+"t": "trivia",
+"e": "⬇️",
+"q": "Patient got insulin in the last 24 h. At Keck, you treat hypoglycemia when POC BG is…",
+"o": [
+[
+"A",
+"Under 71"
+],
+[
+"B",
+"Under 60"
+],
+[
+"C",
+"Under 51"
+],
+[
+"D",
+"Under 80"
+]
+],
+"a": 0,
+"r": "Under 71 — NASP-19. No order needed. (No antihyperglycemic in 24 h? Under 51, or 51–70 with symptoms.)",
+"fn": "ADA defines hypoglycemia as &lt;70 mg/dL. NASP-19 treats &lt;71 — so a 70 gets treated.",
+"sec": "Targets",
+"part": "targets",
+"pt": "p1",
+"k": "t3"
+},
+{
+"t": "trivia",
+"e": "⬆️",
+"q": "In the hospital, hyperglycemia starts above…",
+"o": [
+[
+"A",
+"140 mg/dL"
+],
+[
+"B",
+"180 mg/dL"
+],
+[
+"C",
+"200 mg/dL"
+],
+[
+"D",
+"250 mg/dL"
+]
+],
+"a": 0,
+"r": "Above 140 (ADA). Persistent ≥180 is the point to intensify therapy.",
+"sec": "Targets",
+"part": "targets",
+"pt": "p1",
+"k": "t4"
+},
+{
+"t": "title",
+"e": "💉",
+"h": "Next: the insulin.",
+"s": "Back to the presentation",
+"sec": "Targets",
+"m": "Back to the presentation",
+"part": "targets",
+"pt": "p1",
+"k": "t5"
+},
+{
+"t": "trivia",
+"e": "🚫",
+"q": "Your patient just became NPO. Which insulin do you HOLD?",
+"o": [
+[
+"A",
+"Basal (glargine)"
+],
+[
+"B",
+"Prandial — the with-meals aspart"
+],
+[
+"C",
+"Correction (sliding scale)"
+],
+[
+"D",
+"All of it — she’s not eating"
+]
+],
+"a": 1,
+"r": "Prandial covers food: no food, no prandial. Basal keeps running (ask about the dose). Correction still covers highs. Holding everything is how DKA happens.",
+"sec": "Insulin",
+"part": "insulin",
+"pt": "p1",
+"k": "i1"
+},
+{
+"t": "trivia",
+"e": "🍽️",
+"conf": true,
+"cmp": "pre",
+"l": "📱 Same patient — vote again",
+"q": "Pre-lunch POC BG: 208. She’s run 185–210 for a day on correction-only insulin. Her correction dose is due. What do you do?",
+"o": [
+[
+"A",
+"Give the correction dose. Done."
+],
+[
+"B",
+"Give the correction dose AND call the provider about her regimen"
+],
+[
+"C",
+"Hold insulin, recheck at dinner"
+],
+[
+"D",
+"Make her NPO until it comes down"
+]
+],
+"a": 1,
+"r": "Give the ordered correction AND call. Correction-only isn’t a plan — persistent ≥180 means intensify. (Small % = the pretest.)",
+"fn": "<b>Policy (CP3-402):</b> report BG &gt;250 ×2 in 24 h. <b>Best practice (ADA 2026):</b> ≥180 ×2 in 24 h → intensify therapy. Policy is the floor.",
+"sec": "Escalate",
+"m": "Revote: BG 208",
+"part": "escalate",
+"pt": "p1",
+"k": "post"
+},
+{
+"t": "list",
+"e": "📞",
+"h": "One call later: new orders",
+"rows": [
+[
+"Glargine 20 units",
+"every AM · starts Day 2"
+],
+[
+"Aspart 3 units",
+"with meals"
+],
+[
+"Aspart correction",
+"AC & HS · 2 units for 150–199"
+]
+],
+"z": "Basal + prandial + correction. The plan sliding scale alone never was.",
+"sec": "Escalate",
+"m": "New orders",
+"part": "escalate",
+"pt": "p2",
+"k": "e2"
+},
+{
+"t": "trivia",
+"e": "🌙",
+"conf": true,
+"clock": "start",
+"q": "0200. She’s awake, sweaty, and says she feels “off.” POC BG: 62. What do you do?",
+"o": [
+[
+"A",
+"Treat now — 4 glucose tabs (or 120 mL juice) — recheck in 15 min"
+],
+[
+"B",
+"Treat now, recheck at breakfast"
+],
+[
+"C",
+"Call the provider for orders, then treat"
+],
+[
+"D",
+"Recheck in an hour — it’s just the bedtime dose"
+]
+],
+"a": 0,
+"r": "Treat now, recheck in 15. NASP-19: insulin in the last 24 h + BG under 71 = the RN treats immediately, no call first. ⏱️ The clock is running — we’ll check back at 0215.",
+"fn": "Why 0200? Dinner aspart (she ate half) + a bedtime correction = a classic overnight low.",
+"sec": "0200",
+"m": "0200: BG 62",
+"part": "hypo",
+"pt": "p3",
+"k": "h1"
+},
+{
+"t": "title",
+"e": "⏱️",
+"h": "Clock’s running.",
+"s": "Back to the presentation — we’ll check on her at 0215.",
+"sec": "0200",
+"m": "Back to the presentation",
+"part": "hypo",
+"pt": "p3",
+"k": "h2"
+},
+{
+"t": "trivia",
+"e": "🍬",
+"q": "She’s alert and can swallow. Treatment?",
+"o": [
+[
+"A",
+"4 glucose tabs (or 120 mL juice)"
+],
+[
+"B",
+"D50 25 mL IV"
+],
+[
+"C",
+"Glucagon 1 mg IM"
+],
+[
+"D",
+"Order her a full tray"
+]
+],
+"a": 0,
+"r": "PO first when it’s safe: 4 glucose tabs, or 120 mL cranberry or apple juice if there are no tabs.",
+"sec": "Route",
+"part": "route",
+"pt": "p3",
+"k": "r1"
+},
+{
+"t": "trivia",
+"e": "💧",
+"q": "Different patient: NPO, IV access, POC BG 48. Treatment?",
+"o": [
+[
+"A",
+"D50 25 mL IV"
+],
+[
+"B",
+"D50 50 mL IV, slowly over 5 min"
+],
+[
+"C",
+"4 glucose tabs"
+],
+[
+"D",
+"Glucagon 1 mg IM"
+]
+],
+"a": 1,
+"r": "Under 51 → D50 50 mL slowly over 5 min (51–70 → 25 mL). NPO with no IV → glucagon 1 mg IM. Every route: recheck in 15.",
+"sec": "Route",
+"part": "route",
+"pt": "p3",
+"k": "r2"
+},
+{
+"t": "trivia",
+"e": "⏱️",
+"callback": true,
+"q": "It’s 0215. Recheck: 74. What now?",
+"o": [
+[
+"A",
+"Treat again — 4 more tabs"
+],
+[
+"B",
+"She’s ≥71: protein + carb snack within 2 h, then document"
+],
+[
+"C",
+"Nothing until breakfast"
+],
+[
+"D",
+"Call for D50"
+]
+],
+"a": 1,
+"r": "71 or above ends the treat-and-recheck loop. Then a protein + carb snack (crackers and cheese, bread and PB) within 2 hours, and document the treatment and the recheck. Still under 71? Treat and recheck again.",
+"fn": "This recheck is the step that gets missed. At the bedside, it’s a real 15 minutes.",
+"sec": "0215",
+"m": "0215 callback",
+"part": "callback",
+"pt": "p4",
+"k": "c1"
+},
+{
+"t": "trivia",
+"e": "🔪",
+"conf": true,
+"q": "Day 2, 0800. NPO for surgery at 1400. POC BG 153. Her orders are on the left. What do you do?",
+"o": [
+[
+"A",
+"Give all three as ordered"
+],
+[
+"B",
+"Hold everything — she’s NPO"
+],
+[
+"C",
+"Give the correction (2 units), hold the prandial, call about the glargine — clarify every order on that one call"
+],
+[
+"D",
+"Give glargine and prandial, skip the correction"
+]
+],
+"a": 2,
+"r": "Give the correction, hold the prandial (no meal coming), question the basal dose. One call, every insulin order clarified.",
+"fn": "NPO checklist: clarify basal · hold prandial · flag NPO early · watch for lows. ADA: basal ± correction when NPO.",
+"sec": "Pre-op",
+"m": "Day 2: NPO pre-op",
+"part": "preop",
+"pt": "p5",
+"k": "p1"
+},
+{
+"t": "trivia",
+"e": "🔁",
+"q": "You treated a low. Recheck in…",
+"o": [
+[
+"A",
+"5 minutes"
+],
+[
+"B",
+"15 minutes"
+],
+[
+"C",
+"30 minutes"
+],
+[
+"D",
+"At the next meal"
+]
+],
+"a": 1,
+"r": "15. Every time. Until it’s 71 or above.",
+"sec": "Wrap",
+"part": "wrap",
+"k": "w1"
+},
+{
+"t": "title",
+"e": "🙏",
+"h": "Treat · Recheck in 15 · Document",
+"s": "Thank you! Questions? Phones still work — or just yell.",
+"sec": "Wrap",
+"m": "Thank you",
+"part": "wrap",
+"k": "w2"
+}
+]
+}

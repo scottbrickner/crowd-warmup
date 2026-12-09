@@ -45,6 +45,10 @@ input{font:inherit;font-size:34px;font-weight:900;letter-spacing:.3em;text-align
 .teams{display:grid;gap:10px;margin-top:16px}
 button.t{display:flex;align-items:center;gap:14px;width:100%;border:3px solid var(--tc);background:rgba(255,255,255,.08);color:#fff;border-radius:18px;padding:16px;font:inherit;font-size:20px;font-weight:850;cursor:pointer;text-align:left}
 button.t span{font-size:34px}
+.conf{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.conf .ch{grid-column:1/-1;font-size:15px;font-weight:800;opacity:.85;text-align:center}
+button.cb{border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);color:#fff;border-radius:14px;padding:12px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+button.cb.sel{background:#fff;color:var(--ink);border-color:#fff}
 .rank{margin-top:14px;text-align:center;font-size:22px;font-weight:900}
 </style>
 </head>
@@ -58,8 +62,18 @@ button.t span{font-size:34px}
 <script>
 (function(){
   var SB='https://ixzjhchfgicxgaqhmkku.supabase.co/rest/v1/rpc/', KEY='sb_publishable_5MEQDil_WX4DGO0SHK099w_mSYoOMYA';
-  var TEAMS=[{e:'💙',n:'Team “Not Today”',c:'#5aa9ff'},{e:'⚡',n:'Zoll Patrol',c:'#ffcc4d'},{e:'🧠',n:'CVA Commandos',c:'#c58cff'},{e:'🏥',n:'Not-the-ER Team',c:'#4ade80'}];
-  var team=null;
+  var DEF_TEAMS=[{e:'💙',n:'Team “Not Today”',c:'#5aa9ff'},{e:'⚡',n:'Zoll Patrol',c:'#ffcc4d'},{e:'🧠',n:'CVA Commandos',c:'#c58cff'},{e:'🏥',n:'Not-the-ER Team',c:'#4ade80'}];
+  var TEAMS=DEF_TEAMS, team=null, decided=false;
+  /* The deck sends teams in its state: 0 = no teams, [..] = its own teams, null/absent = the original teams. */
+  function decideTeams(s){
+    if(!s||s.kind==='lobby')return false;
+    decided=true;
+    if(s.teams===0){TEAMS=[];return true}
+    TEAMS=Array.isArray(s.teams)&&s.teams.length?s.teams:DEF_TEAMS;
+    var tv=getv('cw_team_'+code);
+    if(tv==null||tv===''||!TEAMS[+tv]){pickTeam();return false}
+    team=+tv;showChip();return true;
+  }
   var app=document.getElementById('app'), code=null, S=null, lastT=null, timer=null, fails=0, renderedKey='';
   function rpc(fn,body){return fetch(SB+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
     if(!r.ok)return r.text().then(function(t){var m=t;try{m=JSON.parse(t).message||t}catch(e){}throw new Error(m)});
@@ -89,9 +103,7 @@ button.t span{font-size:34px}
 
   function start(){
     document.querySelector('.code').hidden=false;document.querySelector('.ctext').textContent=code;
-    var tv=getv('cw_team_'+code);
-    if(tv==null||tv===''){pickTeam();return}
-    team=+tv;showChip();poll();
+    poll();
   }
   function showChip(){var c=document.querySelector('.tchip'),T=TEAMS[team];c.hidden=false;c.style.setProperty('--tc',T.c);c.textContent=T.e+' '+T.n}
   function pickTeam(){
@@ -112,6 +124,7 @@ button.t span{font-size:34px}
     rpc('cw_get_state',{p_code:code}).then(function(s){
       fails=0;document.querySelector('.dot').className='dot';
       if(!s){askCode('That session has ended.');return}
+      if(!decided){if(!decideTeams(s)){if(decided)return;S=s;if(s._t!==lastT){lastT=s._t;render()}timer=setTimeout(poll,1500);return}}
       if(s._t!==lastT){lastT=s._t;S=s;render()}
       timer=setTimeout(poll,document.hidden?5000:1500);
     }).catch(function(){fails++;document.querySelector('.dot').className='dot off';timer=setTimeout(poll,Math.min(8000,1500*fails))});
@@ -130,7 +143,7 @@ button.t span{font-size:34px}
       app.appendChild(el('div','big','🏆'));
       app.appendChild(el('h1',null,'Scoreboard’s up!'));
       var rk=el('div','rank','');app.appendChild(rk);
-      if(team!=null)rpc('cw_scores',{p_code:code}).then(function(r){if(!r||!r.teams)return;var ts=r.teams.slice().sort(function(a,b){return b.points-a.points});
+      if(team!=null&&TEAMS[team])rpc('cw_scores',{p_code:code}).then(function(r){if(!r||!r.teams)return;var ts=r.teams.slice().sort(function(a,b){return b.points-a.points});
         var pos=ts.findIndex(function(x){return x.team===team});var me=ts[pos];rk.textContent=TEAMS[team].e+' '+TEAMS[team].n+': '+me.points+' pts · '+['1st 👑','2nd','3rd','4th'][pos]}).catch(function(){});
       return;
     }
@@ -147,6 +160,7 @@ button.t span{font-size:34px}
   }
 
   function renderVote(){
+    if(S.conf||S.hold)return renderConf();
     var mine=getv('cw_v_'+code+'_'+S.qkey);mine=mine==null?null:+mine;
     if(!S.big){var head=el('div');head.appendChild(el('span','qe',S.e||'🧠'));app.appendChild(head);}
     app.appendChild(el('div','q'+(S.big?' big':''),S.q));
@@ -174,6 +188,50 @@ button.t span{font-size:34px}
         app.appendChild(r);
       }else app.appendChild(el('div','result bad','📊 Results are up on the big screen!'));
     }else{note.textContent=mine!=null?'✅ Locked in. You can change it until the reveal.':'Tap your answer';app.appendChild(note)}
+  }
+
+  /* Scenario questions: answer + "how sure?" in one vote (choice = answer + n*c; c 0 sure, 1 guessing, 2 not rated). */
+  function renderConf(){
+    var n=S.nopt||S.opts.length, raw=getv('cw_v_'+code+'_'+S.qkey);raw=raw==null?null:+raw;
+    var idx=raw==null?null:raw%n, cf=raw==null?2:Math.floor(raw/n);
+    if(!S.big){var head=el('div');head.appendChild(el('span','qe',S.e||'🧠'));app.appendChild(head);}
+    app.appendChild(el('div','q',S.q));
+    if(!S.open&&!S.reveal){app.appendChild(el('p','sub','Get ready… answers coming up 👀'));return}
+    var box=el('div','opts'),cbox=el('div','conf'),note=el('div','note');
+    var opts=S.opts.slice(0,n);
+    function send(){
+      var choice=idx+n*cf;setv('cw_v_'+code+'_'+S.qkey,choice);note.textContent='Sending…';
+      rpc('cw_vote',{p_code:code,p_voter:voter,p_qkey:S.qkey,p_choice:choice}).then(function(){
+        note.textContent=cf===2?'✅ Got it — now: how sure are you?':(S.hold?'✅ Locked in. We’ll come back to this one.':'✅ Locked in. You can change it until the reveal.');if(navigator.vibrate)navigator.vibrate(15)})
+        .catch(function(e){note.textContent=/closed/.test(e.message)?'⏱️ Voting just closed!':'Couldn’t send — tap again.'})}
+    function paint(){
+      box.querySelectorAll('.o').forEach(function(x,j){x.classList.toggle('sel',j===idx)});
+      cbox.style.display=idx==null?'none':'';
+      cbox.querySelectorAll('button').forEach(function(x,j){x.classList.toggle('sel',j===cf)});
+    }
+    opts.forEach(function(o,j){
+      var b=el('button','o');b.type='button';
+      if(S.letters)b.appendChild(el('span','l','ABCDEFGHIJ'[j]));
+      b.appendChild(el('span',null,o));
+      if(S.reveal){b.disabled=true;if(S.answer!=null){if(j===S.answer)b.classList.add('right');else if(idx!==j)b.classList.add('dim')}}
+      b.onclick=function(){if(!S.open)return;idx=j;paint();send()};
+      box.appendChild(b);
+    });
+    app.appendChild(box);
+    cbox.appendChild(el('div','ch','How sure are you?'));
+    [['😎','Sure'],['🤔','Guessing']].forEach(function(c,j){
+      var b=el('button','cb');b.type='button';b.textContent=c[0]+' '+c[1];
+      if(S.reveal)b.disabled=true;
+      b.onclick=function(){if(!S.open||idx==null)return;cf=j;paint();send()};
+      cbox.appendChild(b)});
+    app.appendChild(cbox);paint();
+    if(S.reveal){
+      var r;
+      if(idx==null)r=el('div','result bad','👀 Answer’s on the big screen!');
+      else if(idx===S.answer)r=el('div','result good',cf===0?'🎉 Right — and you knew it.':'🎉 Right! Trust that gut next time.');
+      else r=el('div','result bad',cf===0?'⚠️ Confident, but not this time — this is the one to remember.':'😅 Not this time — check the big screen.');
+      app.appendChild(r);
+    }else{if(!note.textContent)note.textContent=S.hold?'Pick one — no answer reveal yet. We’ll come back to it.':(idx==null?'Tap your answer':'');app.appendChild(note)}
   }
 
   var m=/[?&]c=([A-Za-z0-9]{4})/.exec(location.search);
