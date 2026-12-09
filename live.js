@@ -8,6 +8,11 @@
   var $ = function (s) { return document.querySelector(s); };
   /* Teams are per deck: DECK.teams = [{e,n,c}] (max 4), or false for no teams. Omitted = the original emergency-response teams. */
   var DEF_TEAMS = [{ e: '💙', n: 'Team “Not Today”', c: '#5aa9ff' }, { e: '⚡', n: 'Zoll Patrol', c: '#ffcc4d' }, { e: '🧠', n: 'CVA Commandos', c: '#c58cff' }, { e: '🏥', n: 'Not-the-ER Team', c: '#4ade80' }];
+  /* URL overrides so a shared warm-up deck can ride along in another deck's room:
+     movies-in-theaters.html?room=glycemic&teams=off */
+  var QS = {}; (location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) QS[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ''); });
+  if (QS.room && /^[a-z0-9_-]{1,32}$/i.test(QS.room)) D.room = QS.room;
+  if (QS.teams === 'off') D.teams = false;
   var NOTEAMS = D.teams === false;
   var TEAMS = NOTEAMS ? [] : (Array.isArray(D.teams) && D.teams.length ? D.teams.slice(0, 4) : DEF_TEAMS);
   /* Host room memory is per room group: DECK.room. Omitted = 'cw_host' (shared by the original four decks, so one room carries across them). */
@@ -144,7 +149,7 @@
     rpc('cw_scores', { p_code: room.code }).then(function (r) { scoreBusy = false; scores = r; renderBoards(); }).catch(function () { scoreBusy = false; });
   }
   function renderBoards() {
-    if (NOTEAMS) return;
+    if (NOTEAMS) { document.querySelectorAll('.bars').forEach(function (box) { box.innerHTML = '<div class="bnote">No teams today — on to the next one ▶</div>'; }); return; }
     document.querySelectorAll('.bars').forEach(function (box) {
       if (!room) { box.innerHTML = '<div class="bnote">Press <b>P</b> to open a room — phones pick a team when they join.</div>'; return; }
       if (!scores || !scores.teams) { if (!box.children.length) box.innerHTML = '<div class="bnote">Loading standings…</div>'; return; }
