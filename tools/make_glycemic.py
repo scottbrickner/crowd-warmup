@@ -7,9 +7,9 @@ def rep(a, b, n=1):
     global s
     assert s.count(a) == n, (a[:80], s.count(a)); s = s.replace(a, b)
 
-rep('<title>Crowd Warm-Up</title>', '<title>Glycemic Management · NO2</title>')
+rep('<title>Crowd Warm-Up</title>', '<title>Glycemic Management · NO1</title>')
 rep('<div class="kick">🩺 Emergency Response</div>', '<div class="kick">%s</div>' % deck['kick'])
-rep('<span class="pill">Keck · PCO</span>', '<span class="pill clock" style="display:none"></span><span class="pill">Keck · NO2</span>')
+rep('<span class="pill">Keck · PCO</span>', '<span class="pill clock" style="display:none"></span><span class="pill">Keck · NO1</span>')
 rep('Content: Keck Emergency Response (PCO) — activation per Keck policy; AHA BLS.',
     'Content: ADA Standards of Care 2026 §16 · Keck NASP-19, CP3-402 · fictional patient')
 rep('<div class="card"></div>', '<div class="prail"></div><div class="card"></div>')
