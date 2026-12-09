@@ -111,4 +111,5 @@ helpers = r'''
   $('.clock').onclick=function(){ckStart(true);tick()};
 '''
 rep("  window.DECKAPI={get:", helpers + "  window.DECKAPI={get:")
+rep('<script src="live.js"></script>', '<script src="live.js?v=2"></script>')
 open(out, 'w').write(s)
