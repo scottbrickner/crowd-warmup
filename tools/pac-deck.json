@@ -535,8 +535,8 @@
      "Syringe in a straight line"
     ],
     [
-     "Supine, HOB 0–45°, same position every time · leveled",
-     ""
+     "Supine, same position every time · leveled · <b>best practice: flat or HOB ≤20°</b>",
+     "Policy allows 0–45°"
     ],
     [
      "Inject at end-expiration, under 4 s, smooth",
@@ -555,7 +555,7 @@
      "I&amp;O"
     ]
    ],
-   "fn": "SCU 10-404 Thermodilution Method · notify the provider if 3 of 5 can’t meet curve and ±10% criteria"
+   "fn": "<b>Policy:</b> SCU 10-404 Thermodilution Method (backrest 0–45°, ideally flat) · notify the provider if 3 of 5 can’t meet curve and ±10% criteria · <b>Best practice (AACN):</b> thermodilution HOB ≤20°; CCO up to 45°"
   },
   {
    "k": "curves",
@@ -632,7 +632,7 @@
    "h": "Run it: C.O. and Hemo Calc",
    "rows": [
     [
-     "Check position, leveling and the comp constant for your catheter",
+     "Flat or HOB ≤20° · leveled · comp constant for your catheter",
      "Appendix A"
     ],
     [
@@ -652,7 +652,7 @@
      "Document + drips"
     ]
    ],
-   "fn": "SCU 10-404 · *example comp constant: use Appendix A · 1-min wait shortened for the demo"
+   "fn": "SCU 10-404 (policy 0–45°; AACN best practice ≤20°) · *example comp constant: use Appendix A · 1-min wait shortened for the demo"
   },
   {
    "k": "result",
