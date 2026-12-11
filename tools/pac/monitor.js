@@ -166,28 +166,42 @@ window.PACMON = (function () {
     return { destroy: function () {} };
   }
 
-  /* PAC port map (SVG). Rows reveal → matching hub highlights. */
+  /* PAC port map (SVG) with a catheter-type toggle. Rows reveal → matching hub highlights.
+     Port positions per Edwards IFU: proximal injectate 30 cm, RA (VIP) infusion 31 cm, RV infusion 19 cm. */
   function ports(host) {
-    var hubs = [
-      ['distal', '#F2C200', 'Distal · PA', 'yellow'],
-      ['prox', '#2F7FD8', 'Proximal · RA / injectate', 'blue'],
-      ['bal', '#C21E1E', 'Balloon · ≤1.5 mL air', 'red'],
-      ['therm', '#7A7A7A', 'Thermistor', 'gray'],
-      ['inf', '#B8B8B8', 'Extra infusion lumen', 'white']
-    ];
-    var svg = '<svg viewBox="0 0 520 330" class="psvg"><g class="hub" data-port="intro"><rect x="10" y="148" width="150" height="34" rx="6" fill="#efefef" stroke="#555"/><text x="22" y="170" font-size="12" fill="#222" font-weight="700">INTRODUCER · TO PT</text></g>';
-    hubs.forEach(function (h, i) {
-      var y = 34 + i * 64;
-      svg += '<g class="hub" data-port="' + h[0] + '"><path d="M160 165 C 230 165, 230 ' + y + ', 300 ' + y + '" stroke="' + h[1] + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-        '<rect x="300" y="' + (y - 15) + '" width="40" height="30" rx="5" fill="' + h[1] + '" stroke="#555"/>' +
-        '<text x="352" y="' + (y + 5) + '" font-size="16" font-weight="700" fill="#222">' + h[2] + '</text></g>';
-    });
-    svg += '</svg>';
-    host.innerHTML = '<div class="mcard light"><div class="meyb"><span class="mt">PA catheter · 5 lumens</span><span class="mstate">Edwards</span></div>' + svg + '</div>';
-    return {
-      focus: function (id) { host.querySelectorAll('.hub').forEach(function (h) { var on = !id || h.getAttribute('data-port') === id; h.style.opacity = on ? 1 : .22; }); },
-      destroy: function () {}
+    var TYPES = {
+      td: { n: 'Standard TD + VIP', hubs: ['distal', 'prox', 'inf', 'bal', 'therm'] },
+      vipp: { n: 'VIP+ (RV port)', hubs: ['distal', 'prox', 'inf', 'rv', 'bal', 'therm'] },
+      ccombo: { n: 'CCOmbo (5W · 4S)', hubs: ['distal', 'prox', 'inf', 'bal', 'therm', 'fil', 'opt'] }
     };
+    var H = {
+      distal: ['#F2C200', 'Distal · PA (tip)'], prox: ['#2F7FD8', 'Proximal injectate · RA @ 30 cm'], inf: ['#E9E9E9', 'VIP infusion · RA @ 31 cm'],
+      rv: ['#7A5BB5', 'RV infusion · RV @ 19 cm'], bal: ['#C21E1E', 'Balloon · ≤1.5 mL air'], therm: ['#7A7A7A', 'Thermistor → CO cable'],
+      fil: ['#3E7C8C', 'Thermal filament → CCO cable'], opt: ['#E07B1F', 'Optical module → SvO₂']
+    };
+    var type = 'td', focusId = null;
+    host.innerHTML = '<div class="mcard light"><div class="meyb"><span class="mt">PA catheter · lumens &amp; connectors</span><span class="mstate">Edwards</span></div>' +
+      '<div class="ptog"></div><div class="psvgw"></div></div>';
+    var tog = host.querySelector('.ptog'), wrap = host.querySelector('.psvgw');
+    Object.keys(TYPES).forEach(function (k) { var b = document.createElement('button'); b.textContent = TYPES[k].n; b.setAttribute('data-t', k);
+      b.onclick = function (e) { e.stopPropagation(); type = k; focusId = null; draw(); b.blur(); }; tog.appendChild(b); });
+    function draw() {
+      var hs = TYPES[type].hubs, step = 46, top = 26, Hh = top * 2 + step * (hs.length - 1), cy = Hh / 2;
+      var svg = '<svg viewBox="0 0 540 ' + Hh + '" class="psvg"><g class="hub" data-port="intro"><rect x="6" y="' + (cy - 17) + '" width="154" height="34" rx="6" fill="#efefef" stroke="#555"/><text x="16" y="' + (cy + 5) + '" font-size="12" fill="#222" font-weight="700">INTRODUCER · TO PT</text></g>';
+      hs.forEach(function (id, i) {
+        var y = top + i * step, h = H[id], isNew = (type === 'vipp' && id === 'rv') || (type === 'ccombo' && (id === 'fil' || id === 'opt'));
+        svg += '<g class="hub" data-port="' + id + '"><path d="M160 ' + cy + ' C 225 ' + cy + ', 225 ' + y + ', 292 ' + y + '" stroke="' + h[0] + '" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+          '<rect x="292" y="' + (y - 13) + '" width="34" height="26" rx="5" fill="' + h[0] + '" stroke="#555"/>' +
+          '<text x="336" y="' + (y + 5) + '" font-size="14" font-weight="700" fill="#222">' + h[1] + '</text>' +
+          (isNew ? '<text x="300" y="' + (y + 4) + '" font-size="10" font-weight="900" fill="#fff">NEW</text>' : '') + '</g>';
+      });
+      wrap.innerHTML = svg + '</svg>';
+      tog.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === type); });
+      apply();
+    }
+    function apply() { host.querySelectorAll('.hub').forEach(function (h) { var on = !focusId || h.getAttribute('data-port') === focusId; h.style.opacity = on ? 1 : .22; }); }
+    draw();
+    return { focus: function (id) { focusId = id || null; apply(); }, destroy: function () {} };
   }
 
   /* Philips-style Right Heart C.O. procedure + Hemo Calc (presenter-driven; scripted trials).

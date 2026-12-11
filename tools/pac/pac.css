@@ -178,3 +178,10 @@ html,body{background:#fff}
 .hcgrid small,.hcout small{font-size:10px;color:#9fb0a0;font-weight:700;letter-spacing:.05em}
 .hcgrid b{font-size:16px;color:#E8E8E8}.hcgrid i,.hcout i{font-style:normal;font-size:10px;color:#6f7a70}
 .hcout b{font-size:17px;color:#3BE03B}.hcout .ab b{color:#FF8080}
+
+/* catheter-type toggle */
+.ptog{display:flex;gap:6px;margin:0 0 6px}
+.ptog button{flex:1;font:700 12px 'Source Sans 3','Segoe UI',sans-serif;padding:6px 4px;border:1px solid var(--rule);background:#fff;color:var(--body);border-radius:2px;cursor:pointer}
+.ptog button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.psvgw{flex:1;min-height:0;display:flex;align-items:center}
+.psvgw .psvg{width:100%;max-height:100%}

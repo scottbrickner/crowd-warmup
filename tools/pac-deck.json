@@ -121,7 +121,7 @@
    "sec": "Placement",
    "pt": "p1",
    "panel": "ports",
-   "h": "Five lumens, five jobs",
+   "h": "Know your catheter's lumens",
    "rows": [
     [
      "<b>Yellow · distal (PA)</b>",
@@ -144,7 +144,7 @@
      "therm"
     ],
     [
-     "<b>Extra infusion lumen (non-monitoring)</b>",
+     "<b>VIP infusion lumen (RA, 31 cm)</b>",
      "Titrated drips: pressors, sedation",
      "inf"
     ],
@@ -154,7 +154,7 @@
      "intro"
     ]
    ],
-   "fn": "SCU 10-408 #5, #6, #7, #9 · keeping titrated drips off the introducer is best practice; policy allows either"
+   "fn": "Toggle the catheter: VIP+ adds an RV infusion port at 19 cm; CCOmbo (5W, 4S) adds the thermal filament and optical SvO₂ connectors · SCU 10-408 #5–7, #9 · Edwards IFU"
   },
   {
    "k": "lumen",
