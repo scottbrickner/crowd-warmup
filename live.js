@@ -194,7 +194,10 @@
   }
 
   function board() { if (NOTEAMS) return; var b = $('.board'); if (b.classList.toggle('on')) fetchScores(); }
-  window.CWLIVE = { board: board, sync: sync, toggle: function () { $('.join').classList.contains('on') ? showJoin(false) : start(false); } };
+  window.CWLIVE = { board: board, sync: sync, toggle: function () { $('.join').classList.contains('on') ? showJoin(false) : start(false); },
+    /* Read-only helpers, added for the PAC deck's room-level tally. Older decks never call them. */
+    hasRoom: function () { return !!room; },
+    counts: function (qkey) { return room ? rpc('cw_counts', { p_code: room.code, p_qkey: qkey }) : Promise.reject(new Error('no room')); } };
   $('.pbtn').onclick = window.CWLIVE.toggle;
   $('.livepill').onclick = window.CWLIVE.toggle;
   $('.jclose').onclick = function () { showJoin(false); };

@@ -1,0 +1,668 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PA Catheter Primer · Keck Critical Care</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Montserrat:wght@700;800&family=Oswald:wght@700&display=swap" rel="stylesheet"><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#5c1420}
+*{box-sizing:border-box}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#2a0a12,#5c1420 55%,#8b2525);overflow:hidden;user-select:none}
+.glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,204,77,.26),transparent 70%);top:-240px;right:-170px;pointer-events:none}
+.top{position:absolute;left:56px;right:56px;top:32px;height:40px;display:flex;justify-content:space-between;align-items:center}
+.kick{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#ffcc4d;font-weight:800}
+.pills{display:flex;gap:8px}
+.pill{font-size:15px;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;font-weight:700}
+.pill.sec{background:#ffcc4d;color:#2a0a12}
+.card{position:absolute;left:56px;right:56px;top:92px;bottom:104px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:30px 40px;display:flex;flex-direction:column}
+.card.anim{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+[data-st]{transition:opacity .35s ease,transform .35s ease}
+.off{opacity:0 !important;transform:translateY(12px);pointer-events:none}
+.hl{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#ffcc4d}
+.zing{margin-top:auto;font-size:22px;font-style:italic;opacity:.92;line-height:1.35}
+/* title */
+.tt{margin:auto;text-align:center}
+.tem{font-size:110px;line-height:1}
+.th{font-size:68px;font-weight:900;margin-top:14px;letter-spacing:-.01em}
+.ts{font-size:26px;opacity:.85;margin-top:10px}
+/* prompt */
+.pr{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pe{font-size:92px;line-height:1;margin:26px 0 18px}
+.pq{font-size:50px;font-weight:850;line-height:1.2;max-width:1040px}
+.pr .zing{text-align:center}
+/* poll + trivia */
+.qrow{display:flex;gap:22px;align-items:center}
+.qe{font-size:66px;line-height:1}
+.q{font-size:40px;font-weight:850;line-height:1.18;margin-top:4px}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;margin:22px 0 18px}
+.tiles.two{grid-template-columns:repeat(2,1fr)}
+.tile{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-left:5px solid #ffcc4d;border-radius:14px;padding:12px 18px;font-size:22px;font-weight:650;line-height:1.25;display:flex;gap:14px;align-items:center;transition:all .35s ease}
+.tile .e{font-size:30px;flex-shrink:0}
+.tile{position:relative;overflow:hidden}
+.tile>span{position:relative;z-index:1}
+.tile .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.22);transition:width .9s cubic-bezier(.2,.8,.2,1);z-index:0}
+.tile.right .fill{background:rgba(0,0,0,.16)}
+.tile .pct{margin-left:auto;font-size:26px;font-weight:900;text-align:right;line-height:1.05}
+.tile .pct small{display:block;font-size:13px;font-weight:700;opacity:.75}
+.tile.wrong .pct{opacity:1}
+.livepill{background:#ffcc4d !important;color:#2a0a12}
+.votes{background:rgba(255,255,255,.22) !important}
+.livestat{position:absolute;left:56px;bottom:10px;font-size:12px;opacity:.7}
+.join{position:absolute;inset:0;background:rgba(8,4,12,.96);z-index:10;display:none;align-items:center;justify-content:center;gap:56px;padding:40px 70px}
+.join.on{display:flex;animation:pop .25s ease}
+.jqr{width:400px;height:400px;background:#fff;border-radius:22px;padding:14px;flex-shrink:0}
+.jqr svg{width:100%;height:100%}
+.jt{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffcc4d}
+.jh{font-size:52px;font-weight:900;margin:8px 0 18px;line-height:1.1}
+.jl{font-size:22px;opacity:.85}
+.jurl{font-size:26px;font-weight:700;margin:4px 0 18px}
+.jcode{font-size:96px;font-weight:900;letter-spacing:.16em;color:#ffcc4d;line-height:1}
+.jbtns{display:flex;gap:10px;margin-top:28px}
+.qbig{font-size:76px !important;letter-spacing:.06em;line-height:1.1 !important}
+.sb{flex:1;display:flex;flex-direction:column}
+.ssub{font-size:19px;opacity:.8;margin:6px 0 18px}
+.bars{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.brow{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.08);border-radius:16px;padding:12px 18px;position:relative;overflow:hidden;transition:all .5s}
+.brow .bf{position:absolute;left:0;top:0;bottom:0;background:var(--tc);opacity:.28;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.brow>*:not(.bf){position:relative}
+.brow .be{font-size:40px}
+.brow .bn{font-size:28px;font-weight:850;flex:1}
+.brow .bn small{display:block;font-size:15px;font-weight:600;opacity:.75}
+.brow .bp{font-size:40px;font-weight:900}
+.brow.lead{outline:3px solid #ffcc4d}
+.bnote{font-size:18px;opacity:.75;text-align:center}
+.board{position:absolute;inset:0;background:rgba(8,4,12,.96);z-index:10;display:none;padding:40px 70px}
+.board.on{display:block;animation:pop .25s ease}
+.bwrap{height:100%;display:flex;flex-direction:column}
+.bwrap .lh{font-size:40px}
+.tiles.two .tile .e{font-size:24px;font-weight:900;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+.tile.right .e{background:rgba(0,0,0,.15)}
+.tile.right{background:#ffcc4d;color:#2a0a12;border-color:#ffcc4d;transform:scale(1.03);font-weight:850}
+.tile.wrong{opacity:.3}
+.ans{margin-top:auto;font-size:23px;font-weight:700;line-height:1.35;background:rgba(0,0,0,.22);border-left:5px solid #ffcc4d;border-radius:12px;padding:12px 18px}
+/* list */
+.lh{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:900}
+.lh .e{font-size:44px}
+.rows{display:flex;flex-direction:column;gap:9px;margin:18px 0 14px}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:11px 20px;font-size:23px}
+.row .r{opacity:.88;white-space:nowrap;font-size:20px}
+.rows.big .row{padding:18px 24px;font-size:27px}
+.rows.big .row .r{font-size:23px}
+.row.top1{background:rgba(255,204,77,.18);border-left:6px solid #ffcc4d}
+.row.bad{background:rgba(0,0,0,.25)}
+/* nav */
+.nav{position:absolute;left:56px;right:56px;bottom:34px;height:50px;display:flex;justify-content:space-between;align-items:center}
+.grp{display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit;background:rgba(255,255,255,.14);color:#fff}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.go{background:#ffcc4d;color:#2a0a12;min-width:150px}
+.hint{font-size:12px;opacity:.5}
+.foot{position:absolute;right:56px;bottom:10px;font-size:11px;opacity:.45}
+/* menu */
+.menu{position:absolute;inset:0;background:rgba(8,4,12,.95);padding:32px 56px;display:none;z-index:9}
+.menu.on{display:block;animation:pop .25s ease}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mh b{font-size:28px}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.mi{text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;font-family:inherit;min-height:96px;display:flex;flex-direction:column;gap:6px}
+.mi:hover{background:rgba(255,255,255,.15)}
+.mi .n{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffcc4d}
+.mi .l{font-size:15px;font-weight:700;line-height:1.25}
+.mi.seen{opacity:.5}
+.mi.seen .n:after{content:' ✓'}
+.mi.cur{outline:3px solid #ffcc4d;opacity:1}
+
+/* ===== PAC primer · Swiss Grid, BRAND MODE: KECK (overrides the shared shell look) ===== */
+:root{--pri:#990000;--ink:#000;--body:#333;--dim:#757575;--faint:#A6A6A6;--hair:#E7E7E7;--rule:#CCCCCC;--good:#00695C;--goodf:#DFF1F1;--caut:#9A7B00;--cautf:#FFF4CC;--dang:#990000;--dangf:#F7E4E4}
+html,body{background:#fff}
+.stage{background:#fff;color:var(--body);font-family:'Source Sans 3','Source Sans Pro','Segoe UI',system-ui,sans-serif}
+.glow{display:none}
+/* rail + rule + top bar */
+.rail{position:absolute;left:0;top:0;bottom:0;width:192px}
+.rail .eb{position:absolute;left:28px;right:16px;top:30px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);line-height:1.25}
+.rail .ix{position:absolute;left:24px;bottom:58px;font-family:'Oswald','Archivo Black','Roboto Condensed','Arial Black',sans-serif;font-weight:700;font-size:112px;line-height:1;color:var(--ink);letter-spacing:-.02em}
+.rail .tk{position:absolute;left:28px;bottom:44px;width:40px;height:4px;background:var(--pri)}
+.rdiv{position:absolute;left:192px;top:18px;bottom:18px;width:1px;background:var(--rule)}
+.topbar{position:absolute;left:222px;right:40px;top:0;height:6px;background:var(--pri)}
+.top{left:222px;right:40px;top:20px;height:34px}
+.kick{font-size:13px;letter-spacing:.1em;color:var(--dim);font-weight:700}
+.pill{font-size:12px;background:#fff;color:var(--body);border:1px solid var(--rule);padding:5px 10px;border-radius:999px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.pill.tpill{background:var(--pri);border-color:var(--pri);color:#fff}
+.pill.tpill.alt{background:var(--dim);border-color:var(--dim)}
+.livepill{background:#fff !important;color:var(--pri);border-color:var(--pri) !important}
+.votes{background:#fff !important}
+/* patient strip */
+.pstrip{position:absolute;left:222px;right:40px;top:60px;height:50px;display:none;align-items:stretch;gap:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.haspt .pstrip{display:flex}
+.pstrip .sid{display:flex;flex-direction:column;justify-content:center;padding:0 16px 0 0;min-width:190px;border-right:1px solid var(--hair)}
+.pstrip .sid b{font-size:16px;color:var(--ink);font-weight:900}
+.pstrip .sid span{font-size:11px;color:var(--dim)}
+.pstrip .sc{display:flex;flex-direction:column;justify-content:center;padding:0 12px;border-right:1px solid var(--hair);min-width:64px}
+.pstrip .sc small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.pstrip .sc b{font-size:16px;font-weight:900;color:var(--ink);white-space:nowrap}
+.pstrip .sc.wide{flex:1;min-width:0}
+.pstrip .sc.wide b{font-size:13px;font-weight:700;white-space:normal;line-height:1.15}
+.pstrip .sc.tm b{color:var(--pri)}
+.pstrip .sc.st{border-right:0}
+.pstrip .sc.st b{font-size:13px;color:var(--pri)}
+/* card */
+.card{left:222px;right:40px;top:68px;bottom:88px;background:none;border:0;border-radius:0;padding:0}
+.haspt .card{top:124px}
+.hl{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--pri)}
+.hl .ch{color:var(--dim);opacity:1}
+.ml{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pri);margin-bottom:2px}
+.zing{font-style:normal;font-size:19px;color:var(--body);background:#F7F7F7;border-left:5px solid var(--pri);padding:10px 16px;line-height:1.35;margin-top:auto}
+/* title */
+.tt{margin:auto 0;text-align:left;max-width:960px}
+.th{font-family:'Montserrat','Segoe UI',sans-serif;font-weight:800;font-size:50px;line-height:1.12;color:var(--ink);letter-spacing:-.01em;margin-top:10px}
+.ts{font-size:21px;color:var(--dim);margin-top:16px;line-height:1.4;opacity:1}
+/* prompt */
+.pr{align-items:flex-start;text-align:left;justify-content:center}
+.pq{font-family:'Montserrat','Segoe UI',sans-serif;font-weight:700;font-size:31px;line-height:1.3;color:var(--ink);max-width:960px;margin:12px 0 24px}
+.pr .zing{text-align:left;margin-top:0;align-self:stretch}
+/* vote slides */
+.qrow{gap:0}
+.q{font-family:'Montserrat','Segoe UI',sans-serif;font-weight:700;font-size:28px;line-height:1.22;color:var(--ink);margin-top:4px}
+.tiles{gap:10px;margin:16px 0 12px}
+.card>.tiles{flex:0 0 auto;grid-auto-rows:minmax(72px,auto)}
+.card>.tiles+.cwrong,.card>.tiles+.ans{margin-top:auto}
+.tile{background:#fff;border:1px solid var(--hair);border-left:4px solid var(--pri);border-radius:2px;color:var(--body);font-size:19px;font-weight:600;padding:10px 14px}
+.tiles.two .tile .e,.tile .e{font-size:15px;font-weight:900;width:30px;height:30px;border-radius:2px;background:#fff;border:1px solid var(--rule);color:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tile .fill{background:rgba(153,0,0,.08)}
+.tile.right{background:var(--goodf);color:#00332c;border-color:var(--good);border-left-color:var(--good);transform:none;font-weight:700}
+.tile.right .e{background:var(--good);color:#fff;border-color:var(--good)}
+.tile.right .fill{background:rgba(0,105,92,.14)}
+.tile.wrong{opacity:.38}
+.tile .pct{font-size:22px;color:var(--ink)}
+.tile .pct small{color:var(--dim);opacity:1}
+.ans{font-size:18px;font-weight:400;color:var(--body);background:#F7F7F7;border-left:5px solid var(--pri);border-radius:0;padding:9px 14px;line-height:1.38;margin-top:auto}
+.ans b{color:var(--ink)}
+.cwrong{font-size:16px;color:#5a4800;background:var(--cautf);border-left:5px solid var(--caut);border-radius:0;padding:6px 12px;margin-top:6px}
+.fn{font-size:13px;color:var(--dim);opacity:1;margin-top:6px;line-height:1.35}
+/* lists */
+.lh{display:block;font-family:'Montserrat','Segoe UI',sans-serif;font-weight:800;font-size:28px;color:var(--ink);line-height:1.2}
+.rows{gap:0;margin:12px 0 10px}
+.row{background:none;border-radius:0;border-top:1px solid var(--hair);padding:9px 0 9px 20px;font-size:19px;color:var(--body);position:relative;line-height:1.3}
+.row:before{content:'';position:absolute;left:2px;top:16px;width:8px;height:8px;background:var(--pri)}
+.row:last-child{border-bottom:1px solid var(--hair)}
+.row .r{color:var(--dim);font-size:14px;white-space:normal;text-align:right;max-width:44%}
+.row b{color:var(--ink)}
+/* split: viz panel + side */
+.split{flex:1;display:flex;gap:26px;min-height:0}
+.viz{flex:0 0 540px;display:flex;flex-direction:column;min-height:0}
+.split.wide .viz{flex-basis:470px}
+.side{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.side .q{font-size:23px}
+.side .lh{font-size:24px}
+.side .tiles.one{grid-template-columns:1fr;flex:1 1 0;min-height:0;grid-auto-rows:minmax(0,1fr);gap:7px;margin:12px 0 8px}
+.side .tile{font-size:16px;padding:6px 12px;min-height:0}
+.side .ans{font-size:15.5px;padding:8px 12px}
+.side .row{font-size:16px;padding:7px 0 7px 18px}
+.side .row:before{top:13px}
+.side .row .r{font-size:12.5px}
+.steps .row .r{white-space:nowrap;max-width:none}
+.side .zing{font-size:16px}
+/* monitor card (Pattern G) */
+.mcard{border:1px solid var(--hair);border-top:4px solid var(--pri);background:#fff;padding:8px;display:flex;flex-direction:column;flex:1;min-height:0}
+.meyb{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:0 2px 6px}
+.meyb .mstate{color:var(--pri)}
+.scr{flex:1;display:flex;background:#000;position:relative;min-height:0}
+.scr canvas{flex:1;min-width:0;height:100%;display:block}
+.mnum{flex:0 0 132px;border-left:1px solid #222;padding:8px 10px;display:flex;flex-direction:column;gap:10px;font-family:'Source Sans 3','Segoe UI',sans-serif}
+.mnum small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em}
+.nhr{color:#3BE03B}.nhr b{font-size:40px;font-weight:900;line-height:1}
+.npap b{display:block;font-size:30px;font-weight:900;line-height:1.05}
+.npap .nm{font-size:20px;font-weight:700}
+.nnote{margin-top:auto;font-size:10px;color:#6f7a70}
+.malarm{position:absolute;left:0;top:0;background:#C21E1E;color:#fff;font-size:12px;font-weight:900;letter-spacing:.04em;padding:3px 8px;z-index:2;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{opacity:.55}}
+.cgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:0}
+.cbox{position:relative;background:#000;min-height:0}
+.cbox canvas{width:100%;height:100%;display:block}
+.cbox .cl{position:absolute;left:8px;top:6px;color:#fff;font-weight:900;font-size:18px;z-index:1}
+.mcard.light .psvg{width:100%;height:auto;flex:1}
+.psvg .hub{transition:opacity .3s}
+/* level / balloon controls */
+.ctl{margin:10px 0 4px}
+.ctl .lv{font-size:16px;padding:8px 12px;border-left:5px solid var(--rule);background:#F7F7F7;line-height:1.3}
+.ctl .lv.ok{border-color:var(--good);background:var(--goodf)}
+.ctl .lv.warn{border-color:var(--caut);background:var(--cautf)}
+.ctl .lv.bad{border-color:var(--dang);background:var(--dangf)}
+.cbtns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.cbtns .btn{font-size:14px;padding:8px 12px}
+.syr{position:relative;height:16px;border:1px solid var(--rule);margin-top:8px;display:flex;justify-content:space-between;font-size:10px;color:var(--dim);align-items:center;padding:0 4px}
+.syr i{position:absolute;left:0;top:0;bottom:0;background:rgba(194,30,30,.25)}
+.syr span{position:relative}
+/* tally */
+.tally{flex:1;display:flex;flex-direction:column}
+.tsplit{flex:1;display:flex;gap:36px;margin-top:16px;min-height:0}
+.tsplit>div:first-child{flex:0 0 300px}
+.tbig:empty{display:none}
+.tbig{font-family:'Oswald','Archivo Black','Arial Black',sans-serif;font-size:120px;font-weight:700;color:var(--ink);line-height:1}
+.tsw{font-size:16px;color:var(--body);margin-top:14px;line-height:1.4}
+.tbars{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;overflow:hidden}
+.trow{display:flex;align-items:center;gap:12px;border-top:1px solid var(--hair);padding:5px 0;font-size:14px}
+.trow .tl{flex:1;color:var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .tb{flex:0 0 200px;height:10px;background:var(--hair);position:relative}
+.trow .tb i{position:absolute;left:0;top:0;bottom:0;background:var(--good)}
+.trow .tp{flex:0 0 44px;text-align:right;font-weight:900;color:var(--ink)}
+.bnote{font-size:16px;color:var(--dim);opacity:1;text-align:left}
+/* nav + footer */
+.nav{left:222px;right:40px;bottom:30px;height:40px}
+.btn{background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:2px;font-size:15px;padding:9px 16px}
+.btn:hover{background:#F7F7F7}
+.btn.go{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.go:hover{background:#7a0000}
+.hint{color:var(--dim);opacity:1;font-size:11px}
+.foot{left:222px;right:40px;bottom:8px;text-align:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);opacity:1}
+.livestat{left:222px;color:var(--dim)}
+/* overlays */
+.join,.board,.menu{background:rgba(255,255,255,.98);color:var(--body)}
+.jt,.mi .n{color:var(--pri)}
+.jh{color:var(--ink);font-family:'Montserrat','Segoe UI',sans-serif}
+.jcode{color:var(--pri)}
+.jqr{border:1px solid var(--hair);border-radius:2px}
+.mh b{color:var(--ink)}
+.mi{background:#fff;border:1px solid var(--hair);border-radius:2px;color:var(--body)}
+.mi:hover{background:#F7F7F7}
+.mi.cur{outline:3px solid var(--pri)}
+</style></head><body>
+<div class="stage"><div class="glow"></div>
+<div class="top"><div class="kick">PA catheter primer · ICU + stepdown</div><div class="pills"><span class="pill sec"></span><span class="pill tpill">CORE</span><span class="pill votes" style="display:none"></span><span class="pill livepill" style="display:none;cursor:pointer"></span><span class="pill count"></span></div></div>
+<div class="rail"><div class="eb"></div><div class="ix"></div><div class="tk"></div></div><div class="rdiv"></div><div class="topbar"></div><div class="pstrip"></div><div class="card"></div>
+<div class="nav">
+  <div class="grp"><button class="btn back">◀ Back</button><button class="btn mbtn">☰ Questions</button><button class="btn pbtn">📱 Phones</button><button class="btn bbtn" title="Scoreboard (S)">🏆</button></div>
+  <div class="hint">Space/→ reveal · ← back · M menu · A all · P phones</div>
+  <div class="grp"><button class="btn all">Show all</button><button class="btn go next">Reveal ▶</button></div>
+</div>
+<div class="foot">Keck Medicine of USC · Critical Care Education · PA catheter primer · Keck SCU 10-404, 10-404A, 10-408 · mock patient · simulated waveforms · not a skill validation</div>
+<div class="livestat"></div>
+<div class="board"><div class="bwrap"><div class="lh"><span class="e">🏆</span><span>Team Standings</span></div><div class="ssub">Points = each team’s % correct on every revealed question</div><div class="bars"></div><div class="jbtns"><button class="btn go bclose">Back ▶</button></div></div></div>
+<div class="join"><div class="jqr"></div><div><div class="jt">📱 Join on your phone</div><div class="jh">Scan the code,<br>or go to:</div><div class="jurl"></div><div class="jl">and enter</div><div class="jcode"></div>
+<div class="jbtns"><button class="btn go jclose">Let’s go ▶</button><button class="btn jnew">New room</button></div></div></div>
+<div class="menu"><div class="mh"><b>Pick a question to reveal</b><button class="btn mclose">✕ Close</button></div><div class="mgrid"></div></div>
+</div>
+<script>/* PAC primer: bedside-monitor panels (IntelliVue-style black screen inside a Swiss Grid card).
+   Waveform shapes adapted from Scott's PACU PA catheter page (pacu-education/pa-catheter).
+   Simulated, for education only. Mock patient data. */
+window.PACMON = (function () {
+  var g = function (x, m, s) { return Math.exp(-((x - m) * (x - m)) / (2 * s * s)); };
+  var gw = function (x, m, s) { return g(x, m, s) + g(x + 1, m, s) + g(x - 1, m, s); };
+  function ecg(p, pvc) {
+    if (pvc) return 1.1 * g(p, .22, .028) - 0.55 * g(p, .30, .045) - 0.35 * g(p, .50, .07);
+    return .15 * g(p, .10, .022) - .12 * g(p, .185, .007) + 1.0 * g(p, .20, .009) - .25 * g(p, .215, .009) + .3 * g(p, .45, .045);
+  }
+  function raS(p, mean) { return mean - 1.3 + 2.5 * gw(p, .26, .03) + 1.2 * gw(p, .32, .02) - 1.0 * gw(p, .40, .04) + 2.6 * gw(p, .60, .05) - 0.8 * gw(p, .74, .05); }
+  function pawpS(p, mean) { return mean - 1.5 + 3 * gw(p, .34, .035) + .5 * gw(p, .41, .02) + 4.2 * gw(p, .68, .06) - 1 * gw(p, .83, .06); }
+  function paN(p) { /* 0..1 PA shape with dicrotic notch */
+    var v;
+    if (p >= .23 && p < .50) { var u = (p - .23) / .27; v = u < .35 ? 10 + 15 * Math.sin(Math.PI / 2 * u / .35) : 10 + 15 * (1 - .45 * Math.pow((u - .35) / .65, 1.3)); }
+    else { var q = p < .23 ? p + 1 : p; v = 10 + 8.25 * Math.exp(-(q - .5) / .18) - 1.6 * g(q, .508, .011) + 1.1 * g(q, .54, .016); }
+    return (v - 10) / 15;
+  }
+  function rvS(p, sys) {
+    if (p >= .22 && p < .50) { var u = (p - .22) / .28;
+      if (u < .3) return 6 + (sys - 6) * Math.sin(Math.PI / 2 * u / .3);
+      if (u < .75) return sys - (sys * .08) * ((u - .3) / .45);
+      return 1 + (sys * .92 - 1) * (1 - (u - .75) / .25); }
+    var q = p < .22 ? p + 1 : p; return 1 + 4 * ((q - .5) / .72) + 1.2 * g(q, 1.16, .03);
+  }
+  /* Second-order damping filters (natural freq Hz, damping ratio) */
+  var DAMP = { over: { fn: 2.2, z: 1.4 }, under: { fn: 9, z: .08 }, sqopt: { fn: 11, z: .32 }, sqover: { fn: 2.2, z: 1.4 }, squnder: { fn: 9, z: .08 } };
+  var LABEL = { ra: 'RA', rv: 'RV', pa: 'PA', pawp: 'PAWP' };
+
+  function nums(c, mode) {
+    var o = c.off || 0, s = c.sys, d = c.dia, w = c.pawp;
+    var r = function (x) { return Math.round(x); };
+    var mean = function (a, b) { return r((a + 2 * b) / 3); };
+    switch (mode) {
+      case 'ra': return { lab: 'PAP', big: '', mean: r(c.ra + o) };
+      case 'rv': case 'rvmig': return { lab: 'PAP', big: r(s + o) + '/' + r(2 + o), mean: r((s + 4) / 3 + o) };
+      case 'pawp': return { lab: 'PAWP', big: '', mean: r(w + o) };
+      case 'spwedge': return { lab: 'PAP', big: r(w + 3 + o) + '/' + r(w - 2 + o), mean: r(w + o) };
+      case 'overwedge': return { lab: 'PAWP', big: '', mean: '— —' };
+      case 'over': case 'sqover': return { lab: 'PAP', big: r(s - 7 + o) + '/' + r(d + 4 + o), mean: mean(s - 7 + o, d + 4 + o) };
+      case 'under': case 'squnder': return { lab: 'PAP', big: r(s + 8 + o) + '/' + r(d - 3 + o), mean: mean(s + 8 + o, d - 3 + o) };
+      default: return { lab: 'PAP', big: r(s + o) + '/' + r(d + o), mean: mean(s + o, d + o) };
+    }
+  }
+
+  function mount(host, cfg) {
+    var c = Object.assign({ mode: 'pa', sys: 46, dia: 24, pawp: 22, ra: 14, hr: 108, scale: 60, off: 0, vol: 0, thr: 1.0, title: 'Distal (PA) channel' }, cfg || {});
+    host.innerHTML =
+      '<div class="mcard"><div class="meyb"><span class="mt">' + c.title + '</span><span class="mstate"></span></div>' +
+      '<div class="scr"><div class="malarm"></div><canvas></canvas>' +
+      '<div class="mnum"><div class="nhr"><small>HR</small><b>' + c.hr + '</b></div>' +
+      '<div class="npap"><small class="nl">PAP</small><b class="nb"></b><span class="nm"></span></div>' +
+      '<div class="nnote">Simulated · education only</div></div></div></div>';
+    var cv = host.querySelector('canvas'), ctx = cv.getContext('2d');
+    var W = 0, H = 0, t = 0, last = null, prevX = null, prev = null, raf = 0, dead = false;
+    var fx = null, fv = 0, DT = 1 / 500, WIN = 5, modeT = 0, curMode = c.mode;
+    function size() { var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; W = r.width; H = r.height; if (!W || !H) return; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); grid(0, W); prevX = null; }
+    function sc() { return curMode === 'ra' ? 30 : c.scale; }
+    function grid(x0, x1) {
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, x1 - x0, H); ctx.clip();
+      ctx.fillStyle = '#000'; ctx.fillRect(x0, 0, x1 - x0, H);
+      ctx.strokeStyle = '#1d3320'; ctx.setLineDash([3, 5]); ctx.lineWidth = 1; ctx.font = '10px "Source Sans 3",sans-serif'; ctx.fillStyle = '#6f7a70';
+      var S = sc(), st = S / 4;
+      for (var i = 0; i <= 4; i++) { var v = i * st, y = yP(v); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); if (x0 < 26) ctx.fillText(String(v), 3, y - 3); }
+      ctx.restore();
+    }
+    function yE(v) { return 14 + H * .22 - v * H * .17; }
+    function yP(v) { var top = H * .40, h = H * .56; return top + h - (Math.max(-2, Math.min(sc() * 1.06, v)) / sc()) * h; }
+    function rawP(p, n, time) {
+      var m = curMode;
+      if (m === 'ra') return raS(p, c.ra);
+      if (m === 'rv') return rvS(p, c.sys);
+      if (m === 'rvmig') return (n % 4 === 3) ? rvS(p, c.sys * .7) : rvS(p, c.sys);
+      if (m === 'pawp' || m === 'spwedge') return pawpS(p, c.pawp);
+      if (m === 'overwedge') { var tw = modeT % 10; return c.pawp + 16 * (1 - Math.exp(-tw / 2.2)) + .4 * gw(p, .68, .06); }
+      if (m === 'balloon') { return c.vol >= c.thr && c.vol <= 1.55 ? pawpS(p, c.pawp) : c.dia + (c.sys - c.dia) * paN(p); }
+      if (m === 'sqopt' || m === 'sqover' || m === 'squnder') { var ph = time % 6; if (ph > 2.0 && ph < 2.6) return sc() * .96; }
+      return c.dia + (c.sys - c.dia) * paN(p);
+    }
+    function sample(time) {
+      var RR = 60 / c.hr, n = Math.floor(time / RR), p = time / RR - n;
+      var pvc = curMode === 'rvmig' && n % 4 === 3;
+      var e = ecg(p, pvc), pr = rawP(p, n, time) + (c.off || 0) + 0.9 * Math.sin(2 * Math.PI * time / 4);
+      var f = DAMP[curMode];
+      if (f) { var w = 2 * Math.PI * f.fn; if (fx === null) { fx = pr; fv = 0; } var a = w * w * (pr - fx) - 2 * f.z * w * fv; fv += a * DT; fx += fv * DT; pr = fx; } else { fx = null; }
+      return [e, pr];
+    }
+    function draw(ts) {
+      if (dead) return;
+      raf = requestAnimationFrame(draw);
+      if (!W) { size(); if (!W) return; }
+      var dt = last === null ? 0 : Math.min(.1, (ts - last) / 1000); last = ts;
+      var speed = W / WIN, steps = Math.round(dt / DT);
+      ctx.lineWidth = 2; ctx.lineJoin = 'round';
+      for (var i = 0; i < steps; i++) {
+        t += DT; modeT += DT;
+        var x = (t % WIN) * speed, s = sample(t);
+        if (prevX !== null && x >= prevX) {
+          grid(prevX + 1, Math.min(W, x + 14));
+          ctx.strokeStyle = '#3BE03B'; ctx.beginPath(); ctx.moveTo(prevX, yE(prev[0])); ctx.lineTo(x, yE(s[0])); ctx.stroke();
+          ctx.strokeStyle = curMode === 'ra' ? '#4FA3FF' : '#F2E600'; ctx.beginPath(); ctx.moveTo(prevX, yP(prev[1])); ctx.lineTo(x, yP(s[1])); ctx.stroke();
+        }
+        prevX = x; prev = s;
+      }
+    }
+    function paint() {
+      var m = curMode, nm = nums(c, m === 'balloon' ? (c.vol >= c.thr && c.vol <= 1.55 ? 'pawp' : 'pa') : m === 'sqopt' ? 'pa' : m);
+      var np = host.querySelector('.npap');
+      np.style.color = m === 'ra' ? '#4FA3FF' : '#F2E600';
+      np.querySelector('.nl').textContent = m === 'ra' ? 'CVP' : nm.lab;
+      np.querySelector('.nb').textContent = nm.big;
+      np.querySelector('.nm').textContent = '(' + nm.mean + ')';
+      var al = host.querySelector('.malarm'), msg = '';
+      if (m === 'spwedge') msg = '*** PAP Sys Low';
+      else if (m === 'rvmig') msg = '*** PAP Dia Low · PVCs';
+      else if (m === 'overwedge') msg = 'Balloon ' + (c.vol || .4).toFixed(2) + ' mL · over-wedged';
+      al.textContent = msg; al.style.display = msg ? '' : 'none';
+      var ms = host.querySelector('.mstate');
+      ms.textContent = c.stateLabel || (LABEL[m] ? LABEL[m] + ' waveform' : '');
+    }
+    var ro = window.ResizeObserver ? new ResizeObserver(function () { size(); }) : null;
+    if (ro) ro.observe(cv);
+    paint(); raf = requestAnimationFrame(draw);
+    return {
+      cfg: c,
+      mode: function (m, label) { if (m && m !== curMode) { curMode = m; modeT = 0; fx = null; grid(0, W); prevX = null; } c.stateLabel = label || ''; paint(); },
+      set: function (k, v) { c[k] = v; paint(); },
+      destroy: function () { dead = true; cancelAnimationFrame(raf); if (ro) ro.disconnect(); }
+    };
+  }
+
+  /* Static thermodilution curves (temperature change vs time). */
+  function tdCurve(kind, t) {
+    var rise = function (t0, tp) { return t < t0 ? 0 : Math.min(1, (t - t0) / tp); };
+    switch (kind) {
+      case 'normal': return t < .4 ? 0 : t < 1.4 ? Math.sin(Math.PI / 2 * (t - .4)) : Math.exp(-(t - 1.4) / 1.5);
+      case 'lowco': return t < .5 ? 0 : t < 2.3 ? 1.25 * Math.sin(Math.PI / 2 * (t - .5) / 1.8) : 1.25 * Math.exp(-(t - 2.3) / 3.6);
+      case 'uneven': { var a = t < .4 ? 0 : t < 1.1 ? .55 * Math.sin(Math.PI / 2 * (t - .4) / .7) : t < 1.6 ? .55 - .18 * Math.sin(Math.PI * (t - 1.1) / .5) : t < 2.4 ? .55 + .4 * Math.sin(Math.PI / 2 * (t - 1.6) / .8) : .95 * Math.exp(-(t - 2.4) / 1.6); return a; }
+      case 'erratic': case 'erratic2': case 'erratic3': {
+        var ph = kind === 'erratic' ? 0 : kind === 'erratic2' ? 1.3 : 2.4;
+        var b = t < .5 ? 0 : t < 1.6 ? .8 * Math.sin(Math.PI / 2 * (t - .5) / 1.1) : .8 * Math.exp(-(t - 1.6) / 4.5);
+        return b + (t > 1.6 ? .16 * Math.sin(t * 3.1 + ph) * Math.exp(-(t - 1.6) / 9) : 0);
+      }
+      case 'drift': return (t < .4 ? 0 : t < 1.4 ? Math.sin(Math.PI / 2 * (t - .4)) : Math.exp(-(t - 1.4) / 1.5)) + .03 * Math.max(0, t - 2);
+      default: return 0;
+    }
+  }
+  function curves(host, list) {
+    host.innerHTML = '<div class="mcard"><div class="meyb"><span class="mt">C.O. trials · bolus thermodilution</span><span class="mstate">Simulated</span></div><div class="cgrid"></div></div>';
+    var gridEl = host.querySelector('.cgrid');
+    list.forEach(function (k, i) {
+      var d = document.createElement('div'); d.className = 'cbox';
+      d.innerHTML = '<span class="cl">' + 'ABCD'.charAt(i) + '</span><canvas></canvas>';
+      gridEl.appendChild(d);
+      var cv = d.querySelector('canvas');
+      requestAnimationFrame(function () {
+        var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, W = r.width, H = r.height;
+        if (!W) return; cv.width = W * dpr; cv.height = H * dpr; var x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+        x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+        x.strokeStyle = '#1d3320'; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(0, H - 14); x.lineTo(W, H - 14); x.stroke(); x.setLineDash([]);
+        x.strokeStyle = '#3BE03B'; x.lineWidth = 2; x.beginPath();
+        for (var px = 0; px <= W; px++) { var tt = px / W * 14, v = tdCurve(k, tt), y = H - 14 - v / 1.35 * (H - 30); px ? x.lineTo(px, y) : x.moveTo(px, y); }
+        x.stroke();
+      });
+    });
+    return { destroy: function () {} };
+  }
+
+  /* PAC port map (SVG). Rows reveal → matching hub highlights. */
+  function ports(host) {
+    var hubs = [
+      ['distal', '#F2C200', 'Distal · PA', 'yellow'],
+      ['prox', '#2F7FD8', 'Proximal · RA / injectate', 'blue'],
+      ['bal', '#C21E1E', 'Balloon · ≤1.5 mL air', 'red'],
+      ['therm', '#7A7A7A', 'Thermistor', 'gray'],
+      ['inf', '#B8B8B8', 'Extra infusion lumen', 'white']
+    ];
+    var svg = '<svg viewBox="0 0 520 330" class="psvg"><rect x="10" y="148" width="150" height="34" rx="6" fill="#efefef" stroke="#ccc"/><text x="22" y="170" font-size="13" fill="#555" font-weight="700">TO PATIENT · SLEEVE</text>';
+    hubs.forEach(function (h, i) {
+      var y = 34 + i * 64;
+      svg += '<g class="hub" data-port="' + h[0] + '"><path d="M160 165 C 230 165, 230 ' + y + ', 300 ' + y + '" stroke="' + h[1] + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+        '<rect x="300" y="' + (y - 15) + '" width="40" height="30" rx="5" fill="' + h[1] + '" stroke="#555"/>' +
+        '<text x="352" y="' + (y + 5) + '" font-size="16" font-weight="700" fill="#222">' + h[2] + '</text></g>';
+    });
+    svg += '</svg>';
+    host.innerHTML = '<div class="mcard light"><div class="meyb"><span class="mt">PA catheter · 5 lumens</span><span class="mstate">Edwards</span></div>' + svg + '</div>';
+    return {
+      focus: function (id) { host.querySelectorAll('.hub').forEach(function (h) { var on = !id || h.getAttribute('data-port') === id; h.style.opacity = on ? 1 : .22; }); },
+      destroy: function () {}
+    };
+  }
+  return { mount: mount, curves: curves, ports: ports };
+})();
+</script><script>window.DECK={"id": "pac", "kick": "PA catheter primer · ICU + stepdown", "acc": "#FFCC00", "teams": false, "room": "pac", "mon": {"sys": 46, "dia": 24, "pawp": 22, "ra": 14, "hr": 108}, "pts": {"p1": {"t": "1400 admit", "map": 63, "hr": "108 ST", "drips": "Norepi 6 mcg/min", "lac": "3.8", "pac": "Going in · R IJ", "st": "New PAC"}, "p2": {"t": "0200", "map": 66, "hr": 112, "drips": "Norepi 9 mcg/min", "lac": "—", "pac": "48 cm", "st": "Night shift"}, "p3": {"t": "0400", "map": 62, "hr": 116, "drips": "Norepi 12 mcg/min", "lac": "4.4", "pac": "48 cm", "st": "First CO"}, "p3b": {"t": "0430", "map": 62, "hr": 116, "drips": "Norepi 12 mcg/min · vasopressin 0.03 units/min · dobutamine 2.5 mcg/kg/min", "lac": "4.4", "pac": "48 cm", "st": "Mixed shock"}, "p4": {"t": "0700", "map": 64, "hr": 110, "drips": "Norepi 12 mcg/min · vasopressin 0.03 units/min · dobutamine 2.5 mcg/kg/min", "lac": "3.6", "pac": "48 cm", "st": "CO in doubt"}, "p5": {"t": "0930", "map": 61, "hr": 118, "drips": "Norepi 12 mcg/min · vasopressin 0.03 units/min · dobutamine 2.5 mcg/kg/min", "lac": "—", "pac": "51 cm (was 48)", "st": "Post-turn"}}, "slides": [{"k": "t0", "t": "title", "sec": "Open", "l": "Keck Critical Care · new-hire primer", "h": "The PA catheter: function safely before you interpret.", "s": "45 minutes · one patient · bolus thermodilution and Fick at the core<br>Keck SCU 10-404 · 10-404A · 10-408 · <b>This is a primer, not your skill validation. Your unit checkoff is.</b>"}, {"k": "pre", "t": "trivia", "sec": "Open", "hold": true, "conf": true, "l": "📱 Pretest · no answer yet", "q": "A PA catheter is most dangerous when…", "o": [["A", "It’s being inserted"], ["B", "The balloon is up for a wedge"], ["C", "Nobody’s touching it, and the trace quietly changes"], ["D", "You’re drawing a mixed venous gas"]], "a": 2, "r": "", "fn": "We’ll come back to this one at the end."}, {"k": "story", "t": "prompt", "sec": "Placement", "pt": "p1", "l": "Your patient · 1400", "q": "R.M., 67. Nonischemic cardiomyopathy, EF 25%. Direct admit from cardiology clinic with urosepsis. MAP 63 on norepi 6 mcg/min, lactate 3.8. One team wants fluids. The other wants an inotrope.", "z": "The PA catheter is going in to settle that argument. Your job tonight isn’t to interpret the numbers. It’s to get the team clean ones."}, {"k": "ports", "t": "list", "sec": "Placement", "pt": "p1", "panel": "ports", "h": "Five lumens, five jobs", "rows": [["<b>Yellow · distal (PA)</b>", "Pressure monitoring · mixed venous gas only", "distal"], ["<b>Blue · proximal (RA)</b>", "CVP + thermodilution injectate · no vasoactives", "prox"], ["<b>Red · balloon</b>", "1.5 mL air max · passive deflation", "bal"], ["<b>Thermistor</b>", "Plugs into the CO cable", "therm"], ["<b>Extra infusion lumen + introducer</b>", "This is where your drips go", "inf"]], "fn": "SCU 10-408 #6, #7, #9 · CCOmbo catheters add a thermal filament and optical connector (5W, 4S)"}, {"k": "lumen", "t": "trivia", "sec": "Placement", "pt": "p1", "conf": true, "case": true, "q": "Norepi needs a home. Which lumen?", "o": [["A", "Yellow distal (PA)"], ["B", "Blue proximal (RA)"], ["C", "Introducer or the extra infusion lumen"], ["D", "Red balloon port"]], "a": 2, "r": "The introducer or the non-monitoring lumen. Nothing gets infused through distal, and a pressor can’t be paused on the blue port to shoot a cardiac output.", "fn": "SCU 10-408 #6, #7, #9"}, {"k": "never", "t": "list", "sec": "Placement", "pt": "p1", "h": "The never list", "rows": [["No infusions through the distal (PA) port", "SCU 10-408 #6"], ["No blood products or albumin through the PAC (emergencies excepted)", "#5"], ["Fast-flush the PA lumen for 2 seconds, max", "#15 · rupture risk"], ["No tape or dressing on the plastic sleeve", "#16"], ["PA alarms within ±20% of baseline, never off, even in transport", "#1"], ["Labs from any lumen except distal: that’s for the mixed venous gas only", "#3–4"], ["Chest X-ray confirms placement before first use", "SCU 10-404 #2"]]}, {"k": "float", "t": "wave", "sec": "Placement", "pt": "p1", "mon": {"hr": 108}, "h": "Insertion: watch the trace walk in", "steps": [["ra", "<b>RA</b> · low pressure, a / c / v waves", "~20 cm", "RA · ~20 cm"], ["rv", "<b>RV</b> · same systolic as PA, diastolic near zero and rising", "30–35 cm", "RV · 30–35 cm"], ["pa", "<b>PA</b> · dicrotic notch, diastolic runs off", "40–45 cm", "PA · 40–45 cm"], ["pawp", "<b>PAWP</b> · balloon up: a and v waves, low mean", "~50 cm", "PAWP · balloon up"]], "fn": "Approximate depths from the right IJ. The cm the provider documents is the number that matters, and any change from it is a finding."}, {"k": "rvtell", "t": "trivia", "sec": "Placement", "pt": "p1", "mon": {"mode": "rv", "hr": 108}, "case": true, "q": "What makes this RV and not PA?", "o": [["A", "Higher systolic"], ["B", "Diastolic starts near zero and rises, with no dicrotic notch"], ["C", "Faster heart rate"], ["D", "Bigger respiratory swing"]], "a": 1, "r": "Same systolic as the PA. The diastolic is the tell: near zero, sloping up, no notch. After placement, an RV trace on the distal channel means the tip slipped back."}, {"k": "report", "t": "prompt", "sec": "Night shift", "pt": "p2", "l": "0200 · report", "q": "“Her PAP jumped from 46/24 to 54/32 since 2200. We raised the bed for her bath.”", "z": "Before anyone gets called: did the patient change, or did the transducer move?"}, {"k": "level", "t": "level", "sec": "Night shift", "pt": "p2", "mon": {"mode": "pa", "cm": 11, "hr": 112}, "h": "Level before you believe", "rows": [["Transducer below the axis reads falsely <b>high</b>; above it reads falsely low", ""], ["About 0.74 mmHg per cm · 11 cm ≈ 8 mmHg", ""], ["Phlebostatic axis: 4th ICS, halfway between the anterior and posterior chest", ""], ["Use a level, never your eye. Re-level with every position change.", "SCU 10-408"]]}, {"k": "zero", "t": "trivia", "sec": "Night shift", "pt": "p2", "conf": true, "case": true, "q": "Which one is NOT a time Keck policy says to zero the transducer?", "o": [["A", "Start of every shift"], ["B", "After a power interruption"], ["C", "Every time you turn the patient"], ["D", "Whenever accuracy is in question"]], "a": 2, "r": "Turns mean <b>re-level</b>, not re-zero. Zero at the start of every shift, after a setup change, after a power interruption, and whenever accuracy is in question.", "fn": "SCU 10-408 Continued Monitoring #1–2"}, {"k": "sq", "t": "wave", "sec": "Night shift", "pt": "p2", "mon": {"hr": 112}, "h": "Square-wave test: can you trust the trace?", "steps": [["sqopt", "<b>Optimal:</b> 1–2 quick oscillations, then back to the waveform", "Trust it", "Square wave · optimal"], ["sqover", "<b>Overdamped:</b> slow, sloped return, no bounce", "Sys low · dia high", "Square wave · overdamped"], ["squnder", "<b>Underdamped:</b> repeated ringing", "Sys falsely high", "Square wave · underdamped"]], "fn": "Start of every shift and whenever accuracy is in question · document optimal, over or under (SCU 10-408)"}, {"k": "damp", "t": "trivia", "sec": "Night shift", "pt": "p2", "mon": {"mode": "sqover", "hr": 112}, "conf": true, "case": true, "q": "Flush and release. What’s the line telling you?", "o": [["A", "Optimal: trust it"], ["B", "Overdamped"], ["C", "Underdamped"]], "a": 1, "r": "Overdamped: slow return, no bounce, so systolic reads low and diastolic high. Check the bag (300 mmHg), connections, kinks and air. Suspect a clot? <b>Aspirate first, and never flush against resistance.</b>", "fn": "SCU 10-408 Troubleshooting #1"}, {"k": "wedge", "t": "balloon", "sec": "First numbers", "pt": "p3", "pill": "ICU", "mon": {"thr": 1.0, "hr": 116}, "h": "Wedge: slow in, passive out", "rows": [["Order for wedge/FLOD · supine, HOB 0–45° · PA trace confirmed", ""], ["Monitoring Procedures → Wedge · note the last wedge volume", ""], ["Inflate slowly · stop at the change · never over 1.5 mL", ""], ["Trace freezes after ~12 s → deflate passively, syringe off", ""], ["Edit Wedge: cursor at end-expiration · confirm the PA trace returns", "ICU q2h"]], "fn": "SCU 10-408 Measuring PAWP · ICU PAWP q2h or as ordered (SCU 10-404 #12)"}, {"k": "overwedge", "t": "trivia", "sec": "First numbers", "pt": "p3", "pill": "ICU", "mon": {"mode": "overwedge", "vol": 0.4, "hr": 116}, "conf": true, "case": true, "q": "It wedged at 0.4 mL. Now what?", "o": [["A", "Great: less air, less risk. Chart it."], ["B", "Too distal: stop wedging, get an order to pull it back"], ["C", "Add air to 1.5 mL to confirm"], ["D", "Fast-flush the distal port"]], "a": 1, "r": "If less than 0.5 mL wedges it, the tip has crept distal. Stop wedging and get a provider order to withdraw it to a more proximal position.", "fn": "SCU 10-408 Troubleshooting #3 · On a CCOmbo, wedging with less than 1.25 mL can mean the thermal filament is past the pulmonic valve (SCU 10-404A)"}, {"k": "sd", "t": "list", "sec": "First numbers", "pt": "p3", "pill": "Stepdown", "h": "Stepdown (6EW) does it differently", "rows": [["The RN doesn’t wedge. The provider does.", "SCU 10-404 #12a · 10-408 #19"], ["FLOD at least daily, no more than once a shift", "SCU 10-404 #13a"], ["No PAC insertion on stepdown", "SCU 10-408 #18"], ["When the PAC is discontinued, the introducer comes out too", "SCU 10-408 #13a"]]}, {"k": "td", "t": "list", "sec": "First numbers", "pt": "p3", "h": "Bolus thermodilution, Keck style", "rows": [["Provider order · comp constant checked", "Appendix A"], ["10 mL room-temp NS through the <b>blue proximal</b> port", "Syringe in a straight line"], ["Supine, HOB 0–45°, same position every time · leveled", ""], ["Inject at end-expiration, under 4 s, smooth", "Watch the curve"], ["Wait at least 1 min · 3 good curves, max 5 attempts", "±10% of the middle value"], ["Edit CO → delete bad curves → Confirm → Hemo Calc", "Height + dry weight"], ["Injectate counts as intake", "I&amp;O"]], "fn": "SCU 10-404 Thermodilution Method · notify the provider if 3 of 5 can’t meet curve and ±10% criteria"}, {"k": "curves", "t": "trivia", "sec": "First numbers", "pt": "p3", "curves": ["uneven", "lowco", "erratic", "drift"], "conf": true, "case": true, "q": "Three of these curves get tossed. Which one do you keep?", "o": [["A", "Notched upstroke"], ["B", "Tall, slow return"], ["C", "Wobbles, never settles"], ["D", "Doesn’t come back to baseline"]], "a": 1, "r": "B. A big, slow curve is low output. That’s your patient, not an error. A notch means an uneven injection; a wobble means TR or artifact; no return means baseline drift.", "fn": "Good curve: rapid upstroke, smooth gradual return to baseline (SCU 10-404 Measure CO #8)"}, {"k": "pm10", "t": "trivia", "sec": "First numbers", "pt": "p3", "conf": true, "case": true, "q": "Your four injections: 4.1 · 3.4 · 3.6 · 3.5. Which one goes?", "o": [["A", "3.4"], ["B", "3.6"], ["C", "4.1"], ["D", "Keep all four"]], "a": 2, "r": "4.1 is more than 10% off the middle value (~3.5). Average the other three: CO 3.5, CI 1.8 (BSA 1.95).", "fn": "SCU 10-404 Measure CO #12"}, {"k": "result", "t": "prompt", "sec": "First numbers", "pt": "p3b", "l": "0430 · Hemo Calc", "q": "CI 1.8 · PAWP 22 · SVR ~1,100 on norepi 12 mcg/min. The vessels <i>and</i> the pump.", "z": "Vasopressin goes on (norepi is past 10 mcg/min) and dobutamine starts at 2.5 mcg/kg/min. You got the team clean numbers. That was the job."}, {"k": "doubt", "t": "prompt", "sec": "Doubt", "pt": "p4", "curves": ["erratic", "erratic2", "erratic3"], "l": "0700", "q": "Three curves in a row wobble and never settle. The clinic echo shows moderate-to-severe TR.", "z": "Cold saline is meeting a leaky valve. Thermodilution can’t be trusted here."}, {"k": "fick", "t": "trivia", "sec": "Doubt", "pt": "p4", "conf": true, "case": true, "q": "Which cardiac output method now?", "o": [["A", "Shoot five more thermodilutions"], ["B", "Fick in iView"], ["C", "Ask for CCO"], ["D", "Skip CO until morning"]], "a": 1, "r": "Fick. SCU 10-404 #7: consider Fick when Swan values are in question, or with an ASD, an RVAD or TR. CCO needs a CCOmbo catheter and a HemoSphere (5W, 4S).", "fn": "<b>The catch:</b> the same policy says Fick is less reliable in heart failure (#8), and R.M. has both. Neither number is clean, so trend it and tell the provider."}, {"k": "mvo2", "t": "list", "sec": "Doubt", "pt": "p4", "h": "Fick, Keck style", "rows": [["Cerner iView only · CO/CI Method: Fick", "No outside calculators"], ["Inputs: weight, height, age, Hgb, SaO₂, SvO₂", "Most recent values"], ["SvO₂ comes from a mixed venous gas drawn from the <b>yellow distal</b> port", "The only sample ever drawn there"], ["Verify the PA waveform · alcohol 15 s · slow 3 mL discard", ""], ["Draw 2 mL at 1 mL per 15 s · flush · confirm the PA trace", "Slow, per policy"], ["Label at the bedside · hand to the RCP to run within 15 min", ""]], "fn": "SCU 10-404 Fick Method · SCU 10-408 Blood Sampling: Distal (PA) port"}, {"k": "post", "t": "trivia", "sec": "Capstone", "cmp": "pre", "conf": true, "l": "📱 Revote", "q": "A PA catheter is most dangerous when…", "o": [["A", "It’s being inserted"], ["B", "The balloon is up for a wedge"], ["C", "Nobody’s touching it, and the trace quietly changes"], ["D", "You’re drawing a mixed venous gas"]], "a": 2, "r": "When nobody’s touching it. Catheters soften and drift into a spontaneous wedge or back into the RV. That’s why the PA waveform is monitored continuously and the alarms stay on.", "fn": "SCU 10-408 #1"}, {"k": "sw1", "t": "trivia", "sec": "Capstone", "pt": "p5", "mon": {"mode": "spwedge", "hr": 118}, "conf": true, "case": true, "q": "0930, just after a turn. The PAP alarm is going. Your first move?", "o": [["A", "Call the provider and wait"], ["B", "Fast-flush to dislodge it"], ["C", "Rule out equipment, check the balloon port, have her cough or reposition"], ["D", "Advance the catheter 2 cm"]], "a": 2, "r": "Rule out equipment (clot, air), confirm the balloon is down (syringe off, passive deflation), then have her cough or change position.", "fn": "SCU 10-408 Troubleshooting: Spontaneous Wedge, steps 1–3"}, {"k": "sw2", "t": "trivia", "sec": "Capstone", "pt": "p5", "mon": {"mode": "spwedge", "hr": 118}, "conf": true, "case": true, "q": "10 minutes later: still wedged, balloon down. Now?", "o": [["A", "Fast-flush the distal port"], ["B", "Balloon down: pull back 1 cm at a time, max 5 cm, watching for the PA trace"], ["C", "Inflate the balloon to float it"], ["D", "Keep waiting"]], "a": 1, "r": "Pull back slowly, 1 cm at a time, up to 5 cm, until the PA trace returns. Still wedged? Notify the provider immediately and keep trying cough and repositioning. If you can’t reach the provider within 10 more minutes, keep pulling back 1 cm at a time.", "fn": "SCU 10-408 Spontaneous Wedge, steps 4–7 · prolonged high-pressure flushing can rupture the PA (#15)"}, {"k": "rvm", "t": "trivia", "sec": "Capstone", "pt": "p5", "mon": {"mode": "rvmig", "hr": 118}, "conf": true, "case": true, "q": "You pulled back too far: diastolic near zero, PVCs. Now?", "o": [["A", "Inflate the balloon fully and let it float back to the PA"], ["B", "Pull back another 5 cm"], ["C", "Fast-flush"], ["D", "Widen the alarm limits"]], "a": 0, "r": "Inflate to full capacity and let it float back; deflate fully the moment the PA trace returns. Not back in 15 min? Turn her side to side, then notify. <b>Ectopy with hemodynamic compromise: deflate, withdraw to RA, notify.</b>", "fn": "SCU 10-408 Troubleshooting: Spontaneous RV Waveform"}, {"k": "tally", "t": "tally", "sec": "Close", "h": "How did the room do?"}, {"k": "cco", "t": "list", "sec": "Close", "pill": "5W · 4S", "h": "If you float to 5W or 4S: CCO", "rows": [["CCOmbo catheter + HemoSphere: continuous CO and SvO₂", "SCU 10-404A"], ["CO is averaged over minutes, so it lags sudden change · sCO updates every 60 s", ""], ["In vivo calibration every 24 h, with the daily mixed venous gas", ""], ["SQI of 1–2 is good · above 2, troubleshoot", ""], ["Bolus CO only when the CCO value is in question", ""], ["MRI: the catheter comes out first", ""]]}, {"k": "end", "t": "title", "sec": "Close", "l": "That’s the map", "h": "Your unit checkoff is next.", "s": "Coming soon: the ICU PA catheter reference (deeper waveform reading, full troubleshooting, removal).<br>Policies: SCU 10-404 · SCU 10-404A · SCU 10-408"}]};</script><script>
+(function(){
+  var D=window.DECK,ALL=D.slides,i=0,st=0,seen={};
+  var PART=(location.hash||'').replace('#','').toLowerCase();
+  var HASPARTS=ALL.some(function(s){return s.part});
+  if(HASPARTS&&!PART)PART=ALL[0].part;
+  var S=(!HASPARTS||PART==='all')?ALL:ALL.filter(function(s){return s.part===PART});
+  if(!S.length){S=ALL;PART='all'}
+  D.part=PART;
+  var $=function(s){return document.querySelector(s)};
+  var card=$('.card'),menu=$('.menu'),mgrid=$('.mgrid');
+  /* ===== PAC primer controller (replaces the shell's max/build/apply; go/next/back/menu/keys unchanged) ===== */
+  var stage=$('.stage'),pstrip=$('.pstrip'),VIZ=null;
+  var SECS=[];ALL.forEach(function(s){if(s.sec&&SECS.indexOf(s.sec)<0)SECS.push(s.sec)});
+  function max(s){
+    if(s.t==='title'||s.t==='score'||s.t==='tally')return 0;
+    if(s.t==='prompt')return s.z?1:0;
+    if(s.hold)return 0;
+    if(s.t==='poll'||s.t==='trivia')return 1;
+    if(s.t==='list'||s.t==='level'||s.t==='balloon')return s.rows.length+(s.z?1:0);
+    if(s.t==='wave')return s.steps.length;
+    return 0;
+  }
+  window.DECKAPI={get:function(){return {i:i,st:st,s:S[i]}}};
+  function label(s){return s.m||(s.q||s.h||'').replace(/<[^>]+>/g,'')}
+  function esc(t){return String(t)}
+
+  /* Swiss Grid furniture: rail eyebrow + giant index number, status pill. */
+  function furniture(s){
+    var k=SECS.indexOf(s.sec);
+    $('.rail .eb').textContent=s.sec||'';
+    $('.rail .ix').textContent=k<0?'':('0'+k).slice(-2);
+    var tp=$('.tpill');tp.textContent=s.pill||'CORE';tp.className='pill tpill'+(s.pill&&s.pill!=='CORE'?' alt':'');
+  }
+  /* Through-line strip: the patient stays on screen from admit to capstone. */
+  function strip(s){
+    var p=s.pt&&D.pts&&D.pts[s.pt];
+    stage.classList.toggle('haspt',!!p);
+    if(!p){pstrip.innerHTML='';return}
+    var c=function(l,v,cls){return '<div class="sc '+(cls||'')+'"><small>'+l+'</small><b>'+v+'</b></div>'};
+    pstrip.innerHTML='<div class="sid"><b>R.M., 67</b><span>NICM EF 25% · urosepsis · mock patient</span></div>'+
+      c('Time',p.t,'tm')+c('MAP',p.map)+c('HR',p.hr)+c('Drips',p.drips,'wide')+c('Lactate',p.lac)+c('PAC',p.pac)+(p.st?c('Status',p.st,'st'):'');
+  }
+  function killViz(){if(VIZ&&VIZ.destroy)VIZ.destroy();VIZ=null}
+  function mountViz(s){
+    killViz();
+    var host=card.querySelector('.viz');if(!host)return;
+    if(s.panel==='ports'){VIZ=PACMON.ports(host);return}
+    if(s.curves){VIZ=PACMON.curves(host,s.curves);return}
+    if(s.mon){
+      var m=Object.assign({},D.mon||{},s.mon);
+      if(s.t==='level'){m.mode=m.mode||'pa';m.off=+(0.74*(m.cm||0)).toFixed(1)}
+      if(s.t==='balloon'){m.mode='balloon';m.vol=0}
+      if(s.t==='wave'&&s.steps&&s.steps.length){m.mode=s.steps[0][0]}
+      VIZ=PACMON.mount(host,m);
+      if(s.t==='level')levelUI(s,m);
+      if(s.t==='balloon')balloonUI(s);
+    }
+  }
+  /* Level: presenter clicks move the transducer; numbers follow. Clicks only, no dragging. */
+  function levelUI(s,m){
+    var cm=m.cm||0,box=card.querySelector('.ctl');
+    function paint(){
+      var off=+(0.74*cm).toFixed(1);VIZ.set('off',off);
+      box.querySelector('.lv').innerHTML=cm===0?'<b>Level with the phlebostatic axis</b> · reading is true':
+        'Transducer <b>'+Math.abs(cm)+' cm '+(cm>0?'below':'above')+'</b> the axis → reads <b>'+(off>0?'+':'')+Math.round(off)+' mmHg</b> '+(cm>0?'too high':'too low');
+      box.querySelector('.lv').className='lv'+(cm===0?' ok':' warn');
+    }
+    box.innerHTML='<div class="lv"></div><div class="cbtns"><button class="btn" data-d="-1">▲ Raise 1 cm</button><button class="btn" data-d="1">▼ Lower 1 cm</button><button class="btn go" data-d="0">Re-level</button></div>';
+    box.querySelectorAll('button').forEach(function(b){b.onclick=function(e){e.stopPropagation();var d=+b.getAttribute('data-d');cm=d===0?0:cm+d;paint();b.blur()}});
+    paint();
+  }
+  /* Balloon: 0.25 mL clicks, author-set wedge volume, passive deflation. */
+  function balloonUI(s){
+    var vol=0,box=card.querySelector('.ctl'),thr=VIZ.cfg.thr,t0=null,tmr=null;
+    function paint(){
+      VIZ.set('vol',vol);
+      var w=vol>=thr&&vol<=1.5,st=box.querySelector('.lv');
+      if(vol>1.5){st.className='lv bad';st.innerHTML='⚠ <b>'+vol.toFixed(2)+' mL — over 1.5 mL.</b> Rupture risk. Deflate now.';}
+      else if(w){var el=t0?Math.floor((Date.now()-t0)/1000):0;st.className='lv ok';st.innerHTML=el>=12?'<b>Ready for balloon deflation</b> · trace frozen (~12 s)':'<b>…wedging…</b> '+vol.toFixed(2)+' mL · '+el+' s';}
+      else{st.className='lv';st.innerHTML=vol?'Inflating… <b>'+vol.toFixed(2)+' mL</b> · still a PA trace':'Balloon down · PA trace · <b>Ready for wedge procedure</b>';}
+      box.querySelector('.syr i').style.width=Math.min(100,vol/1.5*100)+'%';
+      VIZ.mode('balloon',w?'Wedged · PAWP':'PA waveform');
+    }
+    box.innerHTML='<div class="lv"></div><div class="syr"><i></i><span>0</span><span>1.5 mL</span></div><div class="cbtns"><button class="btn go" data-a="in">Inflate +0.25 mL</button><button class="btn" data-a="out">Deflate (passive)</button></div>';
+    box.querySelector('[data-a=in]').onclick=function(e){e.stopPropagation();vol=Math.round((vol+.25)*100)/100;if(vol>=thr&&!t0)t0=Date.now();paint();this.blur()};
+    box.querySelector('[data-a=out]').onclick=function(e){e.stopPropagation();clearInterval(tmr);var b=this;tmr=setInterval(function(){vol=Math.max(0,Math.round((vol-.05)*100)/100);if(vol<thr)t0=null;paint();if(!vol)clearInterval(tmr)},60);b.blur()};
+    var tk=setInterval(function(){if(!card.contains(box))return clearInterval(tk);if(t0)paint()},500);
+    paint();
+  }
+  /* Room catch rate: % correct per case decision, from the same anonymous vote counts. No names, no teams. */
+  function tally(){
+    var box=card.querySelector('.tbars'),keys=S.filter(function(x){return x.t==='trivia'&&x.case});
+    if(!window.CWLIVE||!CWLIVE.counts||!CWLIVE.hasRoom()){card.querySelector('.tbig').innerHTML='';box.innerHTML='<div class="bnote">No live room this session — run it with hands: “Who called the spontaneous wedge right?”</div>';return}
+    box.innerHTML='<div class="bnote">Counting the room…</div>';
+    Promise.all(keys.map(function(x){return CWLIVE.counts(D.id+':'+x.k).then(function(r){return [x,r]},function(){return [x,null]})})).then(function(rs){
+      var tot=0,ok=0,sureWrong=0,confTot=0,h='';
+      rs.forEach(function(p){
+        var x=p[0],r=p[1],n=x.o.length,t=0,c=0,sw=0;
+        if(r&&r.counts)Object.keys(r.counts).forEach(function(ch){var v=r.counts[ch],a=(+ch)%n,cf=Math.floor(+ch/n);t+=v;if(a===x.a)c+=v;else if(x.conf&&cf===0)sw+=v});
+        tot+=t;ok+=c;sureWrong+=sw;if(x.conf)confTot+=t;
+        var pc=t?Math.round(c/t*100):null;
+        h+='<div class="trow"><span class="tl">'+label(x)+'</span><span class="tb"><i style="width:'+(pc||0)+'%"></i></span><span class="tp">'+(pc===null?'—':pc+'%')+'</span></div>';
+      });
+      var big=tot?Math.round(ok/tot*100):null,sw=confTot?Math.round(sureWrong/confTot*100):null;
+      card.querySelector('.tbig').innerHTML=big===null?'—':big+'%';
+      card.querySelector('.tsw').innerHTML=sw===null?'':'Confidently wrong across the case: <b>'+sw+'%</b> of answers. Room-level only — no names, ever.';
+      box.innerHTML=h;
+    });
+  }
+  function build(s){
+    killViz();
+    var h='',panel=!!(s.mon||s.curves||s.panel);
+    if(s.t==='score'||s.t==='tally'){
+      h='<div class="tally"><div class="lh">'+s.h+'</div><div class="tsplit"><div><div class="tbig">—</div><div class="hl">Room catch rate · case decisions</div><div class="tsw"></div></div><div class="tbars"></div></div></div>';
+    }else if(s.t==='title'){
+      h='<div class="tt"><div class="hl">'+(s.l||'')+'</div><div class="th">'+s.h+'</div><div class="ts">'+(s.s||'')+'</div></div>';
+    }else if(s.t==='prompt'){
+      h='<div class="pr"><div class="hl">'+(s.l||'Discuss')+'</div><div class="pq">'+s.q+'</div>'+(s.z?'<div class="zing" data-st="1"><b class="ml">So what</b>'+s.z+'</div>':'')+'</div>';
+    }else if(s.t==='poll'||s.t==='trivia'){
+      var lab=s.l||(s.t==='trivia'?'📱 Your call':'📱 Vote on your phone');if(s.conf)lab+=' <span class="ch">· then: sure or guessing?</span>';
+      h='<div class="qrow"><div><div class="hl">'+lab+'</div><div class="q">'+s.q+'</div></div></div>';
+      h+='<div class="tiles'+(panel?' one':(s.o.length<=4?' two':''))+'">';
+      s.o.forEach(function(o){h+='<div class="tile"><span class="e">'+o[0]+'</span><span>'+o[1]+'</span></div>'});
+      h+='</div>';
+      if(s.t==='trivia'&&!s.hold){if(s.conf)h+='<div class="cwrong" style="display:none"></div>';h+='<div class="ans" data-st="1"><b class="ml">Answer</b>'+s.r+'</div>'}
+      if(s.fn)h+='<div class="fn" data-st="'+(s.hold?0:1)+'">'+s.fn+'</div>';
+    }else if(s.t==='list'||s.t==='level'||s.t==='balloon'){
+      h='<div class="lh">'+s.h+'</div>';
+      if(s.t!=='list')h+='<div class="ctl"></div>';
+      h+='<div class="rows">';
+      s.rows.forEach(function(r,k){h+='<div class="row" data-st="'+(k+1)+'"'+(r[2]?' data-port="'+r[2]+'"':'')+'><span>'+r[0]+'</span><span class="r">'+(r[1]||'')+'</span></div>'});
+      h+='</div>';
+      if(s.z)h+='<div class="zing" data-st="'+(s.rows.length+1)+'"><b class="ml">So what</b>'+s.z+'</div>';
+      if(s.fn)h+='<div class="fn">'+s.fn+'</div>';
+    }else if(s.t==='wave'){
+      h='<div class="lh">'+s.h+'</div><div class="rows steps">';
+      s.steps.forEach(function(r,k){h+='<div class="row" data-st="'+(k+1)+'"><span>'+r[1]+'</span><span class="r">'+(r[2]||'')+'</span></div>'});
+      h+='</div>';
+      if(s.fn)h+='<div class="fn">'+s.fn+'</div>';
+    }
+    if(panel)h='<div class="split'+(s.panel==='ports'?' wide':'')+'"><div class="viz"></div><div class="side">'+h+'</div></div>';
+    card.innerHTML=h;furniture(s);strip(s);mountViz(s);
+    if(s.t==='tally')tally();
+    card.classList.remove('anim');void card.offsetWidth;card.classList.add('anim');
+  }
+  function apply(){
+    var s=S[i];
+    card.querySelectorAll('[data-st]').forEach(function(e){e.classList.toggle('off',st<+e.getAttribute('data-st'))});
+    if(s.t==='trivia'&&!s.hold){
+      card.querySelectorAll('.tile').forEach(function(t,k){t.classList.toggle('right',st>=1&&k===s.a);t.classList.toggle('wrong',st>=1&&k!==s.a)});
+    }
+    if(s.t==='wave'&&VIZ&&VIZ.mode){var stp=s.steps[Math.max(0,Math.min(st,s.steps.length)-1)];VIZ.mode(stp[0],st?stp[3]||'':'')}
+    if(s.panel==='ports'&&VIZ){var rw=s.rows[st-1];VIZ.focus(st&&rw?rw[2]:null)}
+    var m=max(s);
+    $('.next').textContent=s.hold?(i<S.length-1?'Lock & move on ▶':'✅ Done'):st<m?(s.t==='trivia'?'Reveal answer ✅':(s.t==='poll'?'Reveal results 📊':'Reveal ▶')):(i<S.length-1?'Next ▶':((HASPARTS&&PART!=='all')?'✅ Section done':'☰ Menu'));
+    $('.all').style.visibility=st<m?'visible':'hidden';
+    $('.back').style.visibility=(i||st)?'visible':'hidden';
+    $('.count').textContent=(i+1)+' / '+S.length;
+    $('.sec').textContent=s.sec||'';
+    $('.sec').style.display='none';
+    if(window.CWLIVE)CWLIVE.sync();
+  }
+  function go(k,toEnd){i=Math.max(0,Math.min(S.length-1,k));seen[i]=1;build(S[i]);st=toEnd?max(S[i]):0;apply();closeMenu()}
+  function next(){var m=max(S[i]);if(st<m){st++;apply()}else if(i<S.length-1)go(i+1);else if(!HASPARTS||PART==='all')openMenu()}
+  function back(){if(st>0){st--;apply()}else if(i>0)go(i-1,true)}
+  function all(){st=max(S[i]);apply()}
+  function openMenu(){
+    mgrid.innerHTML='';
+    S.forEach(function(s,k){
+      var b=document.createElement('button');
+      b.className='mi'+(seen[k]?' seen':'')+(k===i?' cur':'');
+      b.innerHTML='<span class="n">'+(k+1)+' · '+(s.sec||'')+'</span><span class="l">'+label(s)+'</span>';
+      b.onclick=function(){go(k)};
+      mgrid.appendChild(b);
+    });
+    menu.classList.add('on');
+  }
+  function closeMenu(){menu.classList.remove('on')}
+  $('.next').onclick=next;$('.back').onclick=back;$('.all').onclick=all;
+  $('.mbtn').onclick=function(){menu.classList.contains('on')?closeMenu():openMenu()};
+  $('.mclose').onclick=closeMenu;
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();if(!menu.classList.contains('on'))next()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();if(!menu.classList.contains('on'))back()}
+    else if(k==='m'||k==='M'){menu.classList.contains('on')?closeMenu():openMenu()}
+    else if(k==='Escape'){closeMenu()}
+    else if(k==='a'||k==='A'){all()}
+    else if((k==='s'||k==='S')&&window.CWLIVE){CWLIVE.board()}
+    else if((k==='p'||k==='P')&&window.CWLIVE){CWLIVE.toggle()}
+  });
+  go(0);
+})();
+</script><script>(function(){function f(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',f);f()})();</script><script src="vendor/qrcode.js"></script><script src="live.js?v=3"></script></body></html>
