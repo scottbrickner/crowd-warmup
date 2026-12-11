@@ -154,3 +154,27 @@ html,body{background:#fff}
 .mi{background:#fff;border:1px solid var(--hair);border-radius:2px;color:var(--body)}
 .mi:hover{background:#F7F7F7}
 .mi.cur{outline:3px solid var(--pri)}
+
+/* IntelliVue C.O. + Hemo Calc panel */
+.coscr{flex:1;background:#000;color:#E8E8E8;display:flex;flex-direction:column;padding:8px 10px;gap:6px;min-height:0;font-family:'Source Sans 3','Segoe UI',sans-serif}
+.cohd{display:flex;justify-content:space-between;font-size:12px;color:#9fb0a0;font-weight:700;letter-spacing:.04em}
+.cohd span:first-child{color:#3BE03B;font-size:14px}
+.cocv{position:relative;height:110px;flex:0 0 110px;border:1px solid #1d3320;overflow:hidden}
+.cocv canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.viz{min-width:0;overflow:hidden}
+.cotb{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.cotb th,.cotb td{border:1px solid #1f2a20;padding:3px 2px;cursor:pointer;color:#3BE03B;font-weight:700}
+.cotb th{color:#9fb0a0;font-size:12px}
+.cotb .rl{color:#9fb0a0;text-align:left;cursor:default;font-weight:600;width:52px}
+.cotb .sel{background:#123a5a;outline:1px solid #4FA3FF}
+.cotb .rej{color:#666;text-decoration:line-through}
+.coavg{font-size:15px;color:#ddd}.coavg b{color:#3BE03B;font-size:18px}.coavg .ok{color:#7FBBBE;font-weight:700}
+.comsg{font-size:13px;color:#F2E600;min-height:18px}
+.cokeys{display:flex;gap:6px;margin-top:auto}
+.cokeys button{flex:1;background:#1e2a36;color:#fff;border:1px solid #3a4a5a;border-radius:3px;font:700 13px 'Source Sans 3','Segoe UI',sans-serif;padding:8px 4px;cursor:pointer}
+.cokeys button:hover{background:#2b3c4d}.cokeys button:disabled{opacity:.35;cursor:default}
+.hcgrid,.hcout{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.hcgrid div,.hcout div{border:1px solid #1f2a20;padding:3px 6px;display:flex;flex-direction:column}
+.hcgrid small,.hcout small{font-size:10px;color:#9fb0a0;font-weight:700;letter-spacing:.05em}
+.hcgrid b{font-size:16px;color:#E8E8E8}.hcgrid i,.hcout i{font-style:normal;font-size:10px;color:#6f7a70}
+.hcout b{font-size:17px;color:#3BE03B}.hcout .ab b{color:#FF8080}

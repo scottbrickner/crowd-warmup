@@ -6,7 +6,7 @@
     if(s.t==='prompt')return s.z?1:0;
     if(s.hold)return 0;
     if(s.t==='poll'||s.t==='trivia')return 1;
-    if(s.t==='list'||s.t==='level'||s.t==='balloon')return s.rows.length+(s.z?1:0);
+    if(s.t==='list'||s.t==='level'||s.t==='balloon'||s.t==='co')return s.rows.length+(s.z?1:0);
     if(s.t==='wave')return s.steps.length;
     return 0;
   }
@@ -36,6 +36,7 @@
     var host=card.querySelector('.viz');if(!host)return;
     if(s.panel==='ports'){VIZ=PACMON.ports(host);return}
     if(s.curves){VIZ=PACMON.curves(host,s.curves);return}
+    if(s.t==='co'){VIZ=PACMON.co(host,Object.assign({},s.co||{}));return}
     if(s.mon){
       var m=Object.assign({},D.mon||{},s.mon);
       if(s.t==='level'){m.mode=m.mode||'pa';m.off=+(0.74*(m.cm||0)).toFixed(1)}
@@ -99,7 +100,7 @@
   }
   function build(s){
     killViz();
-    var h='',panel=!!(s.mon||s.curves||s.panel);
+    var h='',panel=!!(s.mon||s.curves||s.panel||s.t==='co');
     if(s.t==='score'||s.t==='tally'){
       h='<div class="tally"><div class="lh">'+s.h+'</div><div class="tsplit"><div><div class="tbig">—</div><div class="hl">Room catch rate · case decisions</div><div class="tsw"></div></div><div class="tbars"></div></div></div>';
     }else if(s.t==='title'){
@@ -114,7 +115,7 @@
       h+='</div>';
       if(s.t==='trivia'&&!s.hold){if(s.conf)h+='<div class="cwrong" style="display:none"></div>';h+='<div class="ans" data-st="1"><b class="ml">Answer</b>'+s.r+'</div>'}
       if(s.fn)h+='<div class="fn" data-st="'+(s.hold?0:1)+'">'+s.fn+'</div>';
-    }else if(s.t==='list'||s.t==='level'||s.t==='balloon'){
+    }else if(s.t==='list'||s.t==='level'||s.t==='balloon'||s.t==='co'){
       h='<div class="lh">'+s.h+'</div>';
       if(s.t!=='list')h+='<div class="ctl"></div>';
       h+='<div class="rows">';

@@ -189,5 +189,82 @@ window.PACMON = (function () {
       destroy: function () {}
     };
   }
-  return { mount: mount, curves: curves, ports: ports };
+
+  /* Philips-style Right Heart C.O. procedure + Hemo Calc (presenter-driven; scripted trials).
+     Values are mock. Comp constant shown is an example: the real one comes from SCU 10-404 Appendix A. */
+  function co(host, cfg) {
+    var c = Object.assign({ trials: [['normal', 3.4, 21.4], ['uneven', 4.1, 22.0], ['normal', 3.6, 21.7], ['normal', 3.5, 21.9]],
+      ht: 69, wt: 78, hr: 116, map: 62, pas: 46, pad: 24, ra: 14, pawp: 22, cc: '0.542' }, cfg || {});
+    var bsa = 0.007184 * Math.pow(c.wt, .425) * Math.pow(c.ht * 2.54, .725);
+    var T = [], sel = -1, busy = false, view = 'co', saved = null, calcd = false, waitEnd = 0;
+    host.innerHTML = '<div class="mcard"><div class="meyb"><span class="mt">IntelliVue · Cardiac Output</span><span class="mstate">Simulated · mock values</span></div><div class="coscr"></div></div>';
+    var scr = host.querySelector('.coscr');
+    function avg() { var k = T.filter(function (t) { return !t.rej; }); if (!k.length) return null; return k.reduce(function (a, t) { return a + t.v; }, 0) / k.length; }
+    function f(x, d) { return x == null ? '— —' : x.toFixed(d); }
+    function render() {
+      var now = Date.now(), waiting = now < waitEnd, h = '';
+      h += '<div class="cohd"><span>' + (view === 'co' ? 'C.O. · Right Heart' : 'Hemo Calc') + '</span><span>Tblood 37.1 °C · CompCt ' + c.cc + '*</span></div>';
+      if (view === 'co') {
+        h += '<div class="cocv"><canvas></canvas></div><table class="cotb"><tr><th></th>';
+        for (var i = 0; i < 5; i++) h += '<th class="' + (i === sel ? 'sel' : '') + (T[i] && T[i].rej ? ' rej' : '') + '" data-i="' + i + '">T' + (i + 1) + '</th>';
+        h += '</tr>';
+        [['C.O.', function (t) { return f(t.v, 2); }], ['C.I.', function (t) { return f(t.v / bsa, 2); }], ['Tinj', function (t) { return t.ti.toFixed(1); }]].forEach(function (r) {
+          h += '<tr><td class="rl">' + r[0] + '</td>';
+          for (var i = 0; i < 5; i++) h += '<td class="' + (i === sel ? 'sel' : '') + (T[i] && T[i].rej ? ' rej' : '') + '" data-i="' + i + '">' + (T[i] ? r[1](T[i]) : '') + '</td>';
+          h += '</tr>';
+        });
+        var a = avg();
+        h += '</table><div class="coavg">Average <b>' + f(a, 2) + '</b> L/min · C.I. <b>' + f(a == null ? null : a / bsa, 2) + '</b> L/min/m²' + (saved != null ? ' <span class="ok">✓ saved</span>' : '') + '</div>';
+        var msg = busy ? 'Measuring… inject smoothly, under 4 s' : waiting ? 'Wait ≥ 1 min between injections (sped up here: ' + Math.ceil((waitEnd - now) / 1000) + ' s)' :
+          T.length >= 5 ? 'Maximum of 5 trials reached' : (T.length ? 'Ready for new measurement' : 'Ready for new measurement · end-expiration, 10 mL room temp, blue port');
+        h += '<div class="comsg">' + msg + '</div>';
+        h += '<div class="cokeys"><button data-k="start"' + (busy || waiting || T.length >= Math.min(5, c.trials.length) ? ' disabled' : '') + '>Start C.O.</button>' +
+          '<button data-k="rej"' + (sel < 0 || !T[sel] ? ' disabled' : '') + '>' + (T[sel] && T[sel].rej ? 'Accept trial' : 'Reject trial') + '</button>' +
+          '<button data-k="save"' + (!T.length || busy ? ' disabled' : '') + '>Save C.O.</button>' +
+          '<button data-k="hemo"' + (saved == null ? ' disabled' : '') + '>Hemo Calc</button></div>';
+      } else {
+        var cov = saved, ci = cov / bsa, mp = Math.round((c.pas + 2 * c.pad) / 3), sv = cov / c.hr * 1000, svi = sv / bsa;
+        var inp = [['HR', c.hr, '/min'], ['ABPm', c.map, 'mmHg'], ['PAP', c.pas + '/' + c.pad + ' (' + mp + ')', 'mmHg'], ['RA (CVP)', c.ra, 'mmHg'], ['PAWP', c.pawp, 'mmHg'], ['C.O.', cov.toFixed(2), 'L/min'], ['Height', c.ht, 'in'], ['Weight (dry)', c.wt, 'kg'], ['BSA (DuBois)', bsa.toFixed(2), 'm²']];
+        h += '<div class="hcgrid">' + inp.map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b><i>' + x[2] + '</i></div>'; }).join('') + '</div>';
+        if (calcd) {
+          var svr = (c.map - c.ra) * 80 / cov, pvr = (mp - c.pawp) * 80 / cov;
+          var out = [['C.I.', ci.toFixed(2), '2.5–4.0', ci < 2.5], ['SV', sv.toFixed(0), '60–100 mL', sv < 60], ['SVI', svi.toFixed(1), '33–47', svi < 33], ['SVR', svr.toFixed(0), '800–1200', svr > 1200 || svr < 800],
+            ['SVRI', (svr * bsa).toFixed(0), '1970–2390', false], ['PVR', pvr.toFixed(0), '100–300', pvr > 300], ['PVRI', (pvr * bsa).toFixed(0), '255–285', pvr * bsa > 285], ['LVSWI', (svi * (c.map - c.pawp) * .0136).toFixed(1), '50–62', true], ['RVSWI', (svi * (mp - c.ra) * .0136).toFixed(1), '7.9–9.7', true]];
+          h += '<div class="hcout">' + out.map(function (x) { return '<div class="' + (x[3] ? 'ab' : '') + '"><small>' + x[0] + '</small><b>' + x[1] + '</b><i>' + x[2] + '</i></div>'; }).join('') + '</div>';
+        }
+        h += '<div class="comsg">' + (calcd ? 'Calculation stored · document CO, CI, SVR, PVR, LVSWI, RVSWI + drips running' : 'Verify height and <b>dry</b> weight · MAP, RA and PAWP must be accurate') + '</div>';
+        h += '<div class="cokeys"><button data-k="back">C.O.</button><button data-k="calc"' + (calcd ? ' disabled' : '') + '>Perform Calc</button></div>';
+      }
+      scr.innerHTML = h;
+      scr.querySelectorAll('[data-i]').forEach(function (e) { e.onclick = function (ev) { ev.stopPropagation(); var i = +e.getAttribute('data-i'); if (T[i]) { sel = i; render(); } }; });
+      scr.querySelectorAll('button').forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); act(b.getAttribute('data-k')); b.blur(); }; });
+      if (view === 'co') drawCurve();
+    }
+    function drawCurve() {
+      var cv = scr.querySelector('canvas'), box = cv.parentNode.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, W = box.width, H = box.height;
+      if (!W) return; cv.width = W * dpr; cv.height = H * dpr; var x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.strokeStyle = '#1d3320'; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(0, H - 8); x.lineTo(W, H - 8); x.stroke(); x.setLineDash([]);
+      var t = T[sel >= 0 ? sel : T.length - 1]; if (!t) return;
+      x.strokeStyle = t.rej ? '#666' : '#3BE03B'; x.lineWidth = 2; x.beginPath();
+      var upto = t.prog == null ? 1 : t.prog;
+      for (var px = 0; px <= W * upto; px++) { var tt = px / W * 14, v = tdCurve(t.k, tt), y = H - 8 - v / 1.35 * (H - 16); px ? x.lineTo(px, y) : x.moveTo(px, y); }
+      x.stroke();
+    }
+    function act(k) {
+      if (k === 'start' && !busy) {
+        var tr = c.trials[T.length]; if (!tr) return;
+        var t = { k: tr[0], v: tr[1], ti: tr[2], prog: 0, rej: false }; T.push(t); sel = T.length - 1; busy = true; saved = null;
+        var t0 = Date.now(), iv = setInterval(function () { t.prog = Math.min(1, (Date.now() - t0) / 2400); if (t.prog >= 1) { clearInterval(iv); t.prog = null; busy = false; waitEnd = Date.now() + 4000; } render(); }, 60);
+        var w = setInterval(function () { if (!scr.isConnected) return clearInterval(w); if (Date.now() < waitEnd + 200) render(); else if (!busy) clearInterval(w); }, 500);
+      } else if (k === 'rej' && T[sel]) { T[sel].rej = !T[sel].rej; saved = null; }
+      else if (k === 'save') { saved = avg(); }
+      else if (k === 'hemo' && saved != null) { view = 'hemo'; calcd = false; }
+      else if (k === 'back') { view = 'co'; }
+      else if (k === 'calc') { calcd = true; }
+      render();
+    }
+    requestAnimationFrame(render);
+    return { destroy: function () { }, act: act };
+  }
+  return { mount: mount, curves: curves, ports: ports, co: co };
 })();
