@@ -175,7 +175,7 @@ window.PACMON = (function () {
       ['therm', '#7A7A7A', 'Thermistor', 'gray'],
       ['inf', '#B8B8B8', 'Extra infusion lumen', 'white']
     ];
-    var svg = '<svg viewBox="0 0 520 330" class="psvg"><rect x="10" y="148" width="150" height="34" rx="6" fill="#efefef" stroke="#ccc"/><text x="22" y="170" font-size="13" fill="#555" font-weight="700">TO PATIENT · SLEEVE</text>';
+    var svg = '<svg viewBox="0 0 520 330" class="psvg"><g class="hub" data-port="intro"><rect x="10" y="148" width="150" height="34" rx="6" fill="#efefef" stroke="#555"/><text x="22" y="170" font-size="12" fill="#222" font-weight="700">INTRODUCER · TO PT</text></g>';
     hubs.forEach(function (h, i) {
       var y = 34 + i * 64;
       svg += '<g class="hub" data-port="' + h[0] + '"><path d="M160 165 C 230 165, 230 ' + y + ', 300 ' + y + '" stroke="' + h[1] + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
