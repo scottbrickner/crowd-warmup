@@ -47,14 +47,14 @@ window.PACMON = (function () {
     var c = Object.assign({ mode: 'pa', sys: 46, dia: 24, pawp: 22, ra: 14, hr: 108, scale: 60, off: 0, vol: 0, thr: 1.0, title: 'Distal (PA) channel' }, cfg || {});
     host.innerHTML =
       '<div class="mcard"><div class="meyb"><span class="mt">' + c.title + '</span><span class="mstate"></span></div>' +
-      '<div class="scr"><div class="malarm"></div><canvas></canvas>' +
+      '<div class="scr"><div class="malarm"></div><div class="cw"><canvas></canvas></div>' +
       '<div class="mnum"><div class="nhr"><small>HR</small><b>' + c.hr + '</b></div>' +
       '<div class="npap"><small class="nl">PAP</small><b class="nb"></b><span class="nm"></span></div>' +
       '<div class="nnote">Simulated · education only</div></div></div></div>';
     var cv = host.querySelector('canvas'), ctx = cv.getContext('2d');
     var W = 0, H = 0, t = 0, last = null, prevX = null, prev = null, raf = 0, dead = false;
     var fx = null, fv = 0, DT = 1 / 500, WIN = 5, modeT = 0, curMode = c.mode;
-    function size() { var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; W = r.width; H = r.height; if (!W || !H) return; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); grid(0, W); prevX = null; }
+    function size() { var r = cv.parentNode.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; W = r.width; H = r.height; if (!W || !H) return; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); grid(0, W); prevX = null; }
     function sc() { return curMode === 'ra' ? 30 : c.scale; }
     function grid(x0, x1) {
       ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, x1 - x0, H); ctx.clip();
@@ -119,7 +119,7 @@ window.PACMON = (function () {
       ms.textContent = c.stateLabel || (LABEL[m] ? LABEL[m] + ' waveform' : '');
     }
     var ro = window.ResizeObserver ? new ResizeObserver(function () { size(); }) : null;
-    if (ro) ro.observe(cv);
+    if (ro) ro.observe(cv.parentNode);
     paint(); raf = requestAnimationFrame(draw);
     return {
       cfg: c,
@@ -154,7 +154,7 @@ window.PACMON = (function () {
       gridEl.appendChild(d);
       var cv = d.querySelector('canvas');
       requestAnimationFrame(function () {
-        var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, W = r.width, H = r.height;
+        var r = d.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, W = r.width, H = r.height;
         if (!W) return; cv.width = W * dpr; cv.height = H * dpr; var x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
         x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
         x.strokeStyle = '#1d3320'; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(0, H - 14); x.lineTo(W, H - 14); x.stroke(); x.setLineDash([]);

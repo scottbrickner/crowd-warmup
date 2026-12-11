@@ -94,7 +94,8 @@ html,body{background:#fff}
 .meyb{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:0 2px 6px}
 .meyb .mstate{color:var(--pri)}
 .scr{flex:1;display:flex;background:#000;position:relative;min-height:0}
-.scr canvas{flex:1;min-width:0;height:100%;display:block}
+.scr .cw{flex:1;min-width:0;position:relative}
+.scr canvas,.cbox canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .mnum{flex:0 0 132px;border-left:1px solid #222;padding:8px 10px;display:flex;flex-direction:column;gap:10px;font-family:'Source Sans 3','Segoe UI',sans-serif}
 .mnum small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em}
 .nhr{color:#3BE03B}.nhr b{font-size:40px;font-weight:900;line-height:1}
@@ -105,7 +106,7 @@ html,body{background:#fff}
 @keyframes blink{to{opacity:.55}}
 .cgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:0}
 .cbox{position:relative;background:#000;min-height:0}
-.cbox canvas{width:100%;height:100%;display:block}
+
 .cbox .cl{position:absolute;left:8px;top:6px;color:#fff;font-weight:900;font-size:18px;z-index:1}
 .mcard.light .psvg{width:100%;height:auto;flex:1}
 .psvg .hub{transition:opacity .3s}
